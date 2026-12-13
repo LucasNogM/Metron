@@ -32,7 +32,7 @@ for (const lang of site.langs) {
     need(t.site?.[key], `${lang}: site.${key}`);
   }
   for (const key of [
-    "language", "home", "calculate", "reset", "results", "optional",
+    "language", "home", "categories", "calculate", "reset", "results", "optional",
     "errorRequired", "errorNumber", "errorMin", "errorMax", "howItWorks"
   ]) {
     need(t.ui?.[key], `${lang}: ui.${key}`);
@@ -146,6 +146,7 @@ async function homePage() {
   const pagePath = "index.html";
   const assetPrefix = "";
   const sectionList = [];
+  const chipList = [];
 
   for (const group of [...groups].sort((a, b) => a.order - b.order)) {
     const items = [];
@@ -160,6 +161,10 @@ async function homePage() {
       </a>`);
     }
     if (items.length === 0) continue;
+
+    chipList.push(
+      `<a class="chip" href="#${group.key}" data-i18n="groups.${group.key}.name">${esc(t0.groups[group.key].name)}</a>`
+    );
 
     sectionList.push(`  <section class="group" id="${group.key}">
     <div class="group-head">
@@ -186,6 +191,9 @@ ${header({ homeHref: "index.html" })}
     <div class="wrap">
       <h1 data-i18n="site.homeHeading">${esc(t0.site.homeHeading)}</h1>
       <p data-i18n="site.tagline">${esc(t0.site.tagline)}</p>
+      <nav class="chips" data-i18n-aria="ui.categories">
+${chipList.join("\n")}
+      </nav>
     </div>
   </section>
   <div class="wrap">

@@ -9,6 +9,7 @@
   "ui": {
     "language": "Language",
     "home": "Home",
+    "categories": "Categories",
     "calculate": "Calculate",
     "reset": "Reset",
     "results": "Results",

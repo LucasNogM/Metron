@@ -299,9 +299,8 @@ a:hover {
 .calc-body {
   display: grid;
   gap: 24px;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: start;
-  padding-bottom: 56px;
 }
 
 @media (max-width: 780px) {
@@ -318,16 +317,34 @@ a:hover {
   box-shadow: var(--shadow);
 }
 
-.field + .field {
-  margin-top: 18px;
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+.form .field + .field {
+  margin-top: 0;
+}
+
+.form .actions {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+@media (max-width: 780px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .field label {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 7px;
   margin-bottom: 6px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-2);
 }
 
@@ -345,7 +362,7 @@ a:hover {
 
 .field input {
   width: 100%;
-  padding: 11px 13px;
+  padding: 9px 12px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -370,18 +387,105 @@ a:hover {
 
 .input-wrap .unit {
   position: absolute;
-  right: 13px;
+  right: 12px;
   color: var(--text-3);
   font-size: 0.85rem;
   pointer-events: none;
 }
 
+.input-wrap .unit-prefix {
+  left: 12px;
+  right: auto;
+}
+
+.field input[data-prefix="true"] {
+  padding-left: 26px;
+}
+
 .field input[data-unit="percent"] {
-  padding-right: 34px;
+  padding-right: 32px;
 }
 
 .field input[data-unit="months"] {
-  padding-right: 66px;
+  padding-right: 60px;
+}
+
+/* ---------- hint and tooltip ---------- */
+
+.hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hint-btn {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-3);
+}
+
+.hint-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hint-btn:hover,
+.hint-btn:focus-visible {
+  color: var(--accent);
+}
+
+.hint-btn:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 1px;
+}
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  z-index: 20;
+  width: max-content;
+  max-width: 230px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-3);
+  transform: translate(-50%, -4px) rotate(45deg);
+}
+
+.hint:hover .tip,
+.hint:focus-within .tip {
+  opacity: 1;
+  visibility: visible;
 }
 
 .error {
@@ -455,6 +559,9 @@ button {
 }
 
 .result dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--text-3);
   font-size: 0.82rem;
 }
@@ -473,28 +580,72 @@ button {
   font-size: 1.75rem;
 }
 
-.notes {
-  margin: 24px 0 0;
-  padding: 20px 0 0;
+/* ---------- how it works ---------- */
+
+.how {
+  margin-top: 28px;
+  padding: 26px 0 56px;
   border-top: 1px solid var(--border);
-  color: var(--text-2);
-  font-size: 0.88rem;
-  line-height: 1.65;
 }
 
-.notes h3 {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
+.how h2 {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-3);
+  font-weight: 600;
 }
 
-.notes p {
+.how-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .how-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.how-rules p {
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.how-rules p:last-child {
+  margin-bottom: 0;
+}
+
+.how-examples {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.how-examples h3 {
   margin: 0 0 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
 }
 
-.notes p:last-child {
+.how-examples p {
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.how-examples p:last-child {
   margin-bottom: 0;
 }
 

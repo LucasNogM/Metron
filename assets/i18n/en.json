@@ -19,7 +19,9 @@
     "errorMin": "Enter {min} or more.",
     "errorMax": "Enter {max} or less.",
     "errorForm": "Check the highlighted fields.",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "example": "Example",
+    "info": "More information"
   },
   "groups": {
     "finance": {
@@ -40,7 +42,7 @@
         "annualIncrease": "Yearly increase of the contribution"
       },
       "units": {
-        "currency": "",
+        "currency": "$",
         "percent": "%",
         "months": "months"
       },
@@ -49,10 +51,24 @@
         "totalContributed": "Total contributed",
         "interestEarned": "Interest earned"
       },
+      "hints": {
+        "principal": "The money you start with.",
+        "contribution": "The amount you add every month.",
+        "monthlyRate": "The interest for one month, in percent.",
+        "months": "How long the money stays invested.",
+        "annualIncrease": "How much the contribution grows each year. Optional.",
+        "finalAmount": "Your money plus all the interest.",
+        "totalContributed": "Everything you put in.",
+        "interestEarned": "The part of the total that came from interest."
+      },
       "notes": [
         "Interest is applied at the end of each month, and the contribution is added after the interest of that month.",
         "The interest rate is nominal and monthly. For an annual rate, divide it by 12 to get this value.",
         "The yearly increase is optional. Leave it empty to keep the same contribution for the whole period."
+      ],
+      "examples": [
+        "Start with $1,000 and add $200 a month at 0.8% a month for 120 months. You put in $25,000 and end with $42,645.23, so $17,645.23 comes from interest.",
+        "With the same values and a 10% yearly increase of the contribution, the final amount is $61,832.11, and $22,582.29 of it is interest."
       ]
     }
   }

@@ -58,7 +58,7 @@ No color is written in a page. The pages read `theme.css`, and every color, radi
 ## Adding a calculator
 
 1. Add an entry to `assets/calculators.json`: slug, category, icon, form fields (with `required` and `default`), and the outputs to show.
-2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, output labels and notes.
+2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, output labels, short hints for each field and output, the notes, and at least one worked example. The build stops and lists any missing key.
 3. Add the icon to `assets/icons/`, named after the slug.
 4. Add `assets/calc/{slug}.js` with a `compute` function that takes numbers and returns numbers, then renders the outputs.
 5. Run `node scripts/build.mjs`.

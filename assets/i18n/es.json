@@ -19,7 +19,9 @@
     "errorMin": "Escriba {min} o más.",
     "errorMax": "Escriba {max} o menos.",
     "errorForm": "Revise los campos marcados.",
-    "howItWorks": "Cómo funciona"
+    "howItWorks": "Cómo funciona",
+    "example": "Ejemplo",
+    "info": "Más información"
   },
   "groups": {
     "finance": {
@@ -40,7 +42,7 @@
         "annualIncrease": "Aumento anual del aporte"
       },
       "units": {
-        "currency": "",
+        "currency": "$",
         "percent": "%",
         "months": "meses"
       },
@@ -49,10 +51,24 @@
         "totalContributed": "Total aportado",
         "interestEarned": "Interés ganado"
       },
+      "hints": {
+        "principal": "El dinero con el que empieza.",
+        "contribution": "El valor que deposita cada mes.",
+        "monthlyRate": "El interés de un mes, en porcentaje.",
+        "months": "Cuánto tiempo queda invertido el dinero.",
+        "annualIncrease": "Cuánto crece el aporte cada año. Opcional.",
+        "finalAmount": "Su dinero más todos los intereses.",
+        "totalContributed": "Todo lo que usted depositó.",
+        "interestEarned": "La parte del total que vino del interés."
+      },
       "notes": [
         "El interés se aplica al final de cada mes, y el aporte entra después del interés de ese mes.",
         "La tasa es nominal y mensual. Para una tasa anual, divídala por 12 para obtener este valor.",
         "El aumento anual es opcional. Déjelo vacío para mantener el mismo aporte en todo el plazo."
+      ],
+      "examples": [
+        "Empiece con $1.000 y añada $200 al mes al 0,8% mensual durante 120 meses. Usted aporta $25.000 y termina con $42.645,23, así que $17.645,23 vienen del interés.",
+        "Con los mismos valores y un aumento del 10% en el aporte cada año, el monto final es $61.832,11, y $22.582,29 son intereses."
       ]
     }
   }

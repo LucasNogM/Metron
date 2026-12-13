@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/compound-interest.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=5ea7493047">
-  <link rel="stylesheet" href="../../assets/styles.css?v=5ea7493047">
+  <link rel="stylesheet" href="../../assets/theme.css?v=50c0afa436">
+  <link rel="stylesheet" href="../../assets/styles.css?v=50c0afa436">
 </head>
 <body>
 <header class="site-header">
@@ -43,27 +43,36 @@
   <div class="calc-body">
     <form class="panel form" data-calc="compound-interest" novalidate>
       <div class="field">
-        <label for="f-principal"><span data-i18n="calculators.compound-interest.fields.principal">Initial amount</span></label>
+        <label for="f-principal"><span data-i18n="calculators.compound-interest.fields.principal">Initial amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-principal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-principal" data-i18n="calculators.compound-interest.hints.principal">The money you start with.</span>
+          </span></label>
         <div class="input-wrap">
+          <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.compound-interest.units.currency">$</span>
           <input id="f-principal" name="principal" type="text" inputmode="decimal"
-                 data-key="principal" data-unit="currency" data-required="true" data-min="0" value="1000"
+                 data-key="principal" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="1000"
                  autocomplete="off" spellcheck="false">
-          <span class="unit" aria-hidden="true" data-i18n="calculators.compound-interest.units.currency"></span>
         </div>
         <p class="error" data-error-for="principal" hidden></p>
       </div>
       <div class="field">
-        <label for="f-contribution"><span data-i18n="calculators.compound-interest.fields.contribution">Monthly contribution</span></label>
+        <label for="f-contribution"><span data-i18n="calculators.compound-interest.fields.contribution">Monthly contribution</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-contribution" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-contribution" data-i18n="calculators.compound-interest.hints.contribution">The amount you add every month.</span>
+          </span></label>
         <div class="input-wrap">
+          <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.compound-interest.units.currency">$</span>
           <input id="f-contribution" name="contribution" type="text" inputmode="decimal"
-                 data-key="contribution" data-unit="currency" data-required="true" data-min="0" value="200"
+                 data-key="contribution" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="200"
                  autocomplete="off" spellcheck="false">
-          <span class="unit" aria-hidden="true" data-i18n="calculators.compound-interest.units.currency"></span>
         </div>
         <p class="error" data-error-for="contribution" hidden></p>
       </div>
       <div class="field">
-        <label for="f-monthlyRate"><span data-i18n="calculators.compound-interest.fields.monthlyRate">Monthly interest rate</span></label>
+        <label for="f-monthlyRate"><span data-i18n="calculators.compound-interest.fields.monthlyRate">Monthly interest rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-monthlyRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-monthlyRate" data-i18n="calculators.compound-interest.hints.monthlyRate">The interest for one month, in percent.</span>
+          </span></label>
         <div class="input-wrap">
           <input id="f-monthlyRate" name="monthlyRate" type="text" inputmode="decimal"
                  data-key="monthlyRate" data-unit="percent" data-required="true" data-min="0" data-max="100" value="0.8"
@@ -73,7 +82,10 @@
         <p class="error" data-error-for="monthlyRate" hidden></p>
       </div>
       <div class="field">
-        <label for="f-months"><span data-i18n="calculators.compound-interest.fields.months">Period</span></label>
+        <label for="f-months"><span data-i18n="calculators.compound-interest.fields.months">Period</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-months" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-months" data-i18n="calculators.compound-interest.hints.months">How long the money stays invested.</span>
+          </span></label>
         <div class="input-wrap">
           <input id="f-months" name="months" type="text" inputmode="decimal"
                  data-key="months" data-unit="months" data-required="true" data-min="1" data-max="1200" value="120"
@@ -83,7 +95,10 @@
         <p class="error" data-error-for="months" hidden></p>
       </div>
       <div class="field">
-        <label for="f-annualIncrease"><span data-i18n="calculators.compound-interest.fields.annualIncrease">Yearly increase of the contribution</span><span class="optional" data-i18n="ui.optional">optional</span></label>
+        <label for="f-annualIncrease"><span data-i18n="calculators.compound-interest.fields.annualIncrease">Yearly increase of the contribution</span><span class="optional" data-i18n="ui.optional">optional</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-annualIncrease" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-annualIncrease" data-i18n="calculators.compound-interest.hints.annualIncrease">How much the contribution grows each year. Optional.</span>
+          </span></label>
         <div class="input-wrap">
           <input id="f-annualIncrease" name="annualIncrease" type="text" inputmode="decimal"
                  data-key="annualIncrease" data-unit="percent" data-min="0" data-max="100"
@@ -101,26 +116,44 @@
       <h2 data-i18n="ui.results">Results</h2>
       <dl class="result-list">
       <div class="result" data-emphasis="true">
-        <dt data-i18n="calculators.compound-interest.outputs.finalAmount">Final amount</dt>
+        <dt><span data-i18n="calculators.compound-interest.outputs.finalAmount">Final amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-finalAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-finalAmount" data-i18n="calculators.compound-interest.hints.finalAmount">Your money plus all the interest.</span>
+          </span></dt>
         <dd data-out="finalAmount">—</dd>
       </div>
       <div class="result">
-        <dt data-i18n="calculators.compound-interest.outputs.totalContributed">Total contributed</dt>
+        <dt><span data-i18n="calculators.compound-interest.outputs.totalContributed">Total contributed</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-totalContributed" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-totalContributed" data-i18n="calculators.compound-interest.hints.totalContributed">Everything you put in.</span>
+          </span></dt>
         <dd data-out="totalContributed">—</dd>
       </div>
       <div class="result">
-        <dt data-i18n="calculators.compound-interest.outputs.interestEarned">Interest earned</dt>
+        <dt><span data-i18n="calculators.compound-interest.outputs.interestEarned">Interest earned</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-compound-interest-interestEarned" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-compound-interest-interestEarned" data-i18n="calculators.compound-interest.hints.interestEarned">The part of the total that came from interest.</span>
+          </span></dt>
         <dd data-out="interestEarned">—</dd>
       </div>
       </dl>
-      <div class="notes">
-        <h3 data-i18n="ui.howItWorks">How it works</h3>
-      <p data-i18n="calculators.compound-interest.notes.0">Interest is applied at the end of each month, and the contribution is added after the interest of that month.</p>
-      <p data-i18n="calculators.compound-interest.notes.1">The interest rate is nominal and monthly. For an annual rate, divide it by 12 to get this value.</p>
-      <p data-i18n="calculators.compound-interest.notes.2">The yearly increase is optional. Leave it empty to keep the same contribution for the whole period.</p>
-      </div>
     </aside>
   </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+        <p data-i18n="calculators.compound-interest.notes.0">Interest is applied at the end of each month, and the contribution is added after the interest of that month.</p>
+        <p data-i18n="calculators.compound-interest.notes.1">The interest rate is nominal and monthly. For an annual rate, divide it by 12 to get this value.</p>
+        <p data-i18n="calculators.compound-interest.notes.2">The yearly increase is optional. Leave it empty to keep the same contribution for the whole period.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+          <p data-i18n="calculators.compound-interest.examples.0">Start with $1,000 and add $200 a month at 0.8% a month for 120 months. You put in $25,000 and end with $42,645.23, so $17,645.23 comes from interest.</p>
+          <p data-i18n="calculators.compound-interest.examples.1">With the same values and a 10% yearly increase of the contribution, the final amount is $61,832.11, and $22,582.29 of it is interest.</p>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -129,6 +162,7 @@
 </footer>
 <script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
 <script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
 <script type="module" src="../../assets/calc/compound-interest.js"></script>
 </body>
 </html>

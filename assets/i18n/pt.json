@@ -19,7 +19,9 @@
     "errorMin": "Digite {min} ou mais.",
     "errorMax": "Digite {max} ou menos.",
     "errorForm": "Confira os campos destacados.",
-    "howItWorks": "Como funciona"
+    "howItWorks": "Como funciona",
+    "example": "Exemplo",
+    "info": "Mais informações"
   },
   "groups": {
     "finance": {
@@ -40,7 +42,7 @@
         "annualIncrease": "Aumento anual do aporte"
       },
       "units": {
-        "currency": "",
+        "currency": "$",
         "percent": "%",
         "months": "meses"
       },
@@ -49,10 +51,24 @@
         "totalContributed": "Total aportado",
         "interestEarned": "Juros ganhos"
       },
+      "hints": {
+        "principal": "O dinheiro que você tem no início.",
+        "contribution": "O valor que você deposita todo mês.",
+        "monthlyRate": "O juro de um mês, em porcentagem.",
+        "months": "Por quanto tempo o dinheiro fica aplicado.",
+        "annualIncrease": "Quanto o aporte cresce a cada ano. Opcional.",
+        "finalAmount": "Seu dinheiro mais todos os juros.",
+        "totalContributed": "Tudo o que você depositou.",
+        "interestEarned": "A parte do total que veio dos juros."
+      },
       "notes": [
         "Os juros são aplicados no fim de cada mês, e o aporte entra depois do juro daquele mês.",
         "A taxa é nominal e mensal. Para uma taxa anual, divida por 12 para obter este valor.",
         "O aumento anual é opcional. Deixe vazio para manter o mesmo aporte no período inteiro."
+      ],
+      "examples": [
+        "Comece com $1.000 e aporte $200 por mês a 0,8% ao mês por 120 meses. Você deposita $25.000 e termina com $42.645,23, então $17.645,23 vêm dos juros.",
+        "Com os mesmos valores e aumento de 10% no aporte a cada ano, o montante final é $61.832,11, e $22.582,29 são juros."
       ]
     }
   }

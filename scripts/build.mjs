@@ -59,7 +59,10 @@ for (const lang of site.langs) {
     for (const field of calc.fields) need(c.fields?.[field.key], `${lang}: ${calc.slug}.fields.${field.key}`);
     for (const field of calc.fields) need(c.units?.[field.unit] !== undefined, `${lang}: ${calc.slug}.units.${field.unit}`);
     for (const output of calc.outputs) need(c.outputs?.[output], `${lang}: ${calc.slug}.outputs.${output}`);
+    for (const field of calc.fields) need(c.hints?.[field.key], `${lang}: ${calc.slug}.hints.${field.key}`);
+    for (const output of calc.outputs) need(c.hints?.[output], `${lang}: ${calc.slug}.hints.${output}`);
     need(Array.isArray(c.notes) && c.notes.length > 0, `${lang}: ${calc.slug}.notes`);
+    need(Array.isArray(c.examples) && c.examples.length > 0, `${lang}: ${calc.slug}.examples`);
   }
 }
 
@@ -211,6 +214,17 @@ ${footer}
 
 /* ---------- calculator ---------- */
 
+const infoIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg>`;
+
+// A small button with a short explanation. The tooltip is drawn by CSS, not by the browser.
+function hintMarkup(calc, key) {
+  const c = t0.calculators[calc.slug];
+  return `<span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-${calc.slug}-${key}" data-i18n-aria="ui.info">${infoIcon}</button>
+            <span class="tip" role="tooltip" id="tip-${calc.slug}-${key}" data-i18n="calculators.${calc.slug}.hints.${key}">${esc(c.hints[key])}</span>
+          </span>`;
+}
+
 function fieldMarkup(calc, field) {
   const c = t0.calculators[calc.slug];
   const id = `f-${field.key}`;
@@ -221,15 +235,18 @@ function fieldMarkup(calc, field) {
   const min = field.min === undefined || field.min === null ? "" : ` data-min="${field.min}"`;
   const max = field.max === undefined || field.max === null ? "" : ` data-max="${field.max}"`;
   const value = field.default === null || field.default === undefined ? "" : ` value="${field.default}"`;
+  const isCurrency = field.unit === "currency";
+  const unit = `<span class="unit${isCurrency ? " unit-prefix" : ""}" aria-hidden="true" data-i18n="calculators.${calc.slug}.units.${field.unit}">${esc(c.units[field.unit])}</span>`;
+  const prefix = isCurrency ? ' data-prefix="true"' : "";
 
   return `      <div class="field">
-        <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}</label>
+        <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}${hintMarkup(calc, field.key)}</label>
         <div class="input-wrap">
-          <input id="${id}" name="${field.key}" type="text" inputmode="decimal"
-                 data-key="${field.key}" data-unit="${field.unit}"${wanted}${min}${max}${value}
+${isCurrency ? `          ${unit}
+` : ""}          <input id="${id}" name="${field.key}" type="text" inputmode="decimal"
+                 data-key="${field.key}" data-unit="${field.unit}"${prefix}${wanted}${min}${max}${value}
                  autocomplete="off" spellcheck="false">
-          <span class="unit" aria-hidden="true" data-i18n="calculators.${calc.slug}.units.${field.unit}">${esc(c.units[field.unit])}</span>
-        </div>
+${isCurrency ? "" : `          ${unit}\n`}        </div>
         <p class="error" data-error-for="${field.key}" hidden></p>
       </div>`;
 }
@@ -242,14 +259,18 @@ async function calculatorPage(calc) {
   const outputs = calc.outputs
     .map(
       (key, index) => `      <div class="result"${index === 0 ? ' data-emphasis="true"' : ""}>
-        <dt data-i18n="calculators.${calc.slug}.outputs.${key}">${esc(c.outputs[key])}</dt>
+        <dt><span data-i18n="calculators.${calc.slug}.outputs.${key}">${esc(c.outputs[key])}</span>${hintMarkup(calc, key)}</dt>
         <dd data-out="${key}">—</dd>
       </div>`
     )
     .join("\n");
 
   const notes = c.notes
-    .map((note, index) => `      <p data-i18n="calculators.${calc.slug}.notes.${index}">${esc(note)}</p>`)
+    .map((note, index) => `        <p data-i18n="calculators.${calc.slug}.notes.${index}">${esc(note)}</p>`)
+    .join("\n");
+
+  const examples = c.examples
+    .map((example, index) => `          <p data-i18n="calculators.${calc.slug}.examples.${index}">${esc(example)}</p>`)
     .join("\n");
 
   const messages = JSON.stringify({
@@ -292,16 +313,25 @@ ${calc.fields.map((field) => fieldMarkup(calc, field)).join("\n")}
       <dl class="result-list">
 ${outputs}
       </dl>
-      <div class="notes">
-        <h3 data-i18n="ui.howItWorks">${esc(t0.ui.howItWorks)}</h3>
-${notes}
-      </div>
     </aside>
   </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">${esc(t0.ui.howItWorks)}</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+${notes}
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">${esc(t0.ui.example)}</h3>
+${examples}
+      </div>
+    </div>
+  </section>
 </main>
 ${footer}
 <script type="application/json" id="messages">${messages}</script>
 <script type="module" src="${assetPrefix}assets/shared/i18n.js"></script>
+<script type="module" src="${assetPrefix}assets/shared/tooltip.js"></script>
 <script type="module" src="${assetPrefix}assets/calc/${calc.slug}.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
    Run: node scripts/build.mjs */
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -18,6 +19,13 @@ const i18n = {};
 for (const lang of site.langs) {
   i18n[lang] = JSON.parse(await readFile(path.join(root, `assets/i18n/${lang}.json`), "utf8"));
 }
+
+// Browsers keep old CSS when the file name does not change, so the link gets a hash of the CSS.
+const cssVersion = createHash("sha256")
+  .update(await readFile(path.join(root, "assets/theme.css")))
+  .update(await readFile(path.join(root, "assets/styles.css")))
+  .digest("hex")
+  .slice(0, 10);
 
 /* ---------- checks ---------- */
 
@@ -111,8 +119,8 @@ function head({ pagePath, assetPrefix, titleKey, titleSuffix = "", descriptionKe
   <link rel="canonical" href="${esc(pagePath === "index.html" ? `${siteUrl}/` : abs(pagePath))}">
   <link rel="icon" href="${assetPrefix}assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="${assetPrefix}assets/theme.css">
-  <link rel="stylesheet" href="${assetPrefix}assets/styles.css">
+  <link rel="stylesheet" href="${assetPrefix}assets/theme.css?v=${cssVersion}">
+  <link rel="stylesheet" href="${assetPrefix}assets/styles.css?v=${cssVersion}">
 </head>`;
 }
 

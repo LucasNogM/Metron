@@ -19,23 +19,15 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
-    <div class="header-end">
-      <a class="header-link" href="index.html" data-i18n="ui.home">Home</a>
-      <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
-    </div>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1 data-i18n="site.homeHeading">Calculators that answer one question well</h1>
-      <p data-i18n="site.tagline">Compound interest, dates, units of measure and everyday math. Fast, no sign-up, no ads.</p>
-      <nav class="chips" data-i18n-aria="ui.categories">
-<a class="chip" href="#finance" data-i18n="groups.finance.name">Finance</a>
-      </nav>
-    </div>
-  </section>
-  <div class="wrap">
+<main class="wrap">
+  <div class="page-head">
+    <h1 data-i18n="site.homeHeading">Calculators</h1>
+    <p data-i18n="site.tagline">Compound interest, dates, units of measure and everyday math. Fast, no sign-up, no ads.</p>
+  </div>
   <section class="group" id="finance">
     <div class="group-head">
       <h2 data-i18n="groups.finance.name">Finance</h2>
@@ -43,7 +35,8 @@
     </div>
     <div class="grid">
       <a class="card" href="calculators/finance/compound-interest.html">
-        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
   <ellipse cx="9" cy="6" rx="5" ry="2.2"/>
   <path d="M4 6v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V6"/>
@@ -51,12 +44,12 @@
   <path d="M14.5 14.5 20 9"/>
   <path d="M20 13V9h-4"/>
 </svg></span>
-        <h3 data-i18n="calculators.compound-interest.title">Compound interest</h3>
+          <h3 data-i18n="calculators.compound-interest.title">Compound interest</h3>
+        </span>
         <p data-i18n="calculators.compound-interest.summary">How much an amount grows with monthly contributions over time.</p>
       </a>
     </div>
   </section>
-  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">

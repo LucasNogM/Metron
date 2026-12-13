@@ -123,13 +123,17 @@ function header({ homeHref }) {
         `<button type="button" data-lang="${lang}" aria-pressed="${lang === site.defaultLang}">${lang.toUpperCase()}</button>`
     )
     .join("");
+  const navLinks = groups
+    .map(
+      (group) =>
+        `<a href="${homeHref}#${group.key}" data-i18n="groups.${group.key}.name">${esc(t0.groups[group.key].name)}</a>`
+    )
+    .join("");
   return `<header class="site-header">
   <div class="wrap">
     <a class="brand" href="${homeHref}">${brandMark}<span>${esc(t0.site.name)}</span></a>
-    <div class="header-end">
-      <a class="header-link" href="${homeHref}" data-i18n="ui.home">${esc(t0.ui.home)}</a>
-      <div class="lang-switch" role="group" data-i18n-aria="ui.language">${buttons}</div>
-    </div>
+    <nav class="site-nav" data-i18n-aria="ui.categories">${navLinks}</nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language">${buttons}</div>
   </div>
 </header>`;
 }
@@ -146,7 +150,6 @@ async function homePage() {
   const pagePath = "index.html";
   const assetPrefix = "";
   const sectionList = [];
-  const chipList = [];
 
   for (const group of [...groups].sort((a, b) => a.order - b.order)) {
     const items = [];
@@ -155,16 +158,14 @@ async function homePage() {
       .sort((a, b) => a.order - b.order)) {
       const c = t0.calculators[calc.slug];
       items.push(`      <a class="card" href="${pagesDir}/${group.key}/${calc.slug}.html">
-        <span class="icon">${await iconMarkup(calc.icon)}</span>
-        <h3 data-i18n="calculators.${calc.slug}.title">${esc(c.title)}</h3>
+        <span class="card-head">
+          <span class="icon">${await iconMarkup(calc.icon)}</span>
+          <h3 data-i18n="calculators.${calc.slug}.title">${esc(c.title)}</h3>
+        </span>
         <p data-i18n="calculators.${calc.slug}.summary">${esc(c.summary)}</p>
       </a>`);
     }
     if (items.length === 0) continue;
-
-    chipList.push(
-      `<a class="chip" href="#${group.key}" data-i18n="groups.${group.key}.name">${esc(t0.groups[group.key].name)}</a>`
-    );
 
     sectionList.push(`  <section class="group" id="${group.key}">
     <div class="group-head">
@@ -186,19 +187,12 @@ ${head({
   })}
 <body>
 ${header({ homeHref: "index.html" })}
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1 data-i18n="site.homeHeading">${esc(t0.site.homeHeading)}</h1>
-      <p data-i18n="site.tagline">${esc(t0.site.tagline)}</p>
-      <nav class="chips" data-i18n-aria="ui.categories">
-${chipList.join("\n")}
-      </nav>
-    </div>
-  </section>
-  <div class="wrap">
-${sectionList.join("\n")}
+<main class="wrap">
+  <div class="page-head">
+    <h1 data-i18n="site.homeHeading">${esc(t0.site.homeHeading)}</h1>
+    <p data-i18n="site.tagline">${esc(t0.site.tagline)}</p>
   </div>
+${sectionList.join("\n")}
 </main>
 ${footer}
 <script type="module" src="assets/shared/i18n.js"></script>

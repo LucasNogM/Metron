@@ -10,7 +10,6 @@
     "language": "Idioma",
     "home": "Inicio",
     "categories": "Categorías",
-    "calculate": "Calcular",
     "reset": "Limpiar",
     "results": "Resultados",
     "optional": "opcional",
@@ -21,7 +20,9 @@
     "errorForm": "Revise los campos marcados.",
     "howItWorks": "Cómo funciona",
     "example": "Ejemplo",
-    "info": "Más información"
+    "info": "Más información",
+    "increase": "Aumentar",
+    "decrease": "Disminuir"
   },
   "groups": {
     "finance": {
@@ -71,6 +72,20 @@
         "interestPerPrincipal": "Cuánto creció el dinero respecto del inicio.",
         "interestPerFinal": "La parte del monto final que vino del interés."
       },
+      "formula": {
+        "lines": [
+          "A = P × (1 + d)^n",
+          "d = (1 + r)^(1 / k) − 1"
+        ],
+        "terms": [
+          "A — monto final",
+          "P — monto inicial",
+          "n — días del plazo",
+          "d — tasa de interés de un día",
+          "r — tasa en su propio período: año, mes o día",
+          "k — días de ese período: 365, 365 / 12 o 1"
+        ]
+      },
       "notes": [
         "El interés es compuesto: en cada período el dinero gana interés sobre el valor del final del período anterior.",
         "La tasa y el plazo pueden usar unidades distintas. La calculadora convierte la tasa a la tasa de un día, así que el plazo se usa tal como está, sin redondear.",
@@ -78,9 +93,11 @@
         "La tasa anual dividida por 12 no es lo mismo que la tasa mensual equivalente. Aquí la cuenta usa la tasa equivalente."
       ],
       "examples": [
-        "Empiece con $1.000 al 10% anual durante 2 años. El monto final es $1.210,00 y el interés es $210,00, es decir, el 21,00% del inicio y el 17,36% del monto final.",
-        "Empiece con $2.000 al 12% anual durante 18 meses. El monto final es $2.370,59 y el interés es $370,59, que es el 18,53% del inicio.",
-        "Empiece con $1.000 al 0,033% diario durante 90 días. El monto final es $1.030,14 y el interés es $30,14, es decir, el 3,01% del inicio."
+        "Tome $1.000 al 10% anual durante 2 años. P = 1.000, r = 10% y n = 730 días, porque 2 años son 2 × 365.",
+        "Primero convierta la tasa anual en tasa diaria. Un año tiene 365 días, así que k = 365. La tasa diaria es d = (1 + 0,10)^(1 / 365) − 1 = 0,00026116, unos 0,0261% por día.",
+        "Ahora aplique la fórmula principal en 730 días. El crecimiento es (1 + 0,00026116)^730 = 1,21, así que el monto final es A = 1.000 × 1,21 = $1.210,00.",
+        "El interés es el monto final menos el monto inicial: 1.210,00 − 1.000 = $210,00. Respecto del inicio, el interés es 210 / 1.000 = 21,00%. Respecto del monto final, es 210 / 1.210 = 17,36%.",
+        "El segundo año rinde más que el primero porque también gana interés sobre el interés del primer año. Eso es lo que hace compuesto al interés."
       ]
     }
   }

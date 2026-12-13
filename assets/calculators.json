@@ -20,7 +20,7 @@
           "type": "number",
           "unit": "currency",
           "min": 0,
-          "step": "any",
+          "step": 100,
           "default": 1000,
           "required": true
         },
@@ -29,7 +29,7 @@
           "type": "number",
           "unit": "percent",
           "min": 0,
-          "step": "any",
+          "step": 0.5,
           "default": 10,
           "required": true,
           "select": {
@@ -43,7 +43,7 @@
           "type": "number",
           "unit": "none",
           "min": 0,
-          "step": "any",
+          "step": 1,
           "default": 2,
           "required": true,
           "select": {

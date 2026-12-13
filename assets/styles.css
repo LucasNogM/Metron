@@ -299,8 +299,9 @@ a:hover {
 .calc-body {
   display: grid;
   gap: 24px;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
   align-items: start;
+  justify-content: space-between;
 }
 
 @media (max-width: 780px) {
@@ -331,6 +332,7 @@ a:hover {
 .form .actions {
   grid-column: 1 / -1;
   margin-top: 2px;
+  justify-content: flex-end;
 }
 
 @media (max-width: 780px) {
@@ -417,6 +419,44 @@ a:hover {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Two arrows stacked at the end of the field, to change the number by a click. */
+.stepper {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  align-self: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.step-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  flex: 1 1 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-3);
+}
+
+.step-btn + .step-btn {
+  border-top: 1px solid var(--border);
+}
+
+.step-btn:hover {
+  background: var(--surface-3);
+  color: var(--accent);
+}
+
+.step-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
 .input-wrap .unit {
@@ -663,6 +703,42 @@ button {
   font-size: 0.88rem;
   line-height: 1.6;
   max-width: 62ch;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.formula {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.how-rules .formula-line {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: none;
+}
+
+.how-rules .formula-line + .formula-line {
+  margin-top: 4px;
+}
+
+.formula-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-3);
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 
 .how-rules p:last-child {
@@ -690,6 +766,31 @@ button {
   color: var(--text-2);
   font-size: 0.86rem;
   line-height: 1.6;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.3em;
+  color: var(--text-2);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.steps li {
+  margin-bottom: 8px;
+  padding-left: 2px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.steps li::marker {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.steps li:last-child {
+  margin-bottom: 0;
 }
 
 .how-examples p:last-child {

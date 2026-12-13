@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/compound-interest.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=076986808f">
-  <link rel="stylesheet" href="../../assets/styles.css?v=076986808f">
+  <link rel="stylesheet" href="../../assets/theme.css?v=c97b5667a0">
+  <link rel="stylesheet" href="../../assets/styles.css?v=c97b5667a0">
 </head>
 <body>
 <header class="site-header">
@@ -54,6 +54,10 @@
                    data-key="principal" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="1000"
                    autocomplete="off" spellcheck="false">
             </div>
+            <span class="stepper">
+              <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+              <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+            </span>
         </div>
         <p class="error" data-error-for="principal" hidden></p>
       </div>
@@ -74,6 +78,10 @@
               <option value="month" data-i18n="calculators.compound-interest.selects.ratePeriod.month">per month</option>
               <option value="day" data-i18n="calculators.compound-interest.selects.ratePeriod.day">per day</option>
             </select>
+            <span class="stepper">
+              <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+              <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+            </span>
         </div>
         <p class="error" data-error-for="interestRate" hidden></p>
       </div>
@@ -93,11 +101,14 @@
               <option value="months" data-i18n="calculators.compound-interest.selects.periodUnit.months">months</option>
               <option value="days" data-i18n="calculators.compound-interest.selects.periodUnit.days">days</option>
             </select>
+            <span class="stepper">
+              <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+              <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+            </span>
         </div>
         <p class="error" data-error-for="period" hidden></p>
       </div>
       <div class="actions">
-        <button class="btn-primary" type="submit" data-i18n="ui.calculate">Calculate</button>
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
       </div>
     </form>
@@ -139,6 +150,18 @@
     <h2 data-i18n="ui.howItWorks">How it works</h2>
     <div class="how-grid">
       <div class="how-rules">
+<div class="formula">
+        <p class="formula-line" data-i18n="calculators.compound-interest.formula.lines.0">A = P × (1 + d)^n</p>
+        <p class="formula-line" data-i18n="calculators.compound-interest.formula.lines.1">d = (1 + r)^(1 / k) − 1</p>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.compound-interest.formula.terms.0">A — final amount</li>
+          <li data-i18n="calculators.compound-interest.formula.terms.1">P — initial amount</li>
+          <li data-i18n="calculators.compound-interest.formula.terms.2">n — days in the time period</li>
+          <li data-i18n="calculators.compound-interest.formula.terms.3">d — interest rate of one day</li>
+          <li data-i18n="calculators.compound-interest.formula.terms.4">r — rate in its own period: year, month or day</li>
+          <li data-i18n="calculators.compound-interest.formula.terms.5">k — days in that period: 365, 365 / 12 or 1</li>
+        </ul>
+      </div>
         <p data-i18n="calculators.compound-interest.notes.0">The interest is compound: in each period the money earns interest on the amount at the end of the period before.</p>
         <p data-i18n="calculators.compound-interest.notes.1">The rate and the time period can use different units. The calculator turns the rate into the rate of one day, so the period is used as it is, with no rounding.</p>
         <p data-i18n="calculators.compound-interest.notes.2">A year counts 365 days and a month counts 365 / 12 days, about 30.42. The three units share one formula, so a rate per month over one year compounds exactly 12 times.</p>
@@ -146,9 +169,13 @@
       </div>
       <div class="how-examples">
         <h3 data-i18n="ui.example">Example</h3>
-          <p data-i18n="calculators.compound-interest.examples.0">Start with $1,000 at 10% per year for 2 years. The final amount is $1,210.00 and the interest is $210.00, which is 21.00% of the start and 17.36% of the final amount.</p>
-          <p data-i18n="calculators.compound-interest.examples.1">Start with $2,000 at 12% per year for 18 months. The final amount is $2,370.59 and the interest is $370.59, which is 18.53% of the start.</p>
-          <p data-i18n="calculators.compound-interest.examples.2">Start with $1,000 at 0.033% per day for 90 days. The final amount is $1,030.14 and the interest is $30.14, which is 3.01% of the start.</p>
+        <ol class="steps">
+          <li data-i18n="calculators.compound-interest.examples.0">Take $1,000 at 10% per year for 2 years. P = 1,000, r = 10% and n = 730 days, because 2 years are 2 × 365.</li>
+          <li data-i18n="calculators.compound-interest.examples.1">First turn the yearly rate into a daily rate. One year has 365 days, so k = 365. The daily rate is d = (1 + 0.10)^(1 / 365) − 1 = 0.00026116, about 0.0261% per day.</li>
+          <li data-i18n="calculators.compound-interest.examples.2">Now apply the main formula over 730 days. The growth is (1 + 0.00026116)^730 = 1.21, so the final amount is A = 1,000 × 1.21 = $1,210.00.</li>
+          <li data-i18n="calculators.compound-interest.examples.3">The interest is the final amount minus the initial amount: 1,210.00 − 1,000 = $210.00. Against the start, the interest is 210 / 1,000 = 21.00%. Against the final amount, it is 210 / 1,210 = 17.36%.</li>
+          <li data-i18n="calculators.compound-interest.examples.4">The second year earns more than the first because it also earns interest on the interest of the first year. That is what makes the interest compound.</li>
+        </ol>
       </div>
     </div>
   </section>

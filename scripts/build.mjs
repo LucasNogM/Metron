@@ -43,7 +43,7 @@ for (const lang of site.langs) {
     need(t.site?.[key], `${lang}: site.${key}`);
   }
   for (const key of [
-    "language", "home", "categories", "calculate", "reset", "results", "optional",
+    "language", "home", "categories", "reset", "results", "optional", "increase", "decrease",
     "errorRequired", "errorNumber", "errorMin", "errorMax", "howItWorks"
   ]) {
     need(t.ui?.[key], `${lang}: ui.${key}`);
@@ -76,6 +76,8 @@ for (const lang of site.langs) {
     for (const output of outputsOf(calc)) need(c.hints?.[output.key], `${lang}: ${calc.slug}.hints.${output.key}`);
     need(Array.isArray(c.notes) && c.notes.length > 0, `${lang}: ${calc.slug}.notes`);
     need(Array.isArray(c.examples) && c.examples.length > 0, `${lang}: ${calc.slug}.examples`);
+    need(Array.isArray(c.formula?.lines) && c.formula.lines.length > 0, `${lang}: ${calc.slug}.formula.lines`);
+    need(Array.isArray(c.formula?.terms) && c.formula.terms.length > 0, `${lang}: ${calc.slug}.formula.terms`);
   }
 }
 
@@ -229,6 +231,9 @@ ${footer}
 
 const infoIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg>`;
 
+const chevronUp = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg>`;
+const chevronDown = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>`;
+
 // A small button with a short explanation. The tooltip is drawn by CSS, not by the browser.
 function hintMarkup(calc, key) {
   const c = t0.calculators[calc.slug];
@@ -280,10 +285,18 @@ ${options}
             </select>`;
   }
 
+  // Two small arrows raise or lower the number, so the visitor can click instead of typing.
+  const step = Number(field.step) || 1;
+  const stepper = `
+            <span class="stepper">
+              <button type="button" class="step-btn" data-step="${step}" data-dir="up" data-i18n-aria="ui.increase">${chevronUp}</button>
+              <button type="button" class="step-btn" data-step="${step}" data-dir="down" data-i18n-aria="ui.decrease">${chevronDown}</button>
+            </span>`;
+
   return `      <div class="field">
         <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}${hintMarkup(calc, field.key)}</label>
         <div class="input-row">
-          ${wrap.replaceAll("\n", "\n  ")}${select}
+          ${wrap.replaceAll("\n", "\n  ")}${select}${stepper}
         </div>
         <p class="error" data-error-for="${field.key}" hidden></p>
       </div>`;
@@ -315,8 +328,24 @@ async function calculatorPage(calc) {
     .join("\n");
 
   const examples = c.examples
-    .map((example, index) => `          <p data-i18n="calculators.${calc.slug}.examples.${index}">${esc(example)}</p>`)
+    .map((example, index) => `          <li data-i18n="calculators.${calc.slug}.examples.${index}">${esc(example)}</li>`)
     .join("\n");
+
+  const formula = `<div class="formula">
+        <p class="formula-line" data-i18n="calculators.${calc.slug}.formula.lines.0">${esc(c.formula.lines[0])}</p>
+${c.formula.lines
+  .slice(1)
+  .map(
+    (line, index) =>
+      `        <p class="formula-line" data-i18n="calculators.${calc.slug}.formula.lines.${index + 1}">${esc(line)}</p>`
+  )
+  .join("\n")}
+        <ul class="formula-terms">
+${c.formula.terms
+  .map((term, index) => `          <li data-i18n="calculators.${calc.slug}.formula.terms.${index}">${esc(term)}</li>`)
+  .join("\n")}
+        </ul>
+      </div>`;
 
   const messages = JSON.stringify({
     errorRequired: t0.ui.errorRequired,
@@ -349,7 +378,6 @@ ${header({ homeHref: `${assetPrefix}index.html` })}
     <form class="panel form" data-calc="${calc.slug}" novalidate>
 ${calc.fields.map((field) => fieldMarkup(calc, field)).join("\n")}
       <div class="actions">
-        <button class="btn-primary" type="submit" data-i18n="ui.calculate">${esc(t0.ui.calculate)}</button>
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">${esc(t0.ui.reset)}</button>
       </div>
     </form>
@@ -364,11 +392,14 @@ ${outputs}
     <h2 data-i18n="ui.howItWorks">${esc(t0.ui.howItWorks)}</h2>
     <div class="how-grid">
       <div class="how-rules">
+${formula}
 ${notes}
       </div>
       <div class="how-examples">
         <h3 data-i18n="ui.example">${esc(t0.ui.example)}</h3>
+        <ol class="steps">
 ${examples}
+        </ol>
       </div>
     </div>
   </section>

@@ -10,7 +10,6 @@
     "language": "Idioma",
     "home": "Início",
     "categories": "Categorias",
-    "calculate": "Calcular",
     "reset": "Limpar",
     "results": "Resultados",
     "optional": "opcional",
@@ -21,7 +20,9 @@
     "errorForm": "Confira os campos destacados.",
     "howItWorks": "Como funciona",
     "example": "Exemplo",
-    "info": "Mais informações"
+    "info": "Mais informações",
+    "increase": "Aumentar",
+    "decrease": "Diminuir"
   },
   "groups": {
     "finance": {
@@ -71,6 +72,20 @@
         "interestPerPrincipal": "Quanto o dinheiro cresceu em relação ao início.",
         "interestPerFinal": "A parte do montante final que veio dos juros."
       },
+      "formula": {
+        "lines": [
+          "A = P × (1 + d)^n",
+          "d = (1 + r)^(1 / k) − 1"
+        ],
+        "terms": [
+          "A — montante final",
+          "P — valor inicial",
+          "n — dias do prazo",
+          "d — taxa de juro de um dia",
+          "r — taxa no próprio período: ano, mês ou dia",
+          "k — dias desse período: 365, 365 / 12 ou 1"
+        ]
+      },
       "notes": [
         "O juro é composto: em cada período o dinheiro rende juro sobre o valor do fim do período anterior.",
         "A taxa e o prazo podem usar unidades diferentes. A calculadora converte a taxa para a taxa de um dia, então o prazo é usado como está, sem arredondar.",
@@ -78,9 +93,11 @@
         "Taxa ao ano dividida por 12 não é a mesma coisa que a taxa mensal equivalente. Aqui a conta usa a taxa equivalente."
       ],
       "examples": [
-        "Comece com $1.000 a 10% ao ano por 2 anos. O montante final é $1.210,00 e os juros são $210,00, ou seja, 21,00% do início e 17,36% do montante final.",
-        "Comece com $2.000 a 12% ao ano por 18 meses. O montante final é $2.370,59 e os juros são $370,59, que são 18,53% do início.",
-        "Comece com $1.000 a 0,033% ao dia por 90 dias. O montante final é $1.030,14 e os juros são $30,14, ou seja, 3,01% do início."
+        "Pegue $1.000 a 10% ao ano por 2 anos. P = 1.000, r = 10% e n = 730 dias, porque 2 anos são 2 × 365.",
+        "Primeiro transforme a taxa anual em taxa diária. Um ano tem 365 dias, então k = 365. A taxa diária é d = (1 + 0,10)^(1 / 365) − 1 = 0,00026116, cerca de 0,0261% ao dia.",
+        "Agora aplique a fórmula principal em 730 dias. O crescimento é (1 + 0,00026116)^730 = 1,21, então o montante final é A = 1.000 × 1,21 = $1.210,00.",
+        "Os juros são o montante final menos o valor inicial: 1.210,00 − 1.000 = $210,00. Em relação ao início, os juros são 210 / 1.000 = 21,00%. Em relação ao montante final, são 210 / 1.210 = 17,36%.",
+        "O segundo ano rende mais que o primeiro porque também rende juro sobre o juro do primeiro ano. É isso que faz o juro ser composto."
       ]
     }
   }

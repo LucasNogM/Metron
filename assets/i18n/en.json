@@ -10,7 +10,6 @@
     "language": "Language",
     "home": "Home",
     "categories": "Categories",
-    "calculate": "Calculate",
     "reset": "Reset",
     "results": "Results",
     "optional": "optional",
@@ -21,7 +20,9 @@
     "errorForm": "Check the highlighted fields.",
     "howItWorks": "How it works",
     "example": "Example",
-    "info": "More information"
+    "info": "More information",
+    "increase": "Increase",
+    "decrease": "Decrease"
   },
   "groups": {
     "finance": {
@@ -71,6 +72,20 @@
         "interestPerPrincipal": "How much bigger the money got, compared to the start.",
         "interestPerFinal": "The part of the final amount that came from interest."
       },
+      "formula": {
+        "lines": [
+          "A = P × (1 + d)^n",
+          "d = (1 + r)^(1 / k) − 1"
+        ],
+        "terms": [
+          "A — final amount",
+          "P — initial amount",
+          "n — days in the time period",
+          "d — interest rate of one day",
+          "r — rate in its own period: year, month or day",
+          "k — days in that period: 365, 365 / 12 or 1"
+        ]
+      },
       "notes": [
         "The interest is compound: in each period the money earns interest on the amount at the end of the period before.",
         "The rate and the time period can use different units. The calculator turns the rate into the rate of one day, so the period is used as it is, with no rounding.",
@@ -78,9 +93,11 @@
         "A yearly rate divided by 12 is not the same as the equivalent monthly rate. This calculator uses the equivalent rate."
       ],
       "examples": [
-        "Start with $1,000 at 10% per year for 2 years. The final amount is $1,210.00 and the interest is $210.00, which is 21.00% of the start and 17.36% of the final amount.",
-        "Start with $2,000 at 12% per year for 18 months. The final amount is $2,370.59 and the interest is $370.59, which is 18.53% of the start.",
-        "Start with $1,000 at 0.033% per day for 90 days. The final amount is $1,030.14 and the interest is $30.14, which is 3.01% of the start."
+        "Take $1,000 at 10% per year for 2 years. P = 1,000, r = 10% and n = 730 days, because 2 years are 2 × 365.",
+        "First turn the yearly rate into a daily rate. One year has 365 days, so k = 365. The daily rate is d = (1 + 0.10)^(1 / 365) − 1 = 0.00026116, about 0.0261% per day.",
+        "Now apply the main formula over 730 days. The growth is (1 + 0.00026116)^730 = 1.21, so the final amount is A = 1,000 × 1.21 = $1,210.00.",
+        "The interest is the final amount minus the initial amount: 1,210.00 − 1,000 = $210.00. Against the start, the interest is 210 / 1,000 = 21.00%. Against the final amount, it is 210 / 1,210 = 17.36%.",
+        "The second year earns more than the first because it also earns interest on the interest of the first year. That is what makes the interest compound."
       ]
     }
   }

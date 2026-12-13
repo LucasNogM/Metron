@@ -110,6 +110,12 @@ function formatBound(value) {
   return new Intl.NumberFormat(currentLang(), { maximumFractionDigits: 6 }).format(value);
 }
 
+function boundOf(input, name) {
+  const raw = input.dataset[name];
+  if (raw === undefined || raw === "") return null;
+  return Number(raw);
+}
+
 export function bindForm(form, onValues) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -119,6 +125,28 @@ export function bindForm(form, onValues) {
       return;
     }
     onValues(result.values);
+  });
+
+  // The arrows next to a field change its number by the step of the field.
+  form.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-dir]");
+    if (!button) return;
+    const input = button.closest(".input-row")?.querySelector("[data-key]");
+    if (!input) return;
+
+    const step = Number(button.dataset.step) || 1;
+    const sign = button.dataset.dir === "down" ? -1 : 1;
+    const current = parseNumber(input.value.trim() || "0");
+    let next = (Number.isFinite(current) ? current : 0) + sign * step;
+
+    const min = boundOf(input, "min");
+    const max = boundOf(input, "max");
+    if (min !== null && next < min) next = min;
+    if (max !== null && next > max) next = max;
+
+    // Drop the float noise that 0.5 steps can add: 10.300000000000001 becomes 10.3.
+    input.value = String(Math.round(next * 1e6) / 1e6);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
   });
 
   form.addEventListener("input", () => {

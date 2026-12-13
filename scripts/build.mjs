@@ -7,7 +7,7 @@ import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
-const out = path.join(root, "docs");
+const out = path.join(root, "site");
 
 const catalog = JSON.parse(await readFile(path.join(root, "assets/calculators.json"), "utf8"));
 const { site, groups, calculators } = catalog;
@@ -357,4 +357,4 @@ for (const lang of site.langs) {
   }
 }
 
-console.log(`Built ${site.langs.length * (calculators.length + 1) + 1} pages into docs/.`);
+console.log(`Built ${site.langs.length * (calculators.length + 1) + 1} pages into site/.`);

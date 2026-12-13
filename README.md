@@ -18,7 +18,7 @@ English is the default. Every page exists at the same path in each language:
 
 Group keys and calculator slugs stay in English in all languages, so a link is always `/{lang}/{group}/{slug}.html`.
 
-The published site lives in `docs/`, which is the folder GitHub Pages serves. The repository root keeps only the source: the catalog, the text files, the styles, the icons and the build script. Adding a language means adding one folder inside `docs/` after a build, not a new folder next to the source.
+The published site lives in `site/`, which is the folder the Pages workflow uploads. The repository root keeps only the source: the catalog, the text files, the styles, the icons and the build script. Adding a language means adding one folder inside `site/` after a build, not a new folder next to the source.
 
 ## Structure
 
@@ -31,12 +31,13 @@ assets/                source, copied into docs/ on each build
   icons/               one SVG per calculator, plus logo and favicon
   calc/                one module per calculator (math and rendering)
   shared/              number formatting and form validation
-scripts/build.mjs      generates docs/ from the catalog
+scripts/build.mjs      generates site/ from the catalog
 scripts/serve.mjs      local preview server
-docs/                  published site, generated. Do not edit by hand.
+site/                  published site, generated. Do not edit by hand.
   index.html           redirect to the visitor's language
   assets/              copy of assets/
   en/ pt/ es/          home page and calculator pages
+.github/workflows/pages.yml   uploads site/ to GitHub Pages
 ```
 
 ## Build
@@ -45,7 +46,7 @@ docs/                  published site, generated. Do not edit by hand.
 node scripts/build.mjs
 ```
 
-The script reads the catalog and the three JSON text files, clears `docs/`, copies `assets/` into it and writes the home page and the calculator pages. It stops with a list of problems if a translation or a field label is missing.
+The script reads the catalog and the three JSON text files, clears `site/`, copies `assets/` into it and writes the home page and the calculator pages. It stops with a list of problems if a translation or a field label is missing.
 
 ## Local preview
 
@@ -63,10 +64,10 @@ Then open `http://127.0.0.1:8000/`. Bun works too: `bun scripts/serve.mjs`.
 2. Add the text to the three files in `assets/i18n/`.
 3. Add the icon to `assets/icons/`.
 4. Add the math to `assets/calc/{slug}.js` with the `compute` function and a render call.
-5. Run `node scripts/build.mjs` and commit `docs/` too.
+5. Run `node scripts/build.mjs` and commit `site/` too.
 
 ## Deploy
 
-GitHub Pages serves the `main` branch from the `/docs` folder. Push, and the site updates in about a minute.
+A push to `main` runs `.github/workflows/pages.yml`, which uploads the `site/` folder to GitHub Pages.
 
-If Pages is not set up yet: repository Settings → Pages → Source `Deploy from a branch` → Branch `main`, folder `/docs`.
+If Pages is not set up yet: repository Settings → Pages → Source: `GitHub Actions`.

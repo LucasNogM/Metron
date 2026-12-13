@@ -1,7 +1,8 @@
 /* Reads and checks the fields of a generated form.
    The generator writes data attributes from assets/calculators.json.
-   Messages come from the JSON block that each page carries. */
-const MESSAGES = (() => {
+   Messages come from the JSON block that each page carries. The block is
+   replaced when the visitor changes the language, so it is read on each call. */
+function messages() {
   const node = document.getElementById("messages");
   if (!node) return {};
   try {
@@ -9,9 +10,11 @@ const MESSAGES = (() => {
   } catch {
     return {};
   }
-})();
+}
 
-const LANG = document.documentElement.lang || "en";
+function currentLang() {
+  return document.documentElement.lang || "en";
+}
 
 function fill(template, values) {
   return Object.entries(values).reduce(
@@ -43,6 +46,7 @@ function parseNumber(raw) {
 }
 
 export function readFields(form) {
+  const texts = messages();
   const values = {};
   let firstInvalid = null;
 
@@ -72,24 +76,24 @@ export function readFields(form) {
 
     if (raw === "") {
       values[key] = null;
-      if (required) fail(MESSAGES.errorRequired || "Required.");
+      if (required) fail(texts.errorRequired || "Required.");
       continue;
     }
 
     const number = parseNumber(raw);
     if (!Number.isFinite(number)) {
       values[key] = null;
-      fail(MESSAGES.errorNumber || "Enter a number.");
+      fail(texts.errorNumber || "Enter a number.");
       continue;
     }
     if (min !== null && number < min) {
       values[key] = null;
-      fail(fill(MESSAGES.errorMin || "Minimum {min}.", { min: formatBound(min) }));
+      fail(fill(texts.errorMin || "Minimum {min}.", { min: formatBound(min) }));
       continue;
     }
     if (max !== null && number > max) {
       values[key] = null;
-      fail(fill(MESSAGES.errorMax || "Maximum {max}.", { max: formatBound(max) }));
+      fail(fill(texts.errorMax || "Maximum {max}.", { max: formatBound(max) }));
       continue;
     }
 
@@ -100,7 +104,7 @@ export function readFields(form) {
 }
 
 function formatBound(value) {
-  return new Intl.NumberFormat(LANG, { maximumFractionDigits: 6 }).format(value);
+  return new Intl.NumberFormat(currentLang(), { maximumFractionDigits: 6 }).format(value);
 }
 
 export function bindForm(form, onValues) {

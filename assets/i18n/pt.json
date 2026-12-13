@@ -9,13 +9,10 @@
   "ui": {
     "language": "Idioma",
     "home": "Início",
-    "calculators": "calculadoras",
-    "oneCalculator": "calculadora",
     "calculate": "Calcular",
     "reset": "Limpar",
     "results": "Resultados",
     "optional": "opcional",
-    "allCategories": "Todas as categorias",
     "errorRequired": "Preencha este campo.",
     "errorNumber": "Digite um número.",
     "errorMin": "Digite {min} ou mais.",

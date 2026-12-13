@@ -110,21 +110,25 @@ a:hover {
   flex: none;
 }
 
-.lang-switch a {
+.lang-switch button {
   padding: 3px 9px;
+  border: 0;
   border-radius: 999px;
+  background: transparent;
   color: var(--text-3);
+  font-family: inherit;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  cursor: pointer;
 }
 
-.lang-switch a:hover {
+.lang-switch button:hover {
   color: var(--text);
 }
 
-.lang-switch a[aria-current="true"] {
+.lang-switch button[aria-pressed="true"] {
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -528,7 +532,7 @@ button {
     display: none;
   }
 
-  .lang-switch a {
+  .lang-switch button {
     padding: 3px 7px;
     font-size: 0.7rem;
   }

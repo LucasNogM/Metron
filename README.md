@@ -2,72 +2,86 @@
 
 **[https://lucasnogm.github.io/Metron/](https://lucasnogm.github.io/Metron/)**
 
-Free online calculators for money, dates, units of measure and everyday math. No sign-up, no ads, no tracking.
+## What this is
 
-The site is static HTML. Every page is generated from a catalog, so a calculator is described once and published in English, Portuguese and Spanish.
+Metron is a set of free online calculators for everyday questions: how much a monthly saving grows, how many days are between two dates, how a price converts between units, how much income tax comes out of a payslip, and similar.
+
+The rules of the site:
+
+- **One question per page.** Each calculator does one thing and shows the result in one screen.
+- **No account, no ads, no tracking.** Nothing asks for an email, and no script reads what you type.
+- **Three languages.** English, Portuguese and Spanish. The visitor picks one, and the choice stays for the next visit.
+- **Works without a server.** The whole site is static HTML, CSS and JavaScript.
+
+Calculators are grouped in categories, such as Finance, Calendar, Geography, Units of measure, Math, Labor and Utilities. The home page lists the categories and the calculators inside each one.
+
+The project is open source. Improvements, fixes and new calculators are welcome.
 
 ## Languages
 
-English is the default. Every page exists at the same path in each language:
+The text of the site lives in one file per language, in `assets/i18n/`. The pages are built in English, and the language buttons in the header swap the text in place, without a new page and without a reload.
+
+The choice is kept in the browser (`metron.lang`). A first-time visitor gets the language of the browser when it is one of the three, and English otherwise.
+
+Consequence to keep in mind: search engines see the English text, so the site is found in English. That is a known trade-off of this layout, accepted to keep one page per calculator.
+
+## URLs
 
 ```
-/en/finance/compound-interest.html
-/pt/finance/compound-interest.html
-/es/finance/compound-interest.html
+/                                     home
+/calculators/finance/compound-interest.html    one calculator
 ```
 
-Group keys and calculator slugs stay in English in all languages, so a link is always `/{lang}/{group}/{slug}.html`.
-
-The published site lives in `site/`, which is the folder the Pages workflow uploads. The repository root keeps only the source: the catalog, the text files, the styles, the icons and the build script. Adding a language means adding one folder inside `site/` after a build, not a new folder next to the source.
+The first part after `calculators/` is the category, the last is the calculator. Slugs and category names are in English, lowercase and hyphenated. Because the category is part of the address, renaming a category later breaks old links.
 
 ## Structure
 
 ```
-assets/                source, copied into docs/ on each build
-  theme.css            color tokens and measurements (:root only)
-  styles.css           layout and components, reads the tokens
-  calculators.json     catalog: groups, slugs, icons, form fields, outputs
-  i18n/{en,pt,es}.json interface text, group names, calculator text
-  icons/               one SVG per calculator, plus logo and favicon
-  calc/                one module per calculator (math and rendering)
-  shared/              number formatting and form validation
-scripts/build.mjs      generates site/ from the catalog
-scripts/serve.mjs      local preview server
-site/                  published site, generated. Do not edit by hand.
-  index.html           redirect to the visitor's language
-  assets/              copy of assets/
-  en/ pt/ es/          home page and calculator pages
-.github/workflows/pages.yml   uploads site/ to GitHub Pages
+index.html                        home
+calculators/
+  finance/compound-interest.html  one file per calculator, one folder per category
+assets/
+  theme.css                       colors and measurements, all in :root
+  styles.css                      layout and components, reads the variables
+  calculators.json                catalog: categories, slugs, icons, form fields, outputs
+  i18n/{en,pt,es}.json            all text of the site
+  icons/                          one SVG per calculator, plus logo and favicon
+  calc/                           one module per calculator: the math and its results
+  shared/                         language switch, number formatting, form validation
+scripts/
+  build.mjs                       generates index.html and the calculator pages
+  serve.mjs                       local preview server
 ```
 
-## Build
-
-```bash
-node scripts/build.mjs
-```
-
-The script reads the catalog and the three JSON text files, clears `site/`, copies `assets/` into it and writes the home page and the calculator pages. It stops with a list of problems if a translation or a field label is missing.
-
-## Local preview
-
-The pages use ES modules, so they need a server, not a double click:
-
-```bash
-node scripts/serve.mjs
-```
-
-Then open `http://127.0.0.1:8000/`. Bun works too: `bun scripts/serve.mjs`.
+No color is written in a page. The pages read `theme.css`, and every color, radius and width comes from a variable there.
 
 ## Adding a calculator
 
-1. Add the entry to `assets/calculators.json`: slug, group, icon, fields and outputs.
-2. Add the text to the three files in `assets/i18n/`.
-3. Add the icon to `assets/icons/`.
-4. Add the math to `assets/calc/{slug}.js` with the `compute` function and a render call.
-5. Run `node scripts/build.mjs` and commit `site/` too.
+1. Add an entry to `assets/calculators.json`: slug, category, icon, form fields (with `required` and `default`), and the outputs to show.
+2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, output labels and notes.
+3. Add the icon to `assets/icons/`, named after the slug.
+4. Add `assets/calc/{slug}.js` with a `compute` function that takes numbers and returns numbers, then renders the outputs.
+5. Run `node scripts/build.mjs`.
+
+If a translation or a field label is missing, the build stops and prints the list of what is missing. It does not write a half-empty page.
+
+## Build and preview
+
+```bash
+node scripts/build.mjs
+node scripts/serve.mjs
+```
+
+Open `http://127.0.0.1:8000/`. Bun works too: `bun scripts/build.mjs` and `bun scripts/serve.mjs`.
+
+A double click on `index.html` does not work, because the pages use ES modules and the browser blocks them on `file://`. Use the server above.
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/pages.yml`, which uploads the `site/` folder to GitHub Pages.
+GitHub Pages serves the `main` branch from the repository root. Push, and the site updates in about a minute.
 
-If Pages is not set up yet: repository Settings → Pages → Source: `GitHub Actions`.
+If Pages is not set up yet: repository Settings → Pages → Source `Deploy from a branch` → Branch `main`, folder `/ (root)`.
+
+## License
+
+Icons, styles and code are original to this project. No third-party icon set is used.

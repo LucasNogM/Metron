@@ -143,7 +143,8 @@ a:hover {
 /* ---------- page head ---------- */
 
 .page-head {
-  padding: 30px 0 6px;
+  padding: 28px 0 8px;
+  text-align: center;
 }
 
 .page-head h1 {
@@ -155,9 +156,9 @@ a:hover {
 
 .page-head p {
   margin: 0;
-  max-width: 72ch;
   color: var(--text-2);
   font-size: 0.9rem;
+  text-wrap: balance;
 }
 
 /* ---------- groups and cards ---------- */
@@ -548,7 +549,7 @@ button {
   }
 
   .page-head {
-    padding: 22px 0 4px;
+    padding: 20px 0 4px;
   }
 
   .site-nav {

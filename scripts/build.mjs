@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /* Generates every page from assets/calculators.json and assets/i18n/*.json.
    Run: node scripts/build.mjs */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, cp } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
+const out = path.join(root, "docs");
 
 const catalog = JSON.parse(await readFile(path.join(root, "assets/calculators.json"), "utf8"));
 const { site, groups, calculators } = catalog;
@@ -338,18 +339,22 @@ ${site.langs.map((lang) => `  <link rel="alternate" hreflang="${lang}" href="${e
 
 /* ---------- write ---------- */
 
-await writeFile(path.join(root, "index.html"), rootPage, "utf8");
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
+await cp(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
+
+await writeFile(path.join(out, "index.html"), rootPage, "utf8");
 
 for (const lang of site.langs) {
-  const homeFile = path.join(root, lang, "index.html");
+  const homeFile = path.join(out, lang, "index.html");
   await mkdir(path.dirname(homeFile), { recursive: true });
   await writeFile(homeFile, await homePage(lang), "utf8");
 
   for (const calc of calculators) {
-    const file = path.join(root, lang, calc.group, `${calc.slug}.html`);
+    const file = path.join(out, lang, calc.group, `${calc.slug}.html`);
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, await calculatorPage(lang, calc), "utf8");
   }
 }
 
-console.log(`Built ${site.langs.length * (calculators.length + 1) + 1} pages.`);
+console.log(`Built ${site.langs.length * (calculators.length + 1) + 1} pages into docs/.`);

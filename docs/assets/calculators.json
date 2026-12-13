@@ -1,0 +1,70 @@
+{
+  "site": {
+    "name": "Metron",
+    "baseUrl": "https://lucasnogm.github.io/Metron",
+    "defaultLang": "en",
+    "langs": ["en", "pt", "es"]
+  },
+  "groups": [
+    { "key": "finance", "order": 1 }
+  ],
+  "calculators": [
+    {
+      "slug": "compound-interest",
+      "group": "finance",
+      "order": 1,
+      "icon": "compound-interest.svg",
+      "fields": [
+        {
+          "key": "principal",
+          "type": "number",
+          "unit": "currency",
+          "min": 0,
+          "step": "any",
+          "default": 1000,
+          "required": true
+        },
+        {
+          "key": "contribution",
+          "type": "number",
+          "unit": "currency",
+          "min": 0,
+          "step": "any",
+          "default": 200,
+          "required": true
+        },
+        {
+          "key": "monthlyRate",
+          "type": "number",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "step": "any",
+          "default": 0.8,
+          "required": true
+        },
+        {
+          "key": "months",
+          "type": "number",
+          "unit": "months",
+          "min": 1,
+          "max": 1200,
+          "step": "1",
+          "default": 120,
+          "required": true
+        },
+        {
+          "key": "annualIncrease",
+          "type": "number",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "step": "any",
+          "default": null,
+          "required": false
+        }
+      ],
+      "outputs": ["finalAmount", "totalContributed", "interestEarned"]
+    }
+  ]
+}

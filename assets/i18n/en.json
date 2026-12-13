@@ -33,7 +33,7 @@
     "compound-interest": {
       "title": "Compound interest",
       "description": "Enter an initial amount, an interest rate and a time period. See the final amount, the interest and how much each one represents.",
-      "summary": "How much an amount becomes in a time period, at a rate per year or per month.",
+      "summary": "How much an amount becomes in a time period, at a rate per year, per month or per day.",
       "fields": {
         "principal": "Initial amount",
         "interestRate": "Interest rate",
@@ -47,11 +47,13 @@
       "selects": {
         "ratePeriod": {
           "year": "per year",
-          "month": "per month"
+          "month": "per month",
+          "day": "per day"
         },
         "periodUnit": {
           "years": "years",
-          "months": "months"
+          "months": "months",
+          "days": "days"
         }
       },
       "outputs": {
@@ -71,12 +73,14 @@
       },
       "notes": [
         "The interest is compound: in each period the money earns interest on the amount at the end of the period before.",
-        "The rate and the time period can use different units. The calculator turns the rate into the rate of one month, so a rate per year with a period in months uses 18 months as they are, with no rounding.",
-        "A yearly rate divided by 12 is not the same as the equivalent monthly rate. This calculator uses the equivalent monthly rate."
+        "The rate and the time period can use different units. The calculator turns the rate into the rate of one day, so the period is used as it is, with no rounding.",
+        "A year counts 365 days and a month counts 365 / 12 days, about 30.42. The three units share one formula, so a rate per month over one year compounds exactly 12 times.",
+        "A yearly rate divided by 12 is not the same as the equivalent monthly rate. This calculator uses the equivalent rate."
       ],
       "examples": [
         "Start with $1,000 at 10% per year for 2 years. The final amount is $1,210.00 and the interest is $210.00, which is 21.00% of the start and 17.36% of the final amount.",
-        "Start with $2,000 at 12% per year for 18 months. 18 months are 1.5 years, so the final amount is $2,370.59 and the interest is $370.59, which is 18.53% of the start."
+        "Start with $2,000 at 12% per year for 18 months. The final amount is $2,370.59 and the interest is $370.59, which is 18.53% of the start.",
+        "Start with $1,000 at 0.033% per day for 90 days. The final amount is $1,030.14 and the interest is $30.14, which is 3.01% of the start."
       ]
     }
   }

@@ -11,20 +11,28 @@ function currentLang() {
   return document.documentElement.lang || "en";
 }
 
-// Months are the base unit. Years are only a label for 12 months, so a period
-// in years and a period in months go through the same math.
-const MONTHS_PER_YEAR = 12;
+/* Days are the base unit, so years, months and days share one formula.
+   A year counts 365 days and a month counts 365/12 days, so a rate per month
+   over one year compounds exactly 12 times. */
+const DAYS_PER_YEAR = 365;
+const DAYS_PER_MONTH = DAYS_PER_YEAR / 12;
+const DAYS = { year: DAYS_PER_YEAR, month: DAYS_PER_MONTH, day: 1 };
+const UNIT_DAYS = { years: DAYS_PER_YEAR, months: DAYS_PER_MONTH, days: 1 };
+
+const daysOf = (unit, amount) => (amount || 0) * (UNIT_DAYS[unit] ?? 1);
+const daysInPeriod = (unit) => DAYS[unit] ?? 1;
 
 export function compute({ principal, interestRate, ratePeriod, period, periodUnit }) {
   const start = principal || 0;
-  const months = periodUnit === "years" ? (period || 0) * MONTHS_PER_YEAR : period || 0;
+  const days = daysOf(periodUnit, period);
   const rate = (interestRate || 0) / 100;
 
-  // The rate may be per year or per month. Turn it into the rate of one month,
-  // so the exponent is always a whole number of months: 18 months stay 18.
-  const monthlyRate = ratePeriod === "year" ? Math.pow(1 + rate, 1 / MONTHS_PER_YEAR) - 1 : rate;
+  // The rate may be per year, per month or per day. Turn it into the rate of
+  // one day, so the exponent is always a number of days: 18 months stay 18 months.
+  const dailyRate =
+    ratePeriod === "day" ? rate : Math.pow(1 + rate, 1 / daysInPeriod(ratePeriod)) - 1;
 
-  const growth = Math.pow(1 + monthlyRate, months);
+  const growth = Math.pow(1 + dailyRate, days);
   const finalAmount = start * growth;
   const interest = finalAmount - start;
 

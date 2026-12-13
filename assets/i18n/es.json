@@ -33,7 +33,7 @@
     "compound-interest": {
       "title": "Interés compuesto",
       "description": "Escriba un monto inicial, una tasa de interés y un plazo. Vea el monto final, el interés y cuánto representa cada uno.",
-      "summary": "Cuánto crece un monto en un plazo, con tasa anual o mensual.",
+      "summary": "Cuánto crece un monto en un plazo, con tasa anual, mensual o diaria.",
       "fields": {
         "principal": "Monto inicial",
         "interestRate": "Tasa de interés",
@@ -47,11 +47,13 @@
       "selects": {
         "ratePeriod": {
           "year": "por año",
-          "month": "por mes"
+          "month": "por mes",
+          "day": "por día"
         },
         "periodUnit": {
           "years": "años",
-          "months": "meses"
+          "months": "meses",
+          "days": "días"
         }
       },
       "outputs": {
@@ -71,12 +73,14 @@
       },
       "notes": [
         "El interés es compuesto: en cada período el dinero gana interés sobre el valor del final del período anterior.",
-        "La tasa y el plazo pueden usar unidades distintas. La calculadora convierte la tasa a la tasa de un mes, así que una tasa anual con plazo en meses usa 18 meses de verdad, sin redondear.",
+        "La tasa y el plazo pueden usar unidades distintas. La calculadora convierte la tasa a la tasa de un día, así que el plazo se usa tal como está, sin redondear.",
+        "Un año tiene 365 días y un mes tiene 365 / 12 días, unos 30,42. Las tres unidades usan la misma fórmula, así que una tasa mensual durante un año rinde exactamente 12 veces.",
         "La tasa anual dividida por 12 no es lo mismo que la tasa mensual equivalente. Aquí la cuenta usa la tasa equivalente."
       ],
       "examples": [
         "Empiece con $1.000 al 10% anual durante 2 años. El monto final es $1.210,00 y el interés es $210,00, es decir, el 21,00% del inicio y el 17,36% del monto final.",
-        "Empiece con $2.000 al 12% anual durante 18 meses. El monto final es $2.370,59 y el interés es $370,59, que es el 18,53% del inicio."
+        "Empiece con $2.000 al 12% anual durante 18 meses. El monto final es $2.370,59 y el interés es $370,59, que es el 18,53% del inicio.",
+        "Empiece con $1.000 al 0,033% diario durante 90 días. El monto final es $1.030,14 y el interés es $30,14, es decir, el 3,01% del inicio."
       ]
     }
   }

@@ -35,7 +35,7 @@
           "select": {
             "key": "ratePeriod",
             "default": "year",
-            "options": ["year", "month"]
+            "options": ["year", "month", "day"]
           }
         },
         {
@@ -49,7 +49,7 @@
           "select": {
             "key": "periodUnit",
             "default": "years",
-            "options": ["years", "months"]
+            "options": ["years", "months", "days"]
           }
         }
       ],

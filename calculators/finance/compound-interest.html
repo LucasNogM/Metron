@@ -72,6 +72,7 @@
             <select class="unit-select" data-select="ratePeriod" data-i18n-aria="calculators.compound-interest.fields.interestRate">
               <option value="year" selected data-i18n="calculators.compound-interest.selects.ratePeriod.year">per year</option>
               <option value="month" data-i18n="calculators.compound-interest.selects.ratePeriod.month">per month</option>
+              <option value="day" data-i18n="calculators.compound-interest.selects.ratePeriod.day">per day</option>
             </select>
         </div>
         <p class="error" data-error-for="interestRate" hidden></p>
@@ -90,6 +91,7 @@
             <select class="unit-select" data-select="periodUnit" data-i18n-aria="calculators.compound-interest.fields.period">
               <option value="years" selected data-i18n="calculators.compound-interest.selects.periodUnit.years">years</option>
               <option value="months" data-i18n="calculators.compound-interest.selects.periodUnit.months">months</option>
+              <option value="days" data-i18n="calculators.compound-interest.selects.periodUnit.days">days</option>
             </select>
         </div>
         <p class="error" data-error-for="period" hidden></p>
@@ -138,13 +140,15 @@
     <div class="how-grid">
       <div class="how-rules">
         <p data-i18n="calculators.compound-interest.notes.0">The interest is compound: in each period the money earns interest on the amount at the end of the period before.</p>
-        <p data-i18n="calculators.compound-interest.notes.1">The rate and the time period can use different units. The calculator turns the rate into the rate of one month, so a rate per year with a period in months uses 18 months as they are, with no rounding.</p>
-        <p data-i18n="calculators.compound-interest.notes.2">A yearly rate divided by 12 is not the same as the equivalent monthly rate. This calculator uses the equivalent monthly rate.</p>
+        <p data-i18n="calculators.compound-interest.notes.1">The rate and the time period can use different units. The calculator turns the rate into the rate of one day, so the period is used as it is, with no rounding.</p>
+        <p data-i18n="calculators.compound-interest.notes.2">A year counts 365 days and a month counts 365 / 12 days, about 30.42. The three units share one formula, so a rate per month over one year compounds exactly 12 times.</p>
+        <p data-i18n="calculators.compound-interest.notes.3">A yearly rate divided by 12 is not the same as the equivalent monthly rate. This calculator uses the equivalent rate.</p>
       </div>
       <div class="how-examples">
         <h3 data-i18n="ui.example">Example</h3>
           <p data-i18n="calculators.compound-interest.examples.0">Start with $1,000 at 10% per year for 2 years. The final amount is $1,210.00 and the interest is $210.00, which is 21.00% of the start and 17.36% of the final amount.</p>
-          <p data-i18n="calculators.compound-interest.examples.1">Start with $2,000 at 12% per year for 18 months. 18 months are 1.5 years, so the final amount is $2,370.59 and the interest is $370.59, which is 18.53% of the start.</p>
+          <p data-i18n="calculators.compound-interest.examples.1">Start with $2,000 at 12% per year for 18 months. The final amount is $2,370.59 and the interest is $370.59, which is 18.53% of the start.</p>
+          <p data-i18n="calculators.compound-interest.examples.2">Start with $1,000 at 0.033% per day for 90 days. The final amount is $1,030.14 and the interest is $30.14, which is 3.01% of the start.</p>
       </div>
     </div>
   </section>

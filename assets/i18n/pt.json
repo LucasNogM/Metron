@@ -33,7 +33,7 @@
     "compound-interest": {
       "title": "Juros compostos",
       "description": "Informe um valor inicial, uma taxa de juros e um prazo. Veja o montante final, os juros e quanto cada um representa.",
-      "summary": "Quanto um valor rende em um prazo, com taxa ao ano ou ao mês.",
+      "summary": "Quanto um valor rende em um prazo, com taxa ao ano, ao mês ou ao dia.",
       "fields": {
         "principal": "Valor inicial",
         "interestRate": "Taxa de juros",
@@ -47,11 +47,13 @@
       "selects": {
         "ratePeriod": {
           "year": "ao ano",
-          "month": "ao mês"
+          "month": "ao mês",
+          "day": "ao dia"
         },
         "periodUnit": {
           "years": "anos",
-          "months": "meses"
+          "months": "meses",
+          "days": "dias"
         }
       },
       "outputs": {
@@ -71,12 +73,14 @@
       },
       "notes": [
         "O juro é composto: em cada período o dinheiro rende juro sobre o valor do fim do período anterior.",
-        "A taxa e o prazo podem usar unidades diferentes. A calculadora converte a taxa para a taxa de um mês, então uma taxa ao ano com prazo em meses usa 18 meses de verdade, sem arredondar.",
+        "A taxa e o prazo podem usar unidades diferentes. A calculadora converte a taxa para a taxa de um dia, então o prazo é usado como está, sem arredondar.",
+        "Um ano tem 365 dias e um mês tem 365 / 12 dias, cerca de 30,42. As três unidades usam a mesma fórmula, então uma taxa ao mês por um ano rende exatamente 12 vezes.",
         "Taxa ao ano dividida por 12 não é a mesma coisa que a taxa mensal equivalente. Aqui a conta usa a taxa equivalente."
       ],
       "examples": [
         "Comece com $1.000 a 10% ao ano por 2 anos. O montante final é $1.210,00 e os juros são $210,00, ou seja, 21,00% do início e 17,36% do montante final.",
-        "Comece com $2.000 a 12% ao ano por 18 meses. O montante final é $2.370,59 e os juros são $370,59, que são 18,53% do início."
+        "Comece com $2.000 a 12% ao ano por 18 meses. O montante final é $2.370,59 e os juros são $370,59, que são 18,53% do início.",
+        "Comece com $1.000 a 0,033% ao dia por 90 dias. O montante final é $1.030,14 e os juros são $30,14, ou seja, 3,01% do início."
       ]
     }
   }

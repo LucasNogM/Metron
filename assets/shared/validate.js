@@ -38,6 +38,9 @@ function parseNumber(raw) {
   const separator = hasComma ? "," : hasDot ? "." : null;
   if (!separator) return Number(cleaned);
 
+  // Zero before a single separator is a decimal mark: 0.033 and 0,033 both mean 0.033.
+  if (/^0[.,]\d+$/.test(cleaned)) return Number(cleaned.replace(",", "."));
+
   // A single separator with groups of three digits is a thousands mark: 1.000 or 1,000.
   const grouped = new RegExp(`^\\d{1,3}(${separator}\\d{3})+$`);
   if (grouped.test(cleaned)) return Number(cleaned.replaceAll(separator, ""));

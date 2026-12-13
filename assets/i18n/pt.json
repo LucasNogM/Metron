@@ -32,43 +32,51 @@
   "calculators": {
     "compound-interest": {
       "title": "Juros compostos",
-      "description": "Calcule quanto um valor inicial mais aportes mensais rende com juros compostos e veja quanto do resultado vem dos juros.",
-      "summary": "Quanto um valor rende com aportes mensais ao longo do tempo.",
+      "description": "Informe um valor inicial, uma taxa de juros e um prazo. Veja o montante final, os juros e quanto cada um representa.",
+      "summary": "Quanto um valor rende em um prazo, com taxa ao ano ou ao mês.",
       "fields": {
         "principal": "Valor inicial",
-        "contribution": "Aporte mensal",
-        "monthlyRate": "Taxa de juros mensal",
-        "months": "Prazo",
-        "annualIncrease": "Aumento anual do aporte"
+        "interestRate": "Taxa de juros",
+        "period": "Prazo"
       },
       "units": {
         "currency": "$",
         "percent": "%",
-        "months": "meses"
+        "none": ""
+      },
+      "selects": {
+        "ratePeriod": {
+          "year": "ao ano",
+          "month": "ao mês"
+        },
+        "periodUnit": {
+          "years": "anos",
+          "months": "meses"
+        }
       },
       "outputs": {
         "finalAmount": "Montante final",
-        "totalContributed": "Total aportado",
-        "interestEarned": "Juros ganhos"
+        "interest": "Juros",
+        "interestPerPrincipal": "Juros / valor inicial",
+        "interestPerFinal": "Juros / montante final"
       },
       "hints": {
         "principal": "O dinheiro que você tem no início.",
-        "contribution": "O valor que você deposita todo mês.",
-        "monthlyRate": "O juro de um mês, em porcentagem.",
-        "months": "Por quanto tempo o dinheiro fica aplicado.",
-        "annualIncrease": "Quanto o aporte cresce a cada ano. Opcional.",
-        "finalAmount": "Seu dinheiro mais todos os juros.",
-        "totalContributed": "Tudo o que você depositou.",
-        "interestEarned": "A parte do total que veio dos juros."
+        "interestRate": "Quanto o dinheiro rende em um período, em porcentagem.",
+        "period": "Por quanto tempo o dinheiro fica aplicado.",
+        "finalAmount": "O valor inicial mais todos os juros.",
+        "interest": "O montante final menos o valor inicial.",
+        "interestPerPrincipal": "Quanto o dinheiro cresceu em relação ao início.",
+        "interestPerFinal": "A parte do montante final que veio dos juros."
       },
       "notes": [
-        "Os juros são aplicados no fim de cada mês, e o aporte entra depois do juro daquele mês.",
-        "A taxa é nominal e mensal. Para uma taxa anual, divida por 12 para obter este valor.",
-        "O aumento anual é opcional. Deixe vazio para manter o mesmo aporte no período inteiro."
+        "O juro é composto: em cada período o dinheiro rende juro sobre o valor do fim do período anterior.",
+        "A taxa e o prazo podem usar unidades diferentes. A calculadora converte a taxa para a taxa de um mês, então uma taxa ao ano com prazo em meses usa 18 meses de verdade, sem arredondar.",
+        "Taxa ao ano dividida por 12 não é a mesma coisa que a taxa mensal equivalente. Aqui a conta usa a taxa equivalente."
       ],
       "examples": [
-        "Comece com $1.000 e aporte $200 por mês a 0,8% ao mês por 120 meses. Você deposita $25.000 e termina com $42.645,23, então $17.645,23 vêm dos juros.",
-        "Com os mesmos valores e aumento de 10% no aporte a cada ano, o montante final é $61.832,11, e $22.582,29 são juros."
+        "Comece com $1.000 a 10% ao ano por 2 anos. O montante final é $1.210,00 e os juros são $210,00, ou seja, 21,00% do início e 17,36% do montante final.",
+        "Comece com $2.000 a 12% ao ano por 18 meses. O montante final é $2.370,59 e os juros são $370,59, que são 18,53% do início."
       ]
     }
   }

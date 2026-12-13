@@ -32,43 +32,51 @@
   "calculators": {
     "compound-interest": {
       "title": "Interés compuesto",
-      "description": "Calcule cuánto crece un monto inicial con aportes mensuales a interés compuesto y vea qué parte del resultado viene del interés.",
-      "summary": "Cuánto crece un monto con aportes mensuales con el tiempo.",
+      "description": "Escriba un monto inicial, una tasa de interés y un plazo. Vea el monto final, el interés y cuánto representa cada uno.",
+      "summary": "Cuánto crece un monto en un plazo, con tasa anual o mensual.",
       "fields": {
         "principal": "Monto inicial",
-        "contribution": "Aporte mensual",
-        "monthlyRate": "Tasa de interés mensual",
-        "months": "Plazo",
-        "annualIncrease": "Aumento anual del aporte"
+        "interestRate": "Tasa de interés",
+        "period": "Plazo"
       },
       "units": {
         "currency": "$",
         "percent": "%",
-        "months": "meses"
+        "none": ""
+      },
+      "selects": {
+        "ratePeriod": {
+          "year": "por año",
+          "month": "por mes"
+        },
+        "periodUnit": {
+          "years": "años",
+          "months": "meses"
+        }
       },
       "outputs": {
         "finalAmount": "Monto final",
-        "totalContributed": "Total aportado",
-        "interestEarned": "Interés ganado"
+        "interest": "Interés",
+        "interestPerPrincipal": "Interés / monto inicial",
+        "interestPerFinal": "Interés / monto final"
       },
       "hints": {
         "principal": "El dinero con el que empieza.",
-        "contribution": "El valor que deposita cada mes.",
-        "monthlyRate": "El interés de un mes, en porcentaje.",
-        "months": "Cuánto tiempo queda invertido el dinero.",
-        "annualIncrease": "Cuánto crece el aporte cada año. Opcional.",
-        "finalAmount": "Su dinero más todos los intereses.",
-        "totalContributed": "Todo lo que usted depositó.",
-        "interestEarned": "La parte del total que vino del interés."
+        "interestRate": "Cuánto crece el dinero en un período, en porcentaje.",
+        "period": "Cuánto tiempo queda invertido el dinero.",
+        "finalAmount": "El monto inicial más todos los intereses.",
+        "interest": "El monto final menos el monto inicial.",
+        "interestPerPrincipal": "Cuánto creció el dinero respecto del inicio.",
+        "interestPerFinal": "La parte del monto final que vino del interés."
       },
       "notes": [
-        "El interés se aplica al final de cada mes, y el aporte entra después del interés de ese mes.",
-        "La tasa es nominal y mensual. Para una tasa anual, divídala por 12 para obtener este valor.",
-        "El aumento anual es opcional. Déjelo vacío para mantener el mismo aporte en todo el plazo."
+        "El interés es compuesto: en cada período el dinero gana interés sobre el valor del final del período anterior.",
+        "La tasa y el plazo pueden usar unidades distintas. La calculadora convierte la tasa a la tasa de un mes, así que una tasa anual con plazo en meses usa 18 meses de verdad, sin redondear.",
+        "La tasa anual dividida por 12 no es lo mismo que la tasa mensual equivalente. Aquí la cuenta usa la tasa equivalente."
       ],
       "examples": [
-        "Empiece con $1.000 y añada $200 al mes al 0,8% mensual durante 120 meses. Usted aporta $25.000 y termina con $42.645,23, así que $17.645,23 vienen del interés.",
-        "Con los mismos valores y un aumento del 10% en el aporte cada año, el monto final es $61.832,11, y $22.582,29 son intereses."
+        "Empiece con $1.000 al 10% anual durante 2 años. El monto final es $1.210,00 y el interés es $210,00, es decir, el 21,00% del inicio y el 17,36% del monto final.",
+        "Empiece con $2.000 al 12% anual durante 18 meses. El monto final es $2.370,59 y el interés es $370,59, que es el 18,53% del inicio."
       ]
     }
   }

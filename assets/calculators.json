@@ -25,46 +25,40 @@
           "required": true
         },
         {
-          "key": "contribution",
-          "type": "number",
-          "unit": "currency",
-          "min": 0,
-          "step": "any",
-          "default": 200,
-          "required": true
-        },
-        {
-          "key": "monthlyRate",
+          "key": "interestRate",
           "type": "number",
           "unit": "percent",
           "min": 0,
-          "max": 100,
           "step": "any",
-          "default": 0.8,
-          "required": true
+          "default": 10,
+          "required": true,
+          "select": {
+            "key": "ratePeriod",
+            "default": "year",
+            "options": ["year", "month"]
+          }
         },
         {
-          "key": "months",
+          "key": "period",
           "type": "number",
-          "unit": "months",
-          "min": 1,
-          "max": 1200,
-          "step": "1",
-          "default": 120,
-          "required": true
-        },
-        {
-          "key": "annualIncrease",
-          "type": "number",
-          "unit": "percent",
+          "unit": "none",
           "min": 0,
-          "max": 100,
           "step": "any",
-          "default": null,
-          "required": false
+          "default": 2,
+          "required": true,
+          "select": {
+            "key": "periodUnit",
+            "default": "years",
+            "options": ["years", "months"]
+          }
         }
       ],
-      "outputs": ["finalAmount", "totalContributed", "interestEarned"]
+      "outputs": [
+        { "key": "finalAmount", "unit": "currency" },
+        { "key": "interest", "unit": "currency" },
+        { "key": "interestPerPrincipal", "unit": "percent" },
+        { "key": "interestPerFinal", "unit": "percent" }
+      ]
     }
   ]
 }

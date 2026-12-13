@@ -29,6 +29,9 @@ const cssVersion = createHash("sha256")
 
 /* ---------- checks ---------- */
 
+// An output is a key, or a key with a unit to show next to the number.
+const outputsOf = (calc) => calc.outputs.map((output) => (typeof output === "string" ? { key: output } : output));
+
 const missing = [];
 const need = (condition, label) => {
   if (!condition) missing.push(label);
@@ -58,9 +61,19 @@ for (const lang of site.langs) {
     for (const key of ["title", "description", "summary"]) need(c[key], `${lang}: ${calc.slug}.${key}`);
     for (const field of calc.fields) need(c.fields?.[field.key], `${lang}: ${calc.slug}.fields.${field.key}`);
     for (const field of calc.fields) need(c.units?.[field.unit] !== undefined, `${lang}: ${calc.slug}.units.${field.unit}`);
-    for (const output of calc.outputs) need(c.outputs?.[output], `${lang}: ${calc.slug}.outputs.${output}`);
+    for (const field of calc.fields) {
+      if (!field.select) continue;
+      need(c.selects?.[field.select.key], `${lang}: ${calc.slug}.selects.${field.select.key}`);
+      for (const option of field.select.options) {
+        need(c.selects?.[field.select.key]?.[option], `${lang}: ${calc.slug}.selects.${field.select.key}.${option}`);
+      }
+    }
+    for (const output of outputsOf(calc)) {
+      need(c.outputs?.[output.key], `${lang}: ${calc.slug}.outputs.${output.key}`);
+      if (output.unit) need(c.units?.[output.unit] !== undefined, `${lang}: ${calc.slug}.units.${output.unit}`);
+    }
     for (const field of calc.fields) need(c.hints?.[field.key], `${lang}: ${calc.slug}.hints.${field.key}`);
-    for (const output of calc.outputs) need(c.hints?.[output], `${lang}: ${calc.slug}.hints.${output}`);
+    for (const output of outputsOf(calc)) need(c.hints?.[output.key], `${lang}: ${calc.slug}.hints.${output.key}`);
     need(Array.isArray(c.notes) && c.notes.length > 0, `${lang}: ${calc.slug}.notes`);
     need(Array.isArray(c.examples) && c.examples.length > 0, `${lang}: ${calc.slug}.examples`);
   }
@@ -235,18 +248,43 @@ function fieldMarkup(calc, field) {
   const min = field.min === undefined || field.min === null ? "" : ` data-min="${field.min}"`;
   const max = field.max === undefined || field.max === null ? "" : ` data-max="${field.max}"`;
   const value = field.default === null || field.default === undefined ? "" : ` value="${field.default}"`;
+  const hasUnit = field.unit !== "none";
   const isCurrency = field.unit === "currency";
-  const unit = `<span class="unit${isCurrency ? " unit-prefix" : ""}" aria-hidden="true" data-i18n="calculators.${calc.slug}.units.${field.unit}">${esc(c.units[field.unit])}</span>`;
+  const unit = hasUnit
+    ? `<span class="unit${isCurrency ? " unit-prefix" : ""}" aria-hidden="true" data-i18n="calculators.${calc.slug}.units.${field.unit}">${esc(c.units[field.unit])}</span>`
+    : "";
   const prefix = isCurrency ? ' data-prefix="true"' : "";
+
+  const input = `<input id="${id}" name="${field.key}" type="text" inputmode="decimal"
+                 data-key="${field.key}" data-unit="${field.unit}"${prefix}${wanted}${min}${max}${value}
+                 autocomplete="off" spellcheck="false">`;
+
+  const unitMarkup = hasUnit ? `\n            ${unit}` : "";
+  const wrap = `<div class="input-wrap">${isCurrency ? unitMarkup : ""}
+            ${input}${isCurrency ? "" : unitMarkup}
+          </div>`;
+
+  // A select next to the input gives the unit of that number: per year or per month.
+  let select = "";
+  if (field.select) {
+    const s = field.select;
+    const options = s.options
+      .map((option) => {
+        const chosen = option === s.default ? " selected" : "";
+        return `              <option value="${option}"${chosen} data-i18n="calculators.${calc.slug}.selects.${s.key}.${option}">${esc(c.selects[s.key][option])}</option>`;
+      })
+      .join("\n");
+    select = `
+            <select class="unit-select" data-select="${s.key}" data-i18n-aria="calculators.${calc.slug}.fields.${field.key}">
+${options}
+            </select>`;
+  }
 
   return `      <div class="field">
         <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}${hintMarkup(calc, field.key)}</label>
-        <div class="input-wrap">
-${isCurrency ? `          ${unit}
-` : ""}          <input id="${id}" name="${field.key}" type="text" inputmode="decimal"
-                 data-key="${field.key}" data-unit="${field.unit}"${prefix}${wanted}${min}${max}${value}
-                 autocomplete="off" spellcheck="false">
-${isCurrency ? "" : `          ${unit}\n`}        </div>
+        <div class="input-row">
+          ${wrap.replaceAll("\n", "\n  ")}${select}
+        </div>
         <p class="error" data-error-for="${field.key}" hidden></p>
       </div>`;
 }
@@ -256,13 +294,20 @@ async function calculatorPage(calc) {
   const pagePath = `${pagesDir}/${calc.group}/${calc.slug}.html`;
   const assetPrefix = prefixOf(pagePath);
 
-  const outputs = calc.outputs
-    .map(
-      (key, index) => `      <div class="result"${index === 0 ? ' data-emphasis="true"' : ""}>
-        <dt><span data-i18n="calculators.${calc.slug}.outputs.${key}">${esc(c.outputs[key])}</span>${hintMarkup(calc, key)}</dt>
-        <dd data-out="${key}">—</dd>
-      </div>`
-    )
+  const outputs = outputsOf(calc)
+    .map((output, index) => {
+      const value = `<span class="out-value" data-out="${output.key}">—</span>`;
+      let markup = value;
+      if (output.unit) {
+        const unit = `<span class="out-unit" data-i18n="calculators.${calc.slug}.units.${output.unit}">${esc(c.units[output.unit])}</span>`;
+        // Money reads better with the symbol first, percent with the sign after.
+        markup = output.unit === "currency" ? `${unit}${value}` : `${value}${unit}`;
+      }
+      return `      <div class="result"${index === 0 ? ' data-emphasis="true"' : ""}>
+        <dt><span data-i18n="calculators.${calc.slug}.outputs.${output.key}">${esc(c.outputs[output.key])}</span>${hintMarkup(calc, output.key)}</dt>
+        <dd>${markup}</dd>
+      </div>`;
+    })
     .join("\n");
 
   const notes = c.notes

@@ -58,7 +58,10 @@ No color is written in a page. The pages read `theme.css`, and every color, radi
 ## Adding a calculator
 
 1. Add an entry to `assets/calculators.json`: slug, category, icon, form fields (with `required` and `default`), and the outputs to show.
-2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, output labels, short hints for each field and output, the notes, and at least one worked example. The build stops and lists any missing key.
+   - A field can carry a `select` block with its own `key`, a `default` and its `options`. The page then shows a small selector next to the input, for units such as "per year" or "per month".
+   - A field with `"unit": "none"` shows no unit, for numbers whose unit comes from a selector.
+   - An output is `{ "key": "...", "unit": "currency" }` or `{ "key": "...", "unit": "percent" }`. Money shows the symbol before the number, percent after it.
+2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, selector labels (`selects`), output labels, short hints for each field and output, the notes, and at least one worked example. The build stops and lists any missing key.
 3. Add the icon to `assets/icons/`, named after the slug.
 4. Add `assets/calc/{slug}.js` with a `compute` function that takes numbers and returns numbers, then renders the outputs.
 5. Run `node scripts/build.mjs`.

@@ -270,12 +270,23 @@ a:hover {
   color: var(--accent);
 }
 
+/* Title on the left, description on the right, so the panels below start higher. */
 .calc-head {
-  padding: 14px 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 10px 24px;
+  align-items: center;
+  padding: 14px 0 24px;
+}
+
+@media (max-width: 780px) {
+  .calc-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .calc-head h1 {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   letter-spacing: -0.02em;
   display: flex;
@@ -292,8 +303,9 @@ a:hover {
 
 .calc-head p {
   margin: 0;
-  max-width: 65ch;
   color: var(--text-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .calc-body {

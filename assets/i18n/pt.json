@@ -73,10 +73,6 @@
         "interestPerFinal": "A parte do montante final que veio dos juros."
       },
       "formula": {
-        "lines": [
-          "A = P × (1 + d)^n",
-          "d = (1 + r)^(1 / k) − 1"
-        ],
         "terms": [
           "A — montante final",
           "P — valor inicial",

@@ -73,10 +73,6 @@
         "interestPerFinal": "The part of the final amount that came from interest."
       },
       "formula": {
-        "lines": [
-          "A = P × (1 + d)^n",
-          "d = (1 + r)^(1 / k) − 1"
-        ],
         "terms": [
           "A — final amount",
           "P — initial amount",

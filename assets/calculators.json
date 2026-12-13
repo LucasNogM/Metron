@@ -53,6 +53,12 @@
           }
         }
       ],
+      "formula": {
+        "lines": [
+          "<var>A</var> = <var>P</var> &times; (1 + <var>d</var>)<sup><var>n</var></sup>",
+          "<var>d</var> = (1 + <var>r</var>)<sup>1 / <var>k</var></sup> &minus; 1"
+        ]
+      },
       "outputs": [
         { "key": "finalAmount", "unit": "currency" },
         { "key": "interest", "unit": "currency" },

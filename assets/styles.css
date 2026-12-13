@@ -299,9 +299,8 @@ a:hover {
 .calc-body {
   display: grid;
   gap: 24px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: start;
-  justify-content: space-between;
 }
 
 @media (max-width: 780px) {
@@ -364,7 +363,8 @@ a:hover {
 
 .field input {
   width: 100%;
-  padding: 9px 12px;
+  /* Room on the right for the two arrows inside the field. */
+  padding: 9px 26px 9px 12px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -421,47 +421,43 @@ a:hover {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Two arrows stacked at the end of the field, to change the number by a click. */
-.stepper {
+/* Two arrows inside the field, to change the number by a click. */
+.input-wrap .stepper {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  flex: none;
-  align-self: stretch;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  overflow: hidden;
+  width: 15px;
 }
 
-.step-btn {
+.input-wrap .step-btn {
   display: grid;
   place-items: center;
-  width: 26px;
   flex: 1 1 0;
+  width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 3px;
   background: transparent;
   color: var(--text-3);
 }
 
-.step-btn + .step-btn {
-  border-top: 1px solid var(--border);
-}
-
-.step-btn:hover {
+.input-wrap .step-btn:hover {
   background: var(--surface-3);
   color: var(--accent);
 }
 
-.step-btn svg {
-  width: 14px;
-  height: 14px;
+.input-wrap .step-btn svg {
+  width: 11px;
+  height: 11px;
 }
 
 .input-wrap .unit {
   position: absolute;
-  right: 12px;
+  right: 26px;
   color: var(--text-3);
   font-size: 0.85rem;
   pointer-events: none;
@@ -477,11 +473,7 @@ a:hover {
 }
 
 .field input[data-unit="percent"] {
-  padding-right: 32px;
-}
-
-.field input[data-unit="months"] {
-  padding-right: 60px;
+  padding-right: 42px;
 }
 
 /* ---------- hint and tooltip ---------- */
@@ -613,23 +605,34 @@ button {
   font-weight: 600;
 }
 
+/* Two results per row. The first one, the main number, takes the full row. */
 .result-list {
   margin: 0;
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .result {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 
-.result:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+.result[data-emphasis="true"] {
+  grid-column: 1 / -1;
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+@media (max-width: 420px) {
+  .result-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .result dt {
@@ -646,7 +649,7 @@ button {
   gap: 5px;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   letter-spacing: -0.01em;
   color: var(--text);
   overflow-wrap: anywhere;
@@ -664,7 +667,7 @@ button {
 
 .result[data-emphasis="true"] dd {
   color: var(--accent);
-  font-size: 1.75rem;
+  font-size: 1.7rem;
 }
 
 /* ---------- how it works ---------- */
@@ -715,18 +718,37 @@ button {
   border-radius: var(--radius);
 }
 
+.formula-lines {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
 .how-rules .formula-line {
   margin: 0;
   color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  text-align: left;
+  font-family: var(--font-math);
+  font-size: 1.12rem;
+  line-height: 1.4;
+  text-align: center;
   hyphens: none;
+  letter-spacing: 0.01em;
+}
+
+.how-rules .formula-line var {
+  font-style: italic;
+  padding: 0 1px;
+}
+
+.how-rules .formula-line sup {
+  font-size: 0.62em;
+  line-height: 0;
 }
 
 .how-rules .formula-line + .formula-line {
   margin-top: 4px;
+  color: var(--text-2);
+  font-size: 0.98rem;
 }
 
 .formula-terms {

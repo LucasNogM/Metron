@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/compound-interest.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=c97b5667a0">
-  <link rel="stylesheet" href="../../assets/styles.css?v=c97b5667a0">
+  <link rel="stylesheet" href="../../assets/theme.css?v=c61fa539d2">
+  <link rel="stylesheet" href="../../assets/styles.css?v=c61fa539d2">
 </head>
 <body>
 <header class="site-header">
@@ -53,11 +53,11 @@
               <input id="f-principal" name="principal" type="text" inputmode="decimal"
                    data-key="principal" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="1000"
                    autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
             </div>
-            <span class="stepper">
-              <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
-              <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
-            </span>
         </div>
         <p class="error" data-error-for="principal" hidden></p>
       </div>
@@ -72,16 +72,16 @@
                    data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="10"
                    autocomplete="off" spellcheck="false">
               <span class="unit" aria-hidden="true" data-i18n="calculators.compound-interest.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
             </div>
             <select class="unit-select" data-select="ratePeriod" data-i18n-aria="calculators.compound-interest.fields.interestRate">
               <option value="year" selected data-i18n="calculators.compound-interest.selects.ratePeriod.year">per year</option>
               <option value="month" data-i18n="calculators.compound-interest.selects.ratePeriod.month">per month</option>
               <option value="day" data-i18n="calculators.compound-interest.selects.ratePeriod.day">per day</option>
             </select>
-            <span class="stepper">
-              <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
-              <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
-            </span>
         </div>
         <p class="error" data-error-for="interestRate" hidden></p>
       </div>
@@ -95,16 +95,16 @@
               <input id="f-period" name="period" type="text" inputmode="decimal"
                    data-key="period" data-unit="none" data-required="true" data-min="0" value="2"
                    autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
             </div>
             <select class="unit-select" data-select="periodUnit" data-i18n-aria="calculators.compound-interest.fields.period">
               <option value="years" selected data-i18n="calculators.compound-interest.selects.periodUnit.years">years</option>
               <option value="months" data-i18n="calculators.compound-interest.selects.periodUnit.months">months</option>
               <option value="days" data-i18n="calculators.compound-interest.selects.periodUnit.days">days</option>
             </select>
-            <span class="stepper">
-              <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
-              <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
-            </span>
         </div>
         <p class="error" data-error-for="period" hidden></p>
       </div>
@@ -151,8 +151,10 @@
     <div class="how-grid">
       <div class="how-rules">
 <div class="formula">
-        <p class="formula-line" data-i18n="calculators.compound-interest.formula.lines.0">A = P × (1 + d)^n</p>
-        <p class="formula-line" data-i18n="calculators.compound-interest.formula.lines.1">d = (1 + r)^(1 / k) − 1</p>
+        <div class="formula-lines">
+          <p class="formula-line"><var>A</var> = <var>P</var> &times; (1 + <var>d</var>)<sup><var>n</var></sup></p>
+          <p class="formula-line"><var>d</var> = (1 + <var>r</var>)<sup>1 / <var>k</var></sup> &minus; 1</p>
+        </div>
         <ul class="formula-terms">
           <li data-i18n="calculators.compound-interest.formula.terms.0">A — final amount</li>
           <li data-i18n="calculators.compound-interest.formula.terms.1">P — initial amount</li>

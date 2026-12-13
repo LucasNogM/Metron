@@ -76,7 +76,7 @@ for (const lang of site.langs) {
     for (const output of outputsOf(calc)) need(c.hints?.[output.key], `${lang}: ${calc.slug}.hints.${output.key}`);
     need(Array.isArray(c.notes) && c.notes.length > 0, `${lang}: ${calc.slug}.notes`);
     need(Array.isArray(c.examples) && c.examples.length > 0, `${lang}: ${calc.slug}.examples`);
-    need(Array.isArray(c.formula?.lines) && c.formula.lines.length > 0, `${lang}: ${calc.slug}.formula.lines`);
+    need(Array.isArray(calc.formula?.lines) && calc.formula.lines.length > 0, `${calc.slug}: formula.lines in calculators.json`);
     need(Array.isArray(c.formula?.terms) && c.formula.terms.length > 0, `${lang}: ${calc.slug}.formula.terms`);
   }
 }
@@ -264,9 +264,18 @@ function fieldMarkup(calc, field) {
                  data-key="${field.key}" data-unit="${field.unit}"${prefix}${wanted}${min}${max}${value}
                  autocomplete="off" spellcheck="false">`;
 
+  // Two small arrows inside the field raise or lower the number, so the
+  // visitor can click instead of typing.
+  const step = Number(field.step) || 1;
+  const stepper = `
+            <span class="stepper">
+              <button type="button" class="step-btn" data-step="${step}" data-dir="up" data-i18n-aria="ui.increase">${chevronUp}</button>
+              <button type="button" class="step-btn" data-step="${step}" data-dir="down" data-i18n-aria="ui.decrease">${chevronDown}</button>
+            </span>`;
+
   const unitMarkup = hasUnit ? `\n            ${unit}` : "";
   const wrap = `<div class="input-wrap">${isCurrency ? unitMarkup : ""}
-            ${input}${isCurrency ? "" : unitMarkup}
+            ${input}${isCurrency ? "" : unitMarkup}${stepper}
           </div>`;
 
   // A select next to the input gives the unit of that number: per year or per month.
@@ -285,18 +294,10 @@ ${options}
             </select>`;
   }
 
-  // Two small arrows raise or lower the number, so the visitor can click instead of typing.
-  const step = Number(field.step) || 1;
-  const stepper = `
-            <span class="stepper">
-              <button type="button" class="step-btn" data-step="${step}" data-dir="up" data-i18n-aria="ui.increase">${chevronUp}</button>
-              <button type="button" class="step-btn" data-step="${step}" data-dir="down" data-i18n-aria="ui.decrease">${chevronDown}</button>
-            </span>`;
-
   return `      <div class="field">
         <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}${hintMarkup(calc, field.key)}</label>
         <div class="input-row">
-          ${wrap.replaceAll("\n", "\n  ")}${select}${stepper}
+          ${wrap.replaceAll("\n", "\n  ")}${select}
         </div>
         <p class="error" data-error-for="${field.key}" hidden></p>
       </div>`;
@@ -331,15 +332,16 @@ async function calculatorPage(calc) {
     .map((example, index) => `          <li data-i18n="calculators.${calc.slug}.examples.${index}">${esc(example)}</li>`)
     .join("\n");
 
+  // The lines are written in calculators.json with markup, so the exponents are real
+  // superscripts. Only the meaning of each letter is translated.
+  const formulaLines = (calc.formula?.lines || [])
+    .map((line) => `          <p class="formula-line">${line}</p>`)
+    .join("\n");
+
   const formula = `<div class="formula">
-        <p class="formula-line" data-i18n="calculators.${calc.slug}.formula.lines.0">${esc(c.formula.lines[0])}</p>
-${c.formula.lines
-  .slice(1)
-  .map(
-    (line, index) =>
-      `        <p class="formula-line" data-i18n="calculators.${calc.slug}.formula.lines.${index + 1}">${esc(line)}</p>`
-  )
-  .join("\n")}
+        <div class="formula-lines">
+${formulaLines}
+        </div>
         <ul class="formula-terms">
 ${c.formula.terms
   .map((term, index) => `          <li data-i18n="calculators.${calc.slug}.formula.terms.${index}">${esc(term)}</li>`)

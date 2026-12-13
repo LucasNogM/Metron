@@ -1,0 +1,61 @@
+{
+  "site": {
+    "name": "Metron",
+    "homeTitle": "Metron — free calculators for money, dates, units and math",
+    "homeHeading": "Calculators that answer one question well",
+    "tagline": "Compound interest, dates, units of measure and everyday math. Fast, no sign-up, no ads.",
+    "description": "Free online calculators for finance, calendars, geography, units of measure, math and payslips. Clear results, works in English, Portuguese and Spanish."
+  },
+  "ui": {
+    "language": "Language",
+    "home": "Home",
+    "calculators": "calculators",
+    "oneCalculator": "calculator",
+    "calculate": "Calculate",
+    "reset": "Reset",
+    "results": "Results",
+    "optional": "optional",
+    "allCategories": "All categories",
+    "errorRequired": "Fill in this field.",
+    "errorNumber": "Enter a number.",
+    "errorMin": "Enter {min} or more.",
+    "errorMax": "Enter {max} or less.",
+    "errorForm": "Check the highlighted fields.",
+    "howItWorks": "How it works"
+  },
+  "groups": {
+    "finance": {
+      "name": "Finance",
+      "description": "Interest, loans, savings and returns."
+    }
+  },
+  "calculators": {
+    "compound-interest": {
+      "title": "Compound interest",
+      "description": "Calculate how an initial amount plus monthly contributions grows with compound interest, and see how much of the result comes from interest.",
+      "summary": "How much an amount grows with monthly contributions over time.",
+      "fields": {
+        "principal": "Initial amount",
+        "contribution": "Monthly contribution",
+        "monthlyRate": "Monthly interest rate",
+        "months": "Period",
+        "annualIncrease": "Yearly increase of the contribution"
+      },
+      "units": {
+        "currency": "",
+        "percent": "%",
+        "months": "months"
+      },
+      "outputs": {
+        "finalAmount": "Final amount",
+        "totalContributed": "Total contributed",
+        "interestEarned": "Interest earned"
+      },
+      "notes": [
+        "Interest is applied at the end of each month, and the contribution is added after the interest of that month.",
+        "The interest rate is nominal and monthly. For an annual rate, divide it by 12 to get this value.",
+        "The yearly increase is optional. Leave it empty to keep the same contribution for the whole period."
+      ]
+    }
+  }
+}

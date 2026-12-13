@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metron — free calculators for money, dates, units and math</title>
+  <meta name="description" content="Free online calculators for finance, calendars, geography, units of measure, math and payslips. Clear results, works in English, Portuguese and Spanish.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/">
+  <link rel="alternate" hreflang="en" href="https://lucasnogm.github.io/Metron/en/">
+  <link rel="alternate" hreflang="pt" href="https://lucasnogm.github.io/Metron/pt/">
+  <link rel="alternate" hreflang="es" href="https://lucasnogm.github.io/Metron/es/">
+  <link rel="alternate" hreflang="x-default" href="https://lucasnogm.github.io/Metron/en/">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var langs = ["en","pt","es"];
+      var stored = null;
+      try { stored = localStorage.getItem("metron.lang"); } catch (e) {}
+      var preferred = stored;
+      if (langs.indexOf(preferred) === -1) {
+        var browser = (navigator.language || "en").slice(0, 2);
+        preferred = langs.indexOf(browser) === -1 ? "en" : browser;
+      }
+      location.replace(preferred + "/");
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="en/">Metron</a></p>
+</body>
+</html>

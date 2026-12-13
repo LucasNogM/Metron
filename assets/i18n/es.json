@@ -1,0 +1,61 @@
+{
+  "site": {
+    "name": "Metron",
+    "homeTitle": "Metron — calculadoras gratuitas de dinero, fechas, unidades y matemática",
+    "homeHeading": "Calculadoras que responden bien una pregunta",
+    "tagline": "Interés compuesto, fechas, unidades de medida y matemática del día a día. Rápido, sin registro y sin anuncios.",
+    "description": "Calculadoras online gratuitas de finanzas, calendario, geografía, unidades de medida, matemática y nómina. Resultados claros, en español, inglés y portugués."
+  },
+  "ui": {
+    "language": "Idioma",
+    "home": "Inicio",
+    "calculators": "calculadoras",
+    "oneCalculator": "calculadora",
+    "calculate": "Calcular",
+    "reset": "Limpiar",
+    "results": "Resultados",
+    "optional": "opcional",
+    "allCategories": "Todas las categorías",
+    "errorRequired": "Complete este campo.",
+    "errorNumber": "Escriba un número.",
+    "errorMin": "Escriba {min} o más.",
+    "errorMax": "Escriba {max} o menos.",
+    "errorForm": "Revise los campos marcados.",
+    "howItWorks": "Cómo funciona"
+  },
+  "groups": {
+    "finance": {
+      "name": "Finanzas",
+      "description": "Interés, préstamos, ahorro y rendimientos."
+    }
+  },
+  "calculators": {
+    "compound-interest": {
+      "title": "Interés compuesto",
+      "description": "Calcule cuánto crece un monto inicial con aportes mensuales a interés compuesto y vea qué parte del resultado viene del interés.",
+      "summary": "Cuánto crece un monto con aportes mensuales con el tiempo.",
+      "fields": {
+        "principal": "Monto inicial",
+        "contribution": "Aporte mensual",
+        "monthlyRate": "Tasa de interés mensual",
+        "months": "Plazo",
+        "annualIncrease": "Aumento anual del aporte"
+      },
+      "units": {
+        "currency": "",
+        "percent": "%",
+        "months": "meses"
+      },
+      "outputs": {
+        "finalAmount": "Monto final",
+        "totalContributed": "Total aportado",
+        "interestEarned": "Interés ganado"
+      },
+      "notes": [
+        "El interés se aplica al final de cada mes, y el aporte entra después del interés de ese mes.",
+        "La tasa es nominal y mensual. Para una tasa anual, divídala por 12 para obtener este valor.",
+        "El aumento anual es opcional. Déjelo vacío para mantener el mismo aporte en todo el plazo."
+      ]
+    }
+  }
+}

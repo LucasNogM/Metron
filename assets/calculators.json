@@ -395,8 +395,11 @@
       "order": 5,
       "icon": "calendar/calendar-conversion.svg",
       "fields": [
-        { "key": "date", "type": "date", "unit": "none", "default": "2026-12-14", "required": true },
-        { "key": "fromCalendar", "type": "select", "select": { "key": "fromCalendar", "default": "gregorian", "options": ["gregorian", "julian"] } }
+        { "key": "fromCalendar", "type": "select", "select": { "key": "fromCalendar", "default": "gregorian", "options": ["gregorian", "julian", "hebrew", "islamic", "persian", "chinese"] } },
+        { "key": "toCalendar", "type": "select", "select": { "key": "toCalendar", "default": "julian", "options": ["gregorian", "julian", "hebrew", "islamic", "persian", "chinese"] } },
+        { "key": "year", "type": "number", "unit": "none", "min": 1, "max": 9999, "step": 1, "default": 2026, "required": true },
+        { "key": "month", "type": "select", "select": { "key": "month", "options": "months" } },
+        { "key": "day", "type": "select", "select": { "key": "day", "options": "days" } }
       ],
       "formula": {
         "lines": [
@@ -404,7 +407,8 @@
         ]
       },
       "outputs": [
-        { "key": "convertedDate", "unit": "none", "emphasis": true },
+        { "key": "numericDate", "unit": "none", "emphasis": true },
+        { "key": "longDate", "unit": "none" },
         { "key": "julianDay", "unit": "none" }
       ]
     },

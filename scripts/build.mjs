@@ -66,6 +66,16 @@ for (const lang of site.langs) {
     }
     for (const field of calc.fields) {
       if (!field.select) continue;
+      // A dynamic list (months, days) is filled by the page, not by this build.
+      const dynamic = typeof field.select.options === "string";
+      if (dynamic) {
+        if (field.select.options === "months") {
+          for (const key of Object.keys(c.calendars || {})) {
+            need(Array.isArray(c.months?.[key]), `${lang}: ${calc.slug}.months.${key}`);
+          }
+        }
+        continue;
+      }
       need(c.selects?.[field.select.key], `${lang}: ${calc.slug}.selects.${field.select.key}`);
       for (const option of field.select.options) {
         need(c.selects?.[field.select.key]?.[option], `${lang}: ${calc.slug}.selects.${field.select.key}.${option}`);
@@ -276,11 +286,13 @@ function fieldMarkup(calc, field) {
   // Some fields are a choice only, with no number: the discount type, the loan system.
   if (field.type === "select") {
     const s = field.select;
+    // Some lists depend on another field: the months of the chosen calendar.
+    const dynamic = typeof s.options === "string";
+    const options = dynamic ? "" : `\n${selectOptions(calc, s)}\n        `;
+    const marker = dynamic ? ` data-options="${s.options}"` : "";
     return `      <div class="field" data-select-only="true">
         <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${hintMarkup(calc, field.key)}</label>
-        <select class="select-field" id="${id}" data-select="${s.key}" data-i18n-aria="calculators.${calc.slug}.fields.${field.key}">
-${selectOptions(calc, s)}
-        </select>
+        <select class="select-field" id="${id}" data-select="${s.key}"${marker} data-i18n-aria="calculators.${calc.slug}.fields.${field.key}">${options}</select>
       </div>`;
   }
   const optional = field.required

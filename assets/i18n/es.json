@@ -383,31 +383,59 @@
     },
     "calendar-conversion": {
       "title": "Conversión de calendarios",
-      "description": "Escribe una fecha y su calendario. Mira el mismo día en el otro calendario y el número del día juliano.",
-      "summary": "Una fecha en el calendario gregoriano y en el juliano.",
-      "fields": { "date": "Fecha", "fromCalendar": "Calendario de la fecha" },
+      "description": "Escribe una fecha, su calendario y el calendario que quieres. Mira el mismo día en los dos formatos y el número del día juliano.",
+      "summary": "Una fecha convertida entre seis calendarios.",
+      "fields": {
+        "fromCalendar": "Calendario de la fecha",
+        "toCalendar": "Calendario del resultado",
+        "year": "Año",
+        "month": "Mes",
+        "day": "Día"
+      },
       "units": { "none": "" },
-      "selects": { "fromCalendar": { "gregorian": "Gregoriano", "julian": "Juliano" } },
-      "calendars": { "gregorian": "Gregoriano", "julian": "Juliano" },
-      "outputs": { "convertedDate": "Mismo día en el otro calendario", "julianDay": "Número del día juliano" },
+      "selects": {
+        "fromCalendar": { "gregorian": "Gregoriano", "julian": "Juliano", "hebrew": "Hebreo", "islamic": "Islámico", "persian": "Persa", "chinese": "Chino" },
+        "toCalendar": { "gregorian": "Gregoriano", "julian": "Juliano", "hebrew": "Hebreo", "islamic": "Islámico", "persian": "Persa", "chinese": "Chino" }
+      },
+      "calendars": { "gregorian": "Gregoriano", "julian": "Juliano", "hebrew": "Hebreo", "islamic": "Islámico", "persian": "Persa", "chinese": "Chino" },
+      "months": {
+        "gregorian": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+        "julian": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+        "hebrew": ["Nisán", "Iyar", "Siván", "Tamuz", "Av", "Elul", "Tishrei", "Jeshván", "Kislev", "Tevet", "Shevat", "Adar I", "Adar II"],
+        "hebrewAdar": "Adar",
+        "islamic": ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Yumada al-Ula", "Yumada al-Ajira", "Rajab", "Shaabán", "Ramadán", "Shawwal", "Dhu al-Qadah", "Dhu al-Hiyya"],
+        "persian": ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"],
+        "chinese": ["Zheng", "Er", "San", "Si", "Wu", "Liu", "Qi", "Ba", "Jiu", "Shi", "Dong", "La"]
+      },
+      "leap": "intercalar",
+      "longFormat": "{day}.º de {month} de {year}",
+      "outOfRange": "Fuera del intervalo de 1900 a 2100.",
+      "outputs": { "numericDate": "Fecha numérica", "longDate": "Fecha con palabras", "julianDay": "Número del día juliano" },
       "hints": {
-        "date": "La fecha que quieres convertir.",
         "fromCalendar": "El calendario al que pertenece la fecha.",
-        "convertedDate": "El mismo día, escrito en el otro calendario.",
-        "julianDay": "La cuenta de días desde el 1 de enero de 4713 a.C. Los dos calendarios usan ese número."
+        "toCalendar": "El calendario donde aparece el mismo día.",
+        "year": "El año en el calendario de la fecha.",
+        "month": "El mes, con el número y el nombre. El número sigue la cuenta de cada calendario.",
+        "day": "El día del mes. Solo aparecen los días que tiene el mes.",
+        "numericDate": "El mismo día, con el día, el mes y el año en números.",
+        "longDate": "El mismo día, escrito con palabras.",
+        "julianDay": "La cuenta de días desde el 1 de enero de 4713 a.C. Los seis calendarios usan ese número."
       },
       "formula": {
         "terms": ["DJC — el número del día juliano", "d — el día del mes", "m — el mes, contado desde marzo", "a — el año, ajustado por el comienzo del año"]
       },
       "notes": [
-        "El calendario juliano tiene año bisiesto cada 4 años. El gregoriano salta 1700, 1800 y 1900, así que hoy los dos están 13 días distantes.",
-        "El calendario gregoriano comenzó el 15 de octubre de 1582. Las fechas anteriores son solo una estimación.",
-        "El número del día juliano no depende del calendario, por eso es el puente entre los dos."
+        "El número del día juliano no depende del calendario, por eso es el puente entre todos.",
+        "El calendario hebreo empieza el año en Tishrei, así que Tishrei es el mes 1. El año bisiesto trae Adar I y Adar II.",
+        "El calendario islámico de aquí es el tabular, calculado por regla. El calendario observado puede quedar 1 o 2 días diferente.",
+        "El calendario persa sigue una regla de 2.820 años.",
+        "El calendario chino depende de la luna nueva y del mes doble, así que usa una tabla de 1900 a 2100.",
+        "Todos los días empiezan a la medianoche, aunque el día hebreo y el islámico empiezan al atardecer."
       ],
       "examples": [
-        "El 14 de diciembre de 2026 en el calendario gregoriano es el 1 de diciembre de 2026 en el calendario juliano.",
-        "El número del día juliano del 1 de enero de 2000 es 2451545.",
-        "El 1 de diciembre de 2026 en el calendario juliano es el 14 de diciembre de 2026 en el gregoriano."
+        "El 14 de diciembre de 2026 en el calendario gregoriano es el 1 de diciembre de 2026 en el juliano.",
+        "El 17 de febrero de 2026 en el calendario gregoriano es el 1 de Zheng de 4723 en el chino.",
+        "El número del día juliano del 1 de enero de 2000 es 2451545."
       ]
     },
     "coordinates-conversion": {

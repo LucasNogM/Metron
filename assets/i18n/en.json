@@ -406,41 +406,59 @@
     },
     "calendar-conversion": {
       "title": "Calendar conversion",
-      "description": "Pick a date and its calendar. See the same day in the other calendar and the Julian day number.",
-      "summary": "A date in the Gregorian and the Julian calendar.",
-      "fields": { "date": "Date", "fromCalendar": "Calendar of the date" },
+      "description": "Enter a date, its calendar and the calendar you want. See the same day in both formats and the Julian day number.",
+      "summary": "A date converted between six calendars.",
+      "fields": {
+        "fromCalendar": "Calendar of the date",
+        "toCalendar": "Calendar of the result",
+        "year": "Year",
+        "month": "Month",
+        "day": "Day"
+      },
       "units": { "none": "" },
       "selects": {
-        "fromCalendar": { "gregorian": "Gregorian", "julian": "Julian" }
+        "fromCalendar": { "gregorian": "Gregorian", "julian": "Julian", "hebrew": "Hebrew", "islamic": "Islamic", "persian": "Persian", "chinese": "Chinese" },
+        "toCalendar": { "gregorian": "Gregorian", "julian": "Julian", "hebrew": "Hebrew", "islamic": "Islamic", "persian": "Persian", "chinese": "Chinese" }
       },
-      "calendars": { "gregorian": "Gregorian", "julian": "Julian" },
-      "outputs": {
-        "convertedDate": "Same day in the other calendar",
-        "julianDay": "Julian day number"
+      "calendars": { "gregorian": "Gregorian", "julian": "Julian", "hebrew": "Hebrew", "islamic": "Islamic", "persian": "Persian", "chinese": "Chinese" },
+      "months": {
+        "gregorian": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        "julian": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        "hebrew": ["Nisan", "Iyyar", "Sivan", "Tammuz", "Av", "Elul", "Tishrei", "Cheshvan", "Kislev", "Tevet", "Shevat", "Adar I", "Adar II"],
+        "hebrewAdar": "Adar",
+        "islamic": ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"],
+        "persian": ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"],
+        "chinese": ["Zheng", "Er", "San", "Si", "Wu", "Liu", "Qi", "Ba", "Jiu", "Shi", "Dong", "La"]
       },
+      "leap": "leap",
+      "longFormat": "{month} {day}, {year}",
+      "outOfRange": "Outside 1900 to 2100.",
+      "outputs": { "numericDate": "Numeric date", "longDate": "Date in words", "julianDay": "Julian day number" },
       "hints": {
-        "date": "The date you want to convert.",
         "fromCalendar": "The calendar the date belongs to.",
-        "convertedDate": "The same day, written in the other calendar.",
-        "julianDay": "The count of days since 1 January 4713 BC. Both calendars share this number."
+        "toCalendar": "The calendar where the same day appears.",
+        "year": "The year in the calendar of the date.",
+        "month": "The month, with its number and its name. The number follows the count of each calendar.",
+        "day": "The day of the month. Only the days that the month has appear.",
+        "numericDate": "The same day, with the day, the month and the year in numbers.",
+        "longDate": "The same day, written in words.",
+        "julianDay": "The count of days since 1 January 4713 BC. All six calendars use this number."
       },
       "formula": {
-        "terms": [
-          "DJC — the Julian day number",
-          "d — the day of the month",
-          "m — the month, counted from March",
-          "a — the year, moved by the start of the year"
-        ]
+        "terms": ["DJC — the Julian day number", "d — the day of the month", "m — the month, counted from March", "a — the year, moved by the start of the year"]
       },
       "notes": [
-        "The Julian calendar has a leap year every 4 years. The Gregorian calendar skips 1700, 1800 and 1900, so the two are now 13 days apart.",
-        "The Gregorian calendar started on 15 October 1582. Dates before that are only an estimate.",
-        "The Julian day number does not depend on the calendar, so it is the bridge between the two."
+        "The Julian day number does not depend on the calendar, so it is the bridge between all of them.",
+        "The Hebrew calendar starts the year in Tishrei, so Tishrei is month 1. A leap year brings Adar I and Adar II.",
+        "The Islamic calendar here is the tabular one, found by a rule. The observed calendar can be 1 or 2 days apart.",
+        "The Persian calendar follows a rule of 2,820 years.",
+        "The Chinese calendar depends on the new moon and on the doubled month, so it uses a table from 1900 to 2100.",
+        "Every day starts at midnight, although the Hebrew and the Islamic day start at sunset."
       ],
       "examples": [
         "14 December 2026 in the Gregorian calendar is 1 December 2026 in the Julian calendar.",
-        "The Julian day number of 1 January 2000 is 2451545.",
-        "1 December 2026 in the Julian calendar is 14 December 2026 in the Gregorian calendar."
+        "17 February 2026 in the Gregorian calendar is 1 Zheng 4723 in the Chinese calendar.",
+        "The Julian day number of 1 January 2000 is 2451545."
       ]
     },
     "coordinates-conversion": {

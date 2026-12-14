@@ -19,7 +19,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
-    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="index.html#math" data-i18n="groups.math.name">Math</a><a href="index.html#work" data-i18n="groups.work.name">Work</a><a href="index.html#units" data-i18n="groups.units.name">Units</a><a href="index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="index.html#work" data-i18n="groups.work.name">Work</a><a href="index.html#units" data-i18n="groups.units.name">Units</a><a href="index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="index.html#math" data-i18n="groups.math.name">Math</a><a href="index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
     <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
@@ -49,6 +49,19 @@
         </span>
         <p data-i18n="calculators.compound-interest.summary">Growth with interest on the total.</p>
       </a>
+      <a class="card" href="calculators/finance/loan-simulator.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M6.2 3.4h7.4l4.4 4.4v11.4a1.6 1.6 0 0 1-1.6 1.6H6.2a1.6 1.6 0 0 1-1.6-1.6V5a1.6 1.6 0 0 1 1.6-1.6Z"/>
+  <path d="M13.2 3.4v4.6h4.6"/>
+  <path d="M7.6 13.8l2.4 2.4 4.6-4.8"/>
+  <path d="M7.6 19.2h4.6"/>
+</svg></span>
+          <h3 data-i18n="calculators.loan-simulator.title">Loan simulator</h3>
+        </span>
+        <p data-i18n="calculators.loan-simulator.summary">The installments and the total cost of a loan.</p>
+      </a>
       <a class="card" href="calculators/finance/simple-interest.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -64,21 +77,50 @@
         </span>
         <p data-i18n="calculators.simple-interest.summary">Interest on the start amount only.</p>
       </a>
-      <a class="card" href="calculators/finance/continuous-interest.html">
+      <a class="card" href="calculators/finance/fixed-income-simulator.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="12" cy="12" r="4.8"/>
-  <path d="M12 9.2v5.6"/>
-  <path d="M13.5 10.3c-.4-.8-2.6-.9-2.6.5 0 1.3 2.6.7 2.6 2 0 1.5-2.2 1.4-2.7.6"/>
-  <path d="M11.4 3.4A8.6 8.6 0 0 1 18.6 6.9"/>
-  <path d="M18.2 3.2 19.2 7.1 15.3 7.3"/>
-  <path d="M12.6 20.6A8.6 8.6 0 0 1 5.4 17.1"/>
-  <path d="M5.8 20.8 4.8 16.9 8.7 16.7"/>
+  <circle cx="10.2" cy="13.8" r="6.6"/>
+  <circle cx="8.2" cy="11.8" r="1.2"/>
+  <circle cx="12.2" cy="15.8" r="1.2"/>
+  <path d="M12.4 11.4 8 16.2"/>
+  <rect x="14.6" y="2.8" width="6.6" height="6.6" rx="1.6"/>
+  <path d="M16.4 6.2l1.2 1.2 2.2-2.4"/>
 </svg></span>
-          <h3 data-i18n="calculators.continuous-interest.title">Continuous interest</h3>
+          <h3 data-i18n="calculators.fixed-income-simulator.title">Fixed income simulator</h3>
         </span>
-        <p data-i18n="calculators.continuous-interest.summary">Growth with interest added all the time.</p>
+        <p data-i18n="calculators.fixed-income-simulator.summary">The net amount after the IOF and the income tax.</p>
+      </a>
+      <a class="card" href="calculators/finance/cash-vs-installments.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="5.6" y="3.4" width="13.2" height="8.2" rx="1.4" transform="rotate(-12 12.2 7.5)"/>
+  <rect x="3.4" y="11.2" width="17.2" height="9.4" rx="1.6"/>
+  <path d="M3.4 14.4h17.2"/>
+  <path d="M6.8 17.8h2.4M11 17.8h2.4M15.2 17.8h2.4"/>
+</svg></span>
+          <h3 data-i18n="calculators.cash-vs-installments.title">Cash or installments</h3>
+        </span>
+        <p data-i18n="calculators.cash-vs-installments.summary">The cash price against the installments.</p>
+      </a>
+      <a class="card" href="calculators/finance/fixed-income-tax.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4.4 5.4c0-1.1.9-2 2-2h6.4l3.4 3.4v4.4"/>
+  <path d="M16.2 6.8h-3.4V3.4"/>
+  <path d="M4.4 5.4v12.2c0 1.1.9 2 2 2h4.6"/>
+  <path d="M7.2 8h4.2M7.2 11h4.2M7.2 14h2.6"/>
+  <circle cx="17.2" cy="16.8" r="3.4"/>
+  <path d="M17.2 15v3.6"/>
+</svg></span>
+          <h3 data-i18n="calculators.fixed-income-tax.title">Fixed income tax</h3>
+        </span>
+        <p data-i18n="calculators.fixed-income-tax.summary">IOF and income tax on fixed income in Brazil.</p>
       </a>
       <a class="card" href="calculators/finance/equivalent-rates.html">
         <span class="card-head">
@@ -110,6 +152,22 @@
         </span>
         <p data-i18n="calculators.growth-rate.summary">The yearly rate between two amounts.</p>
       </a>
+      <a class="card" href="calculators/finance/continuous-interest.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="4.8"/>
+  <path d="M12 9.2v5.6"/>
+  <path d="M13.5 10.3c-.4-.8-2.6-.9-2.6.5 0 1.3 2.6.7 2.6 2 0 1.5-2.2 1.4-2.7.6"/>
+  <path d="M11.4 3.4A8.6 8.6 0 0 1 18.6 6.9"/>
+  <path d="M18.2 3.2 19.2 7.1 15.3 7.3"/>
+  <path d="M12.6 20.6A8.6 8.6 0 0 1 5.4 17.1"/>
+  <path d="M5.8 20.8 4.8 16.9 8.7 16.7"/>
+</svg></span>
+          <h3 data-i18n="calculators.continuous-interest.title">Continuous interest</h3>
+        </span>
+        <p data-i18n="calculators.continuous-interest.summary">Growth with interest added all the time.</p>
+      </a>
       <a class="card" href="calculators/finance/bank-discount.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -137,30 +195,6 @@
         </span>
         <p data-i18n="calculators.rational-discount.summary">The discount that matches interest on today's value.</p>
       </a>
-      <a class="card" href="calculators/finance/loan-simulator.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M6.2 3.4h7.4l4.4 4.4v11.4a1.6 1.6 0 0 1-1.6 1.6H6.2a1.6 1.6 0 0 1-1.6-1.6V5a1.6 1.6 0 0 1 1.6-1.6Z"/>
-  <path d="M13.2 3.4v4.6h4.6"/>
-  <path d="M7.6 13.8l2.4 2.4 4.6-4.8"/>
-  <path d="M7.6 19.2h4.6"/>
-</svg></span>
-          <h3 data-i18n="calculators.loan-simulator.title">Loan simulator</h3>
-        </span>
-        <p data-i18n="calculators.loan-simulator.summary">The installments and the total cost of a loan.</p>
-      </a>
-      <a class="card" href="calculators/finance/gordon-model.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="12" cy="8.2" r="3.6"/>
-  <path d="M5.4 20.4c0-3.7 2.9-6.2 6.6-6.2s6.6 2.5 6.6 6.2"/>
-</svg></span>
-          <h3 data-i18n="calculators.gordon-model.title">Gordon model</h3>
-        </span>
-        <p data-i18n="calculators.gordon-model.summary">The stock price from its dividend and growth.</p>
-      </a>
       <a class="card" href="calculators/finance/wealth-with-deposits.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -176,18 +210,19 @@
         </span>
         <p data-i18n="calculators.wealth-with-deposits.summary">Your money with a deposit every month.</p>
       </a>
-      <a class="card" href="calculators/finance/wealth-for-monthly-income.html">
+      <a class="card" href="calculators/finance/time-to-wealth.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M8.4 8.2h7.2c2.7 0 4.6 2.1 4.6 4.8 0 3.7-2.7 6.6-8.2 6.6S3.8 16.7 3.8 13c0-2.7 1.9-4.8 4.6-4.8Z"/>
-  <path d="M8.4 8.2 10.1 5.2h3.8l1.7 3"/>
-  <path d="M12 10.6v5.4"/>
-  <path d="M13.6 11.5c-.4-.7-2.6-.8-2.6.5 0 1.3 2.6.7 2.6 2 0 1.4-2.2 1.3-2.7.5"/>
+  <path d="M4.6 3.4h14.8"/>
+  <path d="M4.6 20.6h14.8"/>
+  <path d="M7 3.4c0 3.4 5 5 5 8.6 0 3.6-5 5.2-5 9.6"/>
+  <path d="M17 3.4c0 3.4-5 5-5 8.6 0 3.6 5 5.2 5 9.6"/>
+  <path d="M9.2 17.6h5.6"/>
 </svg></span>
-          <h3 data-i18n="calculators.wealth-for-monthly-income.title">Wealth for a monthly income</h3>
+          <h3 data-i18n="calculators.time-to-wealth.title">Time to reach an amount</h3>
         </span>
-        <p data-i18n="calculators.wealth-for-monthly-income.summary">The capital for a monthly income forever.</p>
+        <p data-i18n="calculators.time-to-wealth.summary">The time to reach an amount with monthly deposits.</p>
       </a>
       <a class="card" href="calculators/finance/monthly-income-from-wealth.html">
         <span class="card-head">
@@ -203,64 +238,270 @@
         </span>
         <p data-i18n="calculators.monthly-income-from-wealth.summary">The monthly income from your capital.</p>
       </a>
-      <a class="card" href="calculators/finance/fixed-income-tax.html">
+      <a class="card" href="calculators/finance/wealth-for-monthly-income.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M8.4 8.2h7.2c2.7 0 4.6 2.1 4.6 4.8 0 3.7-2.7 6.6-8.2 6.6S3.8 16.7 3.8 13c0-2.7 1.9-4.8 4.6-4.8Z"/>
+  <path d="M8.4 8.2 10.1 5.2h3.8l1.7 3"/>
+  <path d="M12 10.6v5.4"/>
+  <path d="M13.6 11.5c-.4-.7-2.6-.8-2.6.5 0 1.3 2.6.7 2.6 2 0 1.4-2.2 1.3-2.7.5"/>
+</svg></span>
+          <h3 data-i18n="calculators.wealth-for-monthly-income.title">Wealth for a monthly income</h3>
+        </span>
+        <p data-i18n="calculators.wealth-for-monthly-income.summary">The capital for a monthly income forever.</p>
+      </a>
+      <a class="card" href="calculators/finance/gordon-model.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="8.2" r="3.6"/>
+  <path d="M5.4 20.4c0-3.7 2.9-6.2 6.6-6.2s6.6 2.5 6.6 6.2"/>
+</svg></span>
+          <h3 data-i18n="calculators.gordon-model.title">Gordon model</h3>
+        </span>
+        <p data-i18n="calculators.gordon-model.summary">The stock price from its dividend and growth.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="work" data-group="work">
+    <div class="group-head">
+      <h2 data-i18n="groups.work.name">Work</h2>
+      <p data-i18n="groups.work.description">Salary and labour rights in Brazil.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/work/net-salary.html">
         <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M4.4 5.4c0-1.1.9-2 2-2h6.4l3.4 3.4v4.4"/>
-  <path d="M16.2 6.8h-3.4V3.4"/>
-  <path d="M4.4 5.4v12.2c0 1.1.9 2 2 2h4.6"/>
-  <path d="M7.2 8h4.2M7.2 11h4.2M7.2 14h2.6"/>
-  <circle cx="17.2" cy="16.8" r="3.4"/>
-  <path d="M17.2 15v3.6"/>
+  <rect x="2.8" y="9.8" width="18.4" height="11" rx="2.2"/>
+  <path d="M2.8 13.6h18.4"/>
+  <rect x="14.6" y="14.6" width="4.6" height="3" rx="1"/>
+  <path d="M6.4 2.6v3.6"/>
+  <path d="M5.1 5 6.4 6.3 7.7 5"/>
+  <path d="M12 2.6v3.6"/>
+  <path d="M10.7 5 12 6.3 13.3 5"/>
+  <path d="M17.6 2.6v3.6"/>
+  <path d="M16.3 5 17.6 6.3 18.9 5"/>
 </svg></span>
-          <h3 data-i18n="calculators.fixed-income-tax.title">Fixed income tax</h3>
+          <h3 data-i18n="calculators.net-salary.title">Net salary</h3>
         </span>
-        <p data-i18n="calculators.fixed-income-tax.summary">IOF and income tax on fixed income in Brazil.</p>
+        <p data-i18n="calculators.net-salary.summary">Salary after the INSS and the income tax.</p>
       </a>
-      <a class="card" href="calculators/finance/fixed-income-simulator.html">
+      <a class="card" href="calculators/work/inss.html">
         <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="10.2" cy="13.8" r="6.6"/>
-  <circle cx="8.2" cy="11.8" r="1.2"/>
-  <circle cx="12.2" cy="15.8" r="1.2"/>
-  <path d="M12.4 11.4 8 16.2"/>
-  <rect x="14.6" y="2.8" width="6.6" height="6.6" rx="1.6"/>
-  <path d="M16.4 6.2l1.2 1.2 2.2-2.4"/>
+  <circle cx="8" cy="4.8" r="2.6"/>
+  <path d="M3 19.6v-1.8c0-2.6 2.2-4.4 5-4.4"/>
+  <ellipse cx="16.6" cy="18.8" rx="4.2" ry="1.6"/>
+  <path d="M12.4 18.8v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
+  <ellipse cx="16.6" cy="16.2" rx="4.2" ry="1.6"/>
+  <path d="M12.4 16.2v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
+  <ellipse cx="16.6" cy="13.6" rx="4.2" ry="1.6"/>
 </svg></span>
-          <h3 data-i18n="calculators.fixed-income-simulator.title">Fixed income simulator</h3>
+          <h3 data-i18n="calculators.inss.title">INSS discount</h3>
         </span>
-        <p data-i18n="calculators.fixed-income-simulator.summary">The net amount after the IOF and the income tax.</p>
+        <p data-i18n="calculators.inss.summary">INSS discount of a salary.</p>
       </a>
-      <a class="card" href="calculators/finance/time-to-wealth.html">
+      <a class="card" href="calculators/work/income-tax.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M4.6 3.4h14.8"/>
-  <path d="M4.6 20.6h14.8"/>
-  <path d="M7 3.4c0 3.4 5 5 5 8.6 0 3.6-5 5.2-5 9.6"/>
-  <path d="M17 3.4c0 3.4-5 5-5 8.6 0 3.6 5 5.2 5 9.6"/>
-  <path d="M9.2 17.6h5.6"/>
+  <path d="M9 7.6c0-1.9 1.3-3.4 3-3.4s3 1.5 3 3.4"/>
+  <path d="M9.6 7.6h4.8l.9 2.6"/>
+  <path d="M6.2 10.2c0-1 .8-1.8 1.8-1.8h8c1 0 1.8.8 1.8 1.8v7.6c0 1-.8 1.8-1.8 1.8H8c-1 0-1.8-.8-1.8-1.8Z"/>
+  <path d="M12 11.6v5.6"/>
+  <path d="M13.6 12.8c-.5-.9-3.2-.9-3.2.6 0 1.4 3.2.7 3.2 2.1 0 1.5-2.7 1.5-3.3.6"/>
 </svg></span>
-          <h3 data-i18n="calculators.time-to-wealth.title">Time to reach an amount</h3>
+          <h3 data-i18n="calculators.income-tax.title">Income tax on a salary</h3>
         </span>
-        <p data-i18n="calculators.time-to-wealth.summary">The time to reach an amount with monthly deposits.</p>
+        <p data-i18n="calculators.income-tax.summary">Income tax kept from one salary.</p>
       </a>
-      <a class="card" href="calculators/finance/cash-vs-installments.html">
+      <a class="card" href="calculators/work/thirteenth-salary.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="5.6" y="3.4" width="13.2" height="8.2" rx="1.4" transform="rotate(-12 12.2 7.5)"/>
-  <rect x="3.4" y="11.2" width="17.2" height="9.4" rx="1.6"/>
-  <path d="M3.4 14.4h17.2"/>
-  <path d="M6.8 17.8h2.4M11 17.8h2.4M15.2 17.8h2.4"/>
+  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
+  <path d="M2.8 9.6h18.4"/>
+  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
+  <path d="M8.4 13.4h1.8v4.4"/>
+  <path d="M13.2 13.6c1.1-.9 2.5-.4 2.5.6 0 .8-.8 1.2-1.5 1.2.7 0 1.6.4 1.6 1.2 0 1-1.4 1.5-2.6.5"/>
 </svg></span>
-          <h3 data-i18n="calculators.cash-vs-installments.title">Cash or installments</h3>
+          <h3 data-i18n="calculators.thirteenth-salary.title">13th salary</h3>
         </span>
-        <p data-i18n="calculators.cash-vs-installments.summary">The cash price against the installments.</p>
+        <p data-i18n="calculators.thirteenth-salary.summary">13th salary in two parts.</p>
+      </a>
+      <a class="card" href="calculators/work/fgts.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8a18 18 0 0 1 7.4 3v6.4c0 4.4-3 7.6-7.4 8.9-4.4-1.3-7.4-4.5-7.4-8.9V5.8a18 18 0 0 1 7.4-3Z"/>
+  <path d="M8.6 12.2 11 14.6l4.6-5"/>
+</svg></span>
+          <h3 data-i18n="calculators.fgts.title">FGTS balance</h3>
+        </span>
+        <p data-i18n="calculators.fgts.summary">FGTS deposits and interest over the years.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="units" data-group="units">
+    <div class="group-head">
+      <h2 data-i18n="groups.units.name">Units</h2>
+      <p data-i18n="groups.units.description">Length, area, mass and more.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/units/length.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.4" y="8.4" width="19.2" height="7.2" rx="1.6"/>
+  <path d="M6.8 8.4v2.8"/>
+  <path d="M11 8.4v3.8"/>
+  <path d="M15.2 8.4v2.8"/>
+  <path d="M19.4 8.4v3.8"/>
+</svg></span>
+          <h3 data-i18n="calculators.length.title">Length</h3>
+        </span>
+        <p data-i18n="calculators.length.summary">One length in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/temperature.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M9.6 14.4V5.4a2.4 2.4 0 0 1 4.8 0v9a4.2 4.2 0 1 1-4.8 0Z"/>
+  <circle cx="12" cy="17.6" r="1.8"/>
+  <path d="M16.8 8h2.4"/>
+  <path d="M16.8 11.2h1.6"/>
+</svg></span>
+          <h3 data-i18n="calculators.temperature.title">Temperature</h3>
+        </span>
+        <p data-i18n="calculators.temperature.summary">One temperature in three scales.</p>
+      </a>
+      <a class="card" href="calculators/units/mass.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 4.6v10.6"/>
+  <path d="M4.2 7.2h15.6"/>
+  <path d="M6.6 7.2 3.4 12.8"/>
+  <path d="M17.4 7.2 20.6 12.8"/>
+  <path d="M1.8 12.8h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
+  <path d="M17 12.8h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
+  <path d="M9.2 20.4h5.6"/>
+  <path d="M12 15.2v5.2"/>
+</svg></span>
+          <h3 data-i18n="calculators.mass.title">Mass</h3>
+        </span>
+        <p data-i18n="calculators.mass.summary">One mass in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/volume.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4Z"/>
+  <path d="M3.6 7.4 12 12l8.4-4.6"/>
+  <path d="M12 12v9.2"/>
+</svg></span>
+          <h3 data-i18n="calculators.volume.title">Volume</h3>
+        </span>
+        <p data-i18n="calculators.volume.summary">One volume in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/time.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M6.4 2.8h11.2"/>
+  <path d="M6.4 21.2h11.2"/>
+  <path d="M6.4 2.8v2.4c0 2.6 5.6 4.4 5.6 6.8s-5.6 4.2-5.6 6.8v2.4"/>
+  <path d="M17.6 2.8v2.4c0 2.6-5.6 4.4-5.6 6.8s5.6 4.2 5.6 6.8v2.4"/>
+</svg></span>
+          <h3 data-i18n="calculators.time.title">Time</h3>
+        </span>
+        <p data-i18n="calculators.time.summary">One time span in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/cooking.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4.6 4.8h8v11.6a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3Z"/>
+  <path d="M12.6 8.2h2.6a2.6 2.6 0 0 1 0 5.2h-2.6"/>
+  <path d="M7.2 8.2h2.6"/>
+  <path d="M7.2 11.2h2.6"/>
+</svg></span>
+          <h3 data-i18n="calculators.cooking.title">Cooking measures</h3>
+        </span>
+        <p data-i18n="calculators.cooking.summary">One cooking measure in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/area.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.4" y="5.6" width="19.2" height="12.8" rx="1.4"/>
+  <path d="M12 5.6v12.8"/>
+  <circle cx="12" cy="12" r="2.4"/>
+  <path d="M2.4 8.8h2.6v6.4H2.4"/>
+  <path d="M21.6 8.8h-2.6v6.4h2.6"/>
+</svg></span>
+          <h3 data-i18n="calculators.area.title">Area</h3>
+        </span>
+        <p data-i18n="calculators.area.summary">One area in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/speed.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 17.6a8.6 8.6 0 1 1 17.2 0"/>
+  <path d="M12 17.6 16.4 10"/>
+  <circle cx="12" cy="17.6" r="1.4"/>
+  <path d="M12 4.4v1.8"/>
+  <path d="M5.4 8.6 6.6 9.8"/>
+  <path d="M18.6 8.6 17.4 9.8"/>
+</svg></span>
+          <h3 data-i18n="calculators.speed.title">Speed</h3>
+        </span>
+        <p data-i18n="calculators.speed.summary">One speed in four units.</p>
+      </a>
+      <a class="card" href="calculators/units/energy.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M13.4 2.6 5.8 13.4h5.6l-1.4 8 7.8-11.4h-5.6Z"/>
+</svg></span>
+          <h3 data-i18n="calculators.energy.title">Energy</h3>
+        </span>
+        <p data-i18n="calculators.energy.summary">One amount of energy in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/pressure.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8v8.4"/>
+  <path d="M9.2 9 12 11.8 14.8 9"/>
+  <path d="M4.2 14.6h15.6"/>
+  <path d="M6.2 14.6v5.4h11.6v-5.4"/>
+  <path d="M2.8 20.4h18.4"/>
+</svg></span>
+          <h3 data-i18n="calculators.pressure.title">Pressure</h3>
+        </span>
+        <p data-i18n="calculators.pressure.summary">One pressure in five units.</p>
+      </a>
+      <a class="card" href="calculators/units/angle.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 19.4h17.2"/>
+  <path d="M3.4 19.4 17.8 6.8"/>
+  <path d="M10.6 19.4a7.3 7.3 0 0 0-1.9-4.6"/>
+</svg></span>
+          <h3 data-i18n="calculators.angle.title">Angle</h3>
+        </span>
+        <p data-i18n="calculators.angle.summary">One angle in five units.</p>
       </a>
     </div>
   </section>
@@ -270,6 +511,19 @@
       <p data-i18n="groups.calendar.description">Dates and time spans.</p>
     </div>
     <div class="grid">
+      <a class="card" href="calculators/calendar/age.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="7.4" cy="8.6" r="2.9"/>
+  <path d="M3.2 18.8c0-2.3 1.9-3.8 4.2-3.8s4.2 1.5 4.2 3.8"/>
+  <circle cx="16.4" cy="9.8" r="3.3"/>
+  <path d="M11.6 19.6c0-2.6 2.1-4.3 4.8-4.3s4.8 1.7 4.8 4.3"/>
+</svg></span>
+          <h3 data-i18n="calculators.age.title">Age</h3>
+        </span>
+        <p data-i18n="calculators.age.summary">Age in years, months and days.</p>
+      </a>
       <a class="card" href="calculators/calendar/days-between-dates.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -284,19 +538,6 @@
           <h3 data-i18n="calculators.days-between-dates.title">Days between dates</h3>
         </span>
         <p data-i18n="calculators.days-between-dates.summary">Days, weeks and years between two dates.</p>
-      </a>
-      <a class="card" href="calculators/calendar/age.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="7.4" cy="8.6" r="2.9"/>
-  <path d="M3.2 18.8c0-2.3 1.9-3.8 4.2-3.8s4.2 1.5 4.2 3.8"/>
-  <circle cx="16.4" cy="9.8" r="3.3"/>
-  <path d="M11.6 19.6c0-2.6 2.1-4.3 4.8-4.3s4.8 1.7 4.8 4.3"/>
-</svg></span>
-          <h3 data-i18n="calculators.age.title">Age</h3>
-        </span>
-        <p data-i18n="calculators.age.summary">Age in years, months and days.</p>
       </a>
       <a class="card" href="calculators/calendar/weekday.html">
         <span class="card-head">
@@ -350,53 +591,50 @@
       </a>
     </div>
   </section>
-  <section class="group" id="geography" data-group="geography">
+  <section class="group" id="utilities" data-group="utilities">
     <div class="group-head">
-      <h2 data-i18n="groups.geography.name">Geography</h2>
-      <p data-i18n="groups.geography.description">Distances and coordinates.</p>
+      <h2 data-i18n="groups.utilities.name">Utilities</h2>
+      <p data-i18n="groups.utilities.description">Everyday health and bills.</p>
     </div>
     <div class="grid">
-      <a class="card" href="calculators/geography/distance-coordinates.html">
+      <a class="card" href="calculators/utilities/body-mass-index.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="12" cy="12" r="9"/>
-  <path d="M3.2 9.4h17.6M3.2 14.6h17.6"/>
-  <circle cx="7.6" cy="12" r="1.2"/>
-  <circle cx="16.4" cy="12" r="1.2"/>
-  <path d="M9.4 12h5.2"/>
+  <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/>
+  <path d="M8 16.6a4.4 4.4 0 0 1 8 0"/>
+  <path d="M12 15.6 14.2 12"/>
 </svg></span>
-          <h3 data-i18n="calculators.distance-coordinates.title">Distance between coordinates</h3>
+          <h3 data-i18n="calculators.body-mass-index.title">Body mass index</h3>
         </span>
-        <p data-i18n="calculators.distance-coordinates.summary">Distance in km between two points.</p>
+        <p data-i18n="calculators.body-mass-index.summary">BMI and the healthy weight range.</p>
       </a>
-      <a class="card" href="calculators/geography/coordinates-conversion.html">
+      <a class="card" href="calculators/utilities/alcohol-or-gasoline.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M9.6 4.2a5 5 0 0 1 5 5c0 3.2-5 9.2-5 9.2s-5-6-5-9.2a5 5 0 0 1 5-5Z"/>
-  <circle cx="9.6" cy="9" r="1.7"/>
-  <circle cx="19" cy="5" r="1.5"/>
-  <path d="M15.4 14.6h4.4"/>
-  <path d="M17.6 12.6l2 2-2 2"/>
+  <rect x="3.6" y="4.2" width="9.6" height="16.2" rx="1.6"/>
+  <path d="M3.6 8.4h9.6"/>
+  <path d="M6.2 12.6h4.4v3.6H6.2Z"/>
+  <path d="M13.2 8.4h2.6a2 2 0 0 1 2 2v6.4"/>
+  <path d="M17.8 16.8a1.9 1.9 0 0 1-3.8 0v-4.4"/>
 </svg></span>
-          <h3 data-i18n="calculators.coordinates-conversion.title">Coordinates in degrees, minutes and seconds</h3>
+          <h3 data-i18n="calculators.alcohol-or-gasoline.title">Alcohol or gasoline</h3>
         </span>
-        <p data-i18n="calculators.coordinates-conversion.summary">Decimal coordinates to degrees, minutes and seconds.</p>
+        <p data-i18n="calculators.alcohol-or-gasoline.summary">Which fuel costs less per kilometer.</p>
       </a>
-      <a class="card" href="calculators/geography/time-zone.html">
+      <a class="card" href="calculators/utilities/basal-metabolic-rate.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="10.2" cy="11.4" r="7.2"/>
-  <path d="M3 11.4h14.4"/>
-  <path d="M10.2 4.2c2 2 3.1 4.5 3.1 7.2s-1.1 5.2-3.1 7.2c-2-2-3.1-4.5-3.1-7.2s1.1-5.2 3.1-7.2Z"/>
-  <circle cx="17.4" cy="17.6" r="4"/>
-  <path d="M17.4 15.4v2.4l1.6 1"/>
+  <path d="M12 8.6c-1.3-1.4-2.7-1.9-4-1.6C5.6 7.5 4.7 9.6 5.2 12c.6 3.2 2.9 6.3 4.9 6.3.7 0 1.2-.4 1.9-.4s1.2.4 1.9.4c2 0 4.3-3.1 4.9-6.3.5-2.4-.4-4.5-2.8-5-1.3-.3-2.7.2-4 1.6Z"/>
+  <path d="M12 8.6V5.4"/>
+  <path d="M12 5.6c.7-1.6 2.1-2.2 3.6-2.2 0 1.4-1.5 2.6-3.6 2.2Z"/>
 </svg></span>
-          <h3 data-i18n="calculators.time-zone.title">Time zone</h3>
+          <h3 data-i18n="calculators.basal-metabolic-rate.title">Basal metabolic rate</h3>
         </span>
-        <p data-i18n="calculators.time-zone.summary">A time in another UTC offset.</p>
+        <p data-i18n="calculators.basal-metabolic-rate.summary">Calories burned at rest and in a day.</p>
       </a>
     </div>
   </section>
@@ -449,291 +687,53 @@
       </a>
     </div>
   </section>
-  <section class="group" id="work" data-group="work">
+  <section class="group" id="geography" data-group="geography">
     <div class="group-head">
-      <h2 data-i18n="groups.work.name">Work</h2>
-      <p data-i18n="groups.work.description">Salary and labour rights in Brazil.</p>
+      <h2 data-i18n="groups.geography.name">Geography</h2>
+      <p data-i18n="groups.geography.description">Distances and coordinates.</p>
     </div>
     <div class="grid">
-      <a class="card" href="calculators/work/thirteenth-salary.html">
-        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
+      <a class="card" href="calculators/geography/distance-coordinates.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
-  <path d="M2.8 9.6h18.4"/>
-  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
-  <path d="M8.4 13.4h1.8v4.4"/>
-  <path d="M13.2 13.6c1.1-.9 2.5-.4 2.5.6 0 .8-.8 1.2-1.5 1.2.7 0 1.6.4 1.6 1.2 0 1-1.4 1.5-2.6.5"/>
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M3.2 9.4h17.6M3.2 14.6h17.6"/>
+  <circle cx="7.6" cy="12" r="1.2"/>
+  <circle cx="16.4" cy="12" r="1.2"/>
+  <path d="M9.4 12h5.2"/>
 </svg></span>
-          <h3 data-i18n="calculators.thirteenth-salary.title">13th salary</h3>
+          <h3 data-i18n="calculators.distance-coordinates.title">Distance between coordinates</h3>
         </span>
-        <p data-i18n="calculators.thirteenth-salary.summary">13th salary in two parts.</p>
+        <p data-i18n="calculators.distance-coordinates.summary">Distance in km between two points.</p>
       </a>
-      <a class="card" href="calculators/work/fgts.html">
-        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
+      <a class="card" href="calculators/geography/coordinates-conversion.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M12 2.8a18 18 0 0 1 7.4 3v6.4c0 4.4-3 7.6-7.4 8.9-4.4-1.3-7.4-4.5-7.4-8.9V5.8a18 18 0 0 1 7.4-3Z"/>
-  <path d="M8.6 12.2 11 14.6l4.6-5"/>
+  <path d="M9.6 4.2a5 5 0 0 1 5 5c0 3.2-5 9.2-5 9.2s-5-6-5-9.2a5 5 0 0 1 5-5Z"/>
+  <circle cx="9.6" cy="9" r="1.7"/>
+  <circle cx="19" cy="5" r="1.5"/>
+  <path d="M15.4 14.6h4.4"/>
+  <path d="M17.6 12.6l2 2-2 2"/>
 </svg></span>
-          <h3 data-i18n="calculators.fgts.title">FGTS balance</h3>
+          <h3 data-i18n="calculators.coordinates-conversion.title">Coordinates in degrees, minutes and seconds</h3>
         </span>
-        <p data-i18n="calculators.fgts.summary">FGTS deposits and interest over the years.</p>
+        <p data-i18n="calculators.coordinates-conversion.summary">Decimal coordinates to degrees, minutes and seconds.</p>
       </a>
-      <a class="card" href="calculators/work/inss.html">
-        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
+      <a class="card" href="calculators/geography/time-zone.html">
         <span class="card-head">
           <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <circle cx="8" cy="4.8" r="2.6"/>
-  <path d="M3 19.6v-1.8c0-2.6 2.2-4.4 5-4.4"/>
-  <ellipse cx="16.6" cy="18.8" rx="4.2" ry="1.6"/>
-  <path d="M12.4 18.8v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
-  <ellipse cx="16.6" cy="16.2" rx="4.2" ry="1.6"/>
-  <path d="M12.4 16.2v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
-  <ellipse cx="16.6" cy="13.6" rx="4.2" ry="1.6"/>
+  <circle cx="10.2" cy="11.4" r="7.2"/>
+  <path d="M3 11.4h14.4"/>
+  <path d="M10.2 4.2c2 2 3.1 4.5 3.1 7.2s-1.1 5.2-3.1 7.2c-2-2-3.1-4.5-3.1-7.2s1.1-5.2 3.1-7.2Z"/>
+  <circle cx="17.4" cy="17.6" r="4"/>
+  <path d="M17.4 15.4v2.4l1.6 1"/>
 </svg></span>
-          <h3 data-i18n="calculators.inss.title">INSS discount</h3>
+          <h3 data-i18n="calculators.time-zone.title">Time zone</h3>
         </span>
-        <p data-i18n="calculators.inss.summary">INSS discount of a salary.</p>
-      </a>
-      <a class="card" href="calculators/work/income-tax.html">
-        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M9 7.6c0-1.9 1.3-3.4 3-3.4s3 1.5 3 3.4"/>
-  <path d="M9.6 7.6h4.8l.9 2.6"/>
-  <path d="M6.2 10.2c0-1 .8-1.8 1.8-1.8h8c1 0 1.8.8 1.8 1.8v7.6c0 1-.8 1.8-1.8 1.8H8c-1 0-1.8-.8-1.8-1.8Z"/>
-  <path d="M12 11.6v5.6"/>
-  <path d="M13.6 12.8c-.5-.9-3.2-.9-3.2.6 0 1.4 3.2.7 3.2 2.1 0 1.5-2.7 1.5-3.3.6"/>
-</svg></span>
-          <h3 data-i18n="calculators.income-tax.title">Income tax on a salary</h3>
-        </span>
-        <p data-i18n="calculators.income-tax.summary">Income tax kept from one salary.</p>
-      </a>
-      <a class="card" href="calculators/work/net-salary.html">
-        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="2.8" y="9.8" width="18.4" height="11" rx="2.2"/>
-  <path d="M2.8 13.6h18.4"/>
-  <rect x="14.6" y="14.6" width="4.6" height="3" rx="1"/>
-  <path d="M6.4 2.6v3.6"/>
-  <path d="M5.1 5 6.4 6.3 7.7 5"/>
-  <path d="M12 2.6v3.6"/>
-  <path d="M10.7 5 12 6.3 13.3 5"/>
-  <path d="M17.6 2.6v3.6"/>
-  <path d="M16.3 5 17.6 6.3 18.9 5"/>
-</svg></span>
-          <h3 data-i18n="calculators.net-salary.title">Net salary</h3>
-        </span>
-        <p data-i18n="calculators.net-salary.summary">Salary after the INSS and the income tax.</p>
-      </a>
-    </div>
-  </section>
-  <section class="group" id="units" data-group="units">
-    <div class="group-head">
-      <h2 data-i18n="groups.units.name">Units</h2>
-      <p data-i18n="groups.units.description">Length, area, mass and more.</p>
-    </div>
-    <div class="grid">
-      <a class="card" href="calculators/units/length.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="2.4" y="8.4" width="19.2" height="7.2" rx="1.6"/>
-  <path d="M6.8 8.4v2.8"/>
-  <path d="M11 8.4v3.8"/>
-  <path d="M15.2 8.4v2.8"/>
-  <path d="M19.4 8.4v3.8"/>
-</svg></span>
-          <h3 data-i18n="calculators.length.title">Length</h3>
-        </span>
-        <p data-i18n="calculators.length.summary">One length in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/angle.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M3.4 19.4h17.2"/>
-  <path d="M3.4 19.4 17.8 6.8"/>
-  <path d="M10.6 19.4a7.3 7.3 0 0 0-1.9-4.6"/>
-</svg></span>
-          <h3 data-i18n="calculators.angle.title">Angle</h3>
-        </span>
-        <p data-i18n="calculators.angle.summary">One angle in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/area.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="2.4" y="5.6" width="19.2" height="12.8" rx="1.4"/>
-  <path d="M12 5.6v12.8"/>
-  <circle cx="12" cy="12" r="2.4"/>
-  <path d="M2.4 8.8h2.6v6.4H2.4"/>
-  <path d="M21.6 8.8h-2.6v6.4h2.6"/>
-</svg></span>
-          <h3 data-i18n="calculators.area.title">Area</h3>
-        </span>
-        <p data-i18n="calculators.area.summary">One area in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/cooking.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M4.6 4.8h8v11.6a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3Z"/>
-  <path d="M12.6 8.2h2.6a2.6 2.6 0 0 1 0 5.2h-2.6"/>
-  <path d="M7.2 8.2h2.6"/>
-  <path d="M7.2 11.2h2.6"/>
-</svg></span>
-          <h3 data-i18n="calculators.cooking.title">Cooking measures</h3>
-        </span>
-        <p data-i18n="calculators.cooking.summary">One cooking measure in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/energy.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M13.4 2.6 5.8 13.4h5.6l-1.4 8 7.8-11.4h-5.6Z"/>
-</svg></span>
-          <h3 data-i18n="calculators.energy.title">Energy</h3>
-        </span>
-        <p data-i18n="calculators.energy.summary">One amount of energy in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/mass.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M12 4.6v10.6"/>
-  <path d="M4.2 7.2h15.6"/>
-  <path d="M6.6 7.2 3.4 12.8"/>
-  <path d="M17.4 7.2 20.6 12.8"/>
-  <path d="M1.8 12.8h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
-  <path d="M17 12.8h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
-  <path d="M9.2 20.4h5.6"/>
-  <path d="M12 15.2v5.2"/>
-</svg></span>
-          <h3 data-i18n="calculators.mass.title">Mass</h3>
-        </span>
-        <p data-i18n="calculators.mass.summary">One mass in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/pressure.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M12 2.8v8.4"/>
-  <path d="M9.2 9 12 11.8 14.8 9"/>
-  <path d="M4.2 14.6h15.6"/>
-  <path d="M6.2 14.6v5.4h11.6v-5.4"/>
-  <path d="M2.8 20.4h18.4"/>
-</svg></span>
-          <h3 data-i18n="calculators.pressure.title">Pressure</h3>
-        </span>
-        <p data-i18n="calculators.pressure.summary">One pressure in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/temperature.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M9.6 14.4V5.4a2.4 2.4 0 0 1 4.8 0v9a4.2 4.2 0 1 1-4.8 0Z"/>
-  <circle cx="12" cy="17.6" r="1.8"/>
-  <path d="M16.8 8h2.4"/>
-  <path d="M16.8 11.2h1.6"/>
-</svg></span>
-          <h3 data-i18n="calculators.temperature.title">Temperature</h3>
-        </span>
-        <p data-i18n="calculators.temperature.summary">One temperature in three scales.</p>
-      </a>
-      <a class="card" href="calculators/units/time.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M6.4 2.8h11.2"/>
-  <path d="M6.4 21.2h11.2"/>
-  <path d="M6.4 2.8v2.4c0 2.6 5.6 4.4 5.6 6.8s-5.6 4.2-5.6 6.8v2.4"/>
-  <path d="M17.6 2.8v2.4c0 2.6-5.6 4.4-5.6 6.8s5.6 4.2 5.6 6.8v2.4"/>
-</svg></span>
-          <h3 data-i18n="calculators.time.title">Time</h3>
-        </span>
-        <p data-i18n="calculators.time.summary">One time span in five units.</p>
-      </a>
-      <a class="card" href="calculators/units/speed.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M3.4 17.6a8.6 8.6 0 1 1 17.2 0"/>
-  <path d="M12 17.6 16.4 10"/>
-  <circle cx="12" cy="17.6" r="1.4"/>
-  <path d="M12 4.4v1.8"/>
-  <path d="M5.4 8.6 6.6 9.8"/>
-  <path d="M18.6 8.6 17.4 9.8"/>
-</svg></span>
-          <h3 data-i18n="calculators.speed.title">Speed</h3>
-        </span>
-        <p data-i18n="calculators.speed.summary">One speed in four units.</p>
-      </a>
-      <a class="card" href="calculators/units/volume.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4Z"/>
-  <path d="M3.6 7.4 12 12l8.4-4.6"/>
-  <path d="M12 12v9.2"/>
-</svg></span>
-          <h3 data-i18n="calculators.volume.title">Volume</h3>
-        </span>
-        <p data-i18n="calculators.volume.summary">One volume in five units.</p>
-      </a>
-    </div>
-  </section>
-  <section class="group" id="utilities" data-group="utilities">
-    <div class="group-head">
-      <h2 data-i18n="groups.utilities.name">Utilities</h2>
-      <p data-i18n="groups.utilities.description">Everyday health and bills.</p>
-    </div>
-    <div class="grid">
-      <a class="card" href="calculators/utilities/body-mass-index.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/>
-  <path d="M8 16.6a4.4 4.4 0 0 1 8 0"/>
-  <path d="M12 15.6 14.2 12"/>
-</svg></span>
-          <h3 data-i18n="calculators.body-mass-index.title">Body mass index</h3>
-        </span>
-        <p data-i18n="calculators.body-mass-index.summary">BMI and the healthy weight range.</p>
-      </a>
-      <a class="card" href="calculators/utilities/alcohol-or-gasoline.html">
-        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <rect x="3.6" y="4.2" width="9.6" height="16.2" rx="1.6"/>
-  <path d="M3.6 8.4h9.6"/>
-  <path d="M6.2 12.6h4.4v3.6H6.2Z"/>
-  <path d="M13.2 8.4h2.6a2 2 0 0 1 2 2v6.4"/>
-  <path d="M17.8 16.8a1.9 1.9 0 0 1-3.8 0v-4.4"/>
-</svg></span>
-          <h3 data-i18n="calculators.alcohol-or-gasoline.title">Alcohol or gasoline</h3>
-        </span>
-        <p data-i18n="calculators.alcohol-or-gasoline.summary">Which fuel costs less per kilometer.</p>
-      </a>
-      <a class="card" href="calculators/utilities/basal-metabolic-rate.html">
-        <span class="card-head">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M12 8.6c-1.3-1.4-2.7-1.9-4-1.6C5.6 7.5 4.7 9.6 5.2 12c.6 3.2 2.9 6.3 4.9 6.3.7 0 1.2-.4 1.9-.4s1.2.4 1.9.4c2 0 4.3-3.1 4.9-6.3.5-2.4-.4-4.5-2.8-5-1.3-.3-2.7.2-4 1.6Z"/>
-  <path d="M12 8.6V5.4"/>
-  <path d="M12 5.6c.7-1.6 2.1-2.2 3.6-2.2 0 1.4-1.5 2.6-3.6 2.2Z"/>
-</svg></span>
-          <h3 data-i18n="calculators.basal-metabolic-rate.title">Basal metabolic rate</h3>
-        </span>
-        <p data-i18n="calculators.basal-metabolic-rate.summary">Calories burned at rest and in a day.</p>
+        <p data-i18n="calculators.time-zone.summary">A time in another UTC offset.</p>
       </a>
     </div>
   </section>

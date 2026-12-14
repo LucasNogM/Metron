@@ -173,9 +173,9 @@
       </div>
       <dl class="result-list" aria-live="polite">
       <div class="result" data-emphasis="true">
-        <dt><span data-i18n="calculators.pj-vs-clt.outputs.difference">PJ net − CLT net</span><span class="hint">
+        <dt><span data-i18n="calculators.pj-vs-clt.outputs.difference">PJ net − CLT net − Benefits</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-difference" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
-            <span class="tip" role="tooltip" id="tip-pj-vs-clt-difference" data-i18n="calculators.pj-vs-clt.hints.difference">The PJ net minus the CLT net. A positive number means PJ pays more. A negative number, with the minus sign in front, means CLT pays more.</span>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-difference" data-i18n="calculators.pj-vs-clt.hints.difference">The PJ net minus the CLT net and minus the CLT benefits for one month. A positive number means PJ pays more. A negative number, with the minus sign in front, means CLT, with the benefits, pays more.</span>
           </span></dt>
         <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="difference">—</span></dd>
       </div>
@@ -196,7 +196,7 @@
       <div class="result">
         <dt><span data-i18n="calculators.pj-vs-clt.outputs.cltBenefits">CLT benefits per month</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-cltBenefits" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
-            <span class="tip" role="tooltip" id="tip-pj-vs-clt-cltBenefits" data-i18n="calculators.pj-vs-clt.hints.cltBenefits">The 13th salary, the vacation and the FGTS, per month, plus the health plan, the meal voucher and the transport voucher.</span>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-cltBenefits" data-i18n="calculators.pj-vs-clt.hints.cltBenefits">The 13th salary for one month, the vacation for one month with its third, the FGTS for one month, plus the health plan, the meal voucher and the transport voucher.</span>
           </span></dt>
         <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="cltBenefits">—</span></dd>
       </div>
@@ -259,6 +259,7 @@
         <div class="formula-lines">
           <p class="formula-line"><var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var></p>
           <p class="formula-line"><var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var></p>
+          <p class="formula-line"><var>diferença</var> = <var>líquido<sub>PJ</sub></var> − <var>líquido<sub>CLT</sub></var> − <var>benefícios</var></p>
         </div>
         <ul class="formula-terms">
           <li data-i18n="calculators.pj-vs-clt.formula.terms.0">bruto — the CLT salary</li>
@@ -270,7 +271,7 @@
         </ul>
       </div>
         <p data-i18n="calculators.pj-vs-clt.notes.0">The CLT side uses the INSS and the income tax tables of 2026.</p>
-        <p data-i18n="calculators.pj-vs-clt.notes.1">The PJ side has no 13th salary, no paid vacation, no FGTS and no health plan, meal voucher or transport voucher. The last number shows what the CLT benefits are worth in one month.</p>
+        <p data-i18n="calculators.pj-vs-clt.notes.1">The PJ side has no 13th salary, no paid vacation, no FGTS and no health plan, meal voucher or transport voucher. The difference subtracts the CLT benefits for one month from the PJ net.</p>
         <p data-i18n="calculators.pj-vs-clt.notes.2">The tax rate of the Simples Nacional changes with the activity and with the revenue of the year. Check your rate before you sign the contract.</p>
         <p data-i18n="calculators.pj-vs-clt.notes.3">All three benefit fields start at zero. Fill them only when the CLT job has the benefit.</p>
         <p data-i18n="calculators.pj-vs-clt.notes.4">For example, a health plan of R$ 400, a meal voucher of R$ 600 and a transport voucher of R$ 200 add R$ 1,200.00 to the CLT benefits.</p>
@@ -281,7 +282,7 @@
         <ol class="steps">
           <li data-i18n="calculators.pj-vs-clt.examples.0">CLT salary of R$ 8,000: the INSS is R$ 921.51, the income tax is R$ 1,037.85 and the net is R$ 6,040.63.</li>
           <li data-i18n="calculators.pj-vs-clt.examples.1">PJ revenue of R$ 8,000 with 6% of tax: 8,000 − 480 = R$ 7,520.00.</li>
-          <li data-i18n="calculators.pj-vs-clt.examples.2">The difference is 7,520.00 − 6,040.63 = R$ 1,479.37. In this case the PJ pays more.</li>
+          <li data-i18n="calculators.pj-vs-clt.examples.2">The difference is 7,520.00 − 6,040.63 − 2,195.56 = R$ −716.19. It is negative, so CLT, with the 13th salary, vacation and FGTS for one month, pays more.</li>
         </ol>
       </div>
     </div>

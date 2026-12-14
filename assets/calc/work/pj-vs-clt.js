@@ -12,16 +12,20 @@ export function compute({ cltSalary, pjRevenue, taxRate, healthPlan, mealVoucher
   const pjTax = revenue * ((taxRate || 0) / 100);
   const pjNet = revenue - pjTax;
 
-  // The 13th salary, the vacation with its third and the FGTS, per month.
-  // Plus the health plan, the meal voucher and the transport voucher, when the job has them.
+  // Benefits of the CLT job, per month. The 13th salary is salary divided by 12.
+  // Vacation is salary plus its third, divided by 12: salary / 9.
+  // FGTS is 8% of the salary. Plus the health plan, the meal voucher and the transport voucher.
   const benefitsFromSalary = salary / 12 + salary / 9 + salary * 0.08;
   const benefitsFromFields = (healthPlan || 0) + (mealVoucher || 0) + (transportVoucher || 0);
   const cltBenefits = benefitsFromSalary + benefitsFromFields;
 
+  // The CLT total adds the benefits to the net. It is the value for one month.
+  const cltTotal = cltNet + cltBenefits;
+
   return {
     cltNet,
     pjNet,
-    difference: pjNet - cltNet,
+    difference: pjNet - cltTotal,
     cltBenefits
   };
 }

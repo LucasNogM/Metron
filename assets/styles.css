@@ -128,14 +128,67 @@ a:hover {
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
+/* The shell holds the menu and its two arrows. The arrows sit on the ends of
+   the menu area, so the menu width does not change when an arrow appears or
+   goes away. They only show when more menu is hidden on that side. */
+.nav-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-2);
+  transform: translateY(-50%);
+}
+
+.nav-arrow:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.nav-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.nav-prev {
+  left: 0;
+}
+
+.nav-next {
+  right: 0;
+}
+
+/* A hidden arrow leaves no space and no tab stop. */
+.nav-arrow[hidden] {
+  display: none;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
   gap: 18px;
   flex: 1 1 auto;
   min-width: 0;
+  height: 100%;
   overflow-x: auto;
   scrollbar-width: none;
+  scroll-behavior: smooth;
 }
 
 .site-nav::-webkit-scrollbar {

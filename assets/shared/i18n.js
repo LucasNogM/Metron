@@ -61,6 +61,11 @@ function applyTexts(dict) {
     if (typeof value === "string") element.setAttribute("aria-label", value);
   }
 
+  // The arrow buttons update their state after the words change.
+  requestAnimationFrame(() => {
+    document.dispatchEvent(new CustomEvent("metron:nav-scroll-reset"));
+  });
+
   for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
     const value = lookup(dict, element.dataset.i18nPlaceholder);
     if (typeof value === "string") element.setAttribute("placeholder", value);

@@ -10,6 +10,8 @@
     "language": "Language",
     "home": "Home",
     "categories": "Categories",
+    "navPrevious": "Show previous categories",
+    "navNext": "Show next categories",
     "reset": "Reset",
     "results": "Results",
     "optional": "optional",

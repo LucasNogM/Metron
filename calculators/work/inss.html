@@ -12,14 +12,18 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/work/inss.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=3830151994">
-  <link rel="stylesheet" href="../../assets/styles.css?v=3830151994">
+  <link rel="stylesheet" href="../../assets/theme.css?v=f0bb0c5053">
+  <link rel="stylesheet" href="../../assets/styles.css?v=f0bb0c5053">
 </head>
 <body data-group="work">
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
-    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
+    <div class="nav-shell">
+      <button type="button" class="nav-arrow nav-prev" data-nav-arrow="prev" data-i18n-aria="ui.navPrevious" aria-label="Show previous categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
+      <button type="button" class="nav-arrow nav-next" data-nav-arrow="next" data-i18n-aria="ui.navNext" aria-label="Show next categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
     <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
@@ -176,6 +180,7 @@
 </footer>
 <script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
 <script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/nav-scroll.js"></script>
 <script type="module" src="../../assets/shared/tooltip.js"></script>
 <script type="module" src="../../assets/calc/work/inss.js"></script>
 </body>

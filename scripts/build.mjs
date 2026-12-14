@@ -43,7 +43,7 @@ for (const lang of site.langs) {
     need(t.site?.[key], `${lang}: site.${key}`);
   }
   for (const key of [
-    "language", "home", "categories", "reset", "results", "optional", "increase", "decrease", "brazil",
+    "language", "home", "categories", "navPrevious", "navNext", "reset", "results", "optional", "increase", "decrease", "brazil",
     "errorRequired", "errorNumber", "errorMin", "errorMax", "howItWorks",
     "copy", "copied", "related", "searchPlaceholder", "searchEmpty", "tableYear"
   ]) {
@@ -186,6 +186,9 @@ function head({ pagePath, assetPrefix, titleKey, titleSuffix = "", descriptionKe
 </head>`;
 }
 
+const chevronLeft = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg>`;
+const chevronRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg>`;
+
 function header({ homeHref }) {
   const buttons = site.langs
     .map(
@@ -202,7 +205,11 @@ function header({ homeHref }) {
   return `<header class="site-header">
   <div class="wrap">
     <a class="brand" href="${homeHref}">${brandMark}<span>${esc(t0.site.name)}</span></a>
-    <nav class="site-nav" data-i18n-aria="ui.categories">${navLinks}</nav>
+    <div class="nav-shell">
+      <button type="button" class="nav-arrow nav-prev" data-nav-arrow="prev" data-i18n-aria="ui.navPrevious" aria-label="${esc(t0.ui.navPrevious)}">${chevronLeft}</button>
+      <nav class="site-nav" data-i18n-aria="ui.categories">${navLinks}</nav>
+      <button type="button" class="nav-arrow nav-next" data-nav-arrow="next" data-i18n-aria="ui.navNext" aria-label="${esc(t0.ui.navNext)}">${chevronRight}</button>
+    </div>
     <div class="lang-switch" role="group" data-i18n-aria="ui.language">${buttons}</div>
   </div>
 </header>`;
@@ -277,6 +284,7 @@ ${sectionList.join("\n")}
 ${footer}
 
 <script type="module" src="assets/shared/search.js"></script>
+<script type="module" src="assets/shared/nav-scroll.js"></script>
 <script type="module" src="assets/shared/i18n.js"></script>
 </body>
 </html>
@@ -546,6 +554,7 @@ ${examples}
 ${footer}
 <script type="application/json" id="messages">${messages}</script>
 <script type="module" src="${assetPrefix}assets/shared/i18n.js"></script>
+<script type="module" src="${assetPrefix}assets/shared/nav-scroll.js"></script>
 <script type="module" src="${assetPrefix}assets/shared/tooltip.js"></script>
 <script type="module" src="${assetPrefix}assets/calc/${calc.group}/${calc.slug}.js"></script>
 </body>

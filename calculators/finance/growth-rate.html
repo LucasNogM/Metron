@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.growth-rate.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.growth-rate.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growth rate — Metron</title>
+  <meta name="description" content="Enter a start value, an end value and a time period. See the growth rate per year and the total growth.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/growth-rate.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.growth-rate.title">Growth rate</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="6.6" cy="10" r="1.9"/>
+  <circle cx="13.4" cy="16" r="1.9"/>
+  <path d="M14.4 8.6 5.6 17.4"/>
+  <path d="M17.6 10.4V4.4"/>
+  <path d="M15.8 6.2 17.6 4.4 19.4 6.2"/>
+</svg><span data-i18n="calculators.growth-rate.title">Growth rate</span></h1>
+    <p data-i18n="calculators.growth-rate.description">Enter a start value, an end value and a time period. See the growth rate per year and the total growth.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="growth-rate" novalidate>
+      <div class="field">
+        <label for="f-initialAmount"><span data-i18n="calculators.growth-rate.fields.initialAmount">Initial amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-growth-rate-initialAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-growth-rate-initialAmount" data-i18n="calculators.growth-rate.hints.initialAmount">The value at the start.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.growth-rate.units.currency">$</span>
+              <input id="f-initialAmount" name="initialAmount" type="text" inputmode="decimal"
+                   data-key="initialAmount" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="1000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="initialAmount" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-finalAmount"><span data-i18n="calculators.growth-rate.fields.finalAmount">Final amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-growth-rate-finalAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-growth-rate-finalAmount" data-i18n="calculators.growth-rate.hints.finalAmount">The value at the end.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.growth-rate.units.currency">$</span>
+              <input id="f-finalAmount" name="finalAmount" type="text" inputmode="decimal"
+                   data-key="finalAmount" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="1500"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="finalAmount" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-period"><span data-i18n="calculators.growth-rate.fields.period">Time period</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-growth-rate-period" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-growth-rate-period" data-i18n="calculators.growth-rate.hints.period">The time between the two values.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-period" name="period" type="text" inputmode="decimal"
+                   data-key="period" data-unit="none" data-required="true" data-min="0" value="3"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="periodUnit" data-i18n-aria="calculators.growth-rate.fields.period">
+              <option value="years" selected data-i18n="calculators.growth-rate.selects.periodUnit.years">years</option>
+              <option value="months" data-i18n="calculators.growth-rate.selects.periodUnit.months">months</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="period" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.growth-rate.outputs.growthRate">Growth per year</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-growth-rate-growthRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-growth-rate-growthRate" data-i18n="calculators.growth-rate.hints.growthRate">The same rate every year, in percent.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="growthRate">—</span><span class="out-unit" data-i18n="calculators.growth-rate.units.percent">%</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.growth-rate.outputs.totalGrowth">Total growth</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-growth-rate-totalGrowth" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-growth-rate-totalGrowth" data-i18n="calculators.growth-rate.hints.totalGrowth">How much the value grew in the whole period, in percent.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="totalGrowth">—</span><span class="out-unit" data-i18n="calculators.growth-rate.units.percent">%</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>g</var> = (<var>F</var> / <var>P</var>)<sup>1 / <var>n</var></sup> − 1</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.growth-rate.formula.terms.0">g — growth per year</li>
+          <li data-i18n="calculators.growth-rate.formula.terms.1">F — final amount</li>
+          <li data-i18n="calculators.growth-rate.formula.terms.2">P — initial amount</li>
+          <li data-i18n="calculators.growth-rate.formula.terms.3">n — years in the period</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.growth-rate.notes.0">The growth rate is the same every year. It is the rate that turns the start value into the end value in that time, with the interest compounding.</p>
+        <p data-i18n="calculators.growth-rate.notes.1">A period in months is turned into years: 18 months are 1.5 year.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.growth-rate.examples.0">A fund goes from $1,000 to $1,500 in 3 years.</li>
+          <li data-i18n="calculators.growth-rate.examples.1">The total growth is 1,500 / 1,000 − 1 = 50.00%.</li>
+          <li data-i18n="calculators.growth-rate.examples.2">The growth per year is (1,500 / 1,000)^(1 / 3) − 1 = 14.47%.</li>
+          <li data-i18n="calculators.growth-rate.examples.3">Check: 1,000 × 1.1447 to the power 3 = $1,500.00.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/growth-rate.js"></script>
+</body>
+</html>

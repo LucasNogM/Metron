@@ -95,6 +95,711 @@
         "El interés es el monto final menos el monto inicial: 1.210,00 − 1.000 = $210,00. Respecto del inicio, el interés es 210 / 1.000 = 21,00%. Respecto del monto final, es 210 / 1.210 = 17,36%.",
         "El segundo año rinde más que el primero porque también gana interés sobre el interés del primer año. Eso es lo que hace compuesto al interés."
       ]
+    },
+    "simple-interest": {
+      "title": "Interés simple",
+      "description": "Escriba un monto, una tasa de interés y un plazo. Vea el monto final y el interés, sin interés sobre interés.",
+      "summary": "Cuánto crece un monto en un plazo, con interés solo sobre el monto inicial.",
+      "fields": {
+        "principal": "Monto inicial",
+        "interestRate": "Tasa de interés",
+        "period": "Plazo"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" }
+      },
+      "outputs": {
+        "finalAmount": "Monto final",
+        "interest": "Interés",
+        "interestPerPrincipal": "Interés / monto inicial",
+        "interestPerFinal": "Interés / monto final"
+      },
+      "hints": {
+        "principal": "El dinero con el que empieza.",
+        "interestRate": "Cuánto gana el dinero en un año o en un mes, en porcentaje.",
+        "period": "Cuánto tiempo queda invertido el dinero.",
+        "finalAmount": "El monto inicial más todo el interés.",
+        "interest": "El monto final menos el monto inicial.",
+        "interestPerPrincipal": "Cuánto creció el dinero respecto del inicio.",
+        "interestPerFinal": "La parte del monto final que vino del interés."
+      },
+      "formula": {
+        "terms": [
+          "A — monto final",
+          "P — monto inicial",
+          "t — días del plazo",
+          "r — tasa en su propio período: año o mes",
+          "i — tasa de un día: r / k",
+          "k — días de ese período: 365 o 365 / 12"
+        ]
+      },
+      "notes": [
+        "En el interés simple solo el monto inicial gana interés. El interés de un período no gana interés en el período siguiente.",
+        "Un año tiene 365 días y un mes tiene 365 / 12 días. La tasa se divide por esos días, así que el plazo se usa tal como está, sin redondear."
+      ],
+      "examples": [
+        "Tome $1.000 al 10% anual durante 2 años. P = 1.000, r = 0,10 y t = 2 × 365 = 730 días.",
+        "Un año tiene 365 días, así que la tasa de un día es i = 0,10 / 365 = 0,0002740.",
+        "El interés es 1.000 × 0,0002740 × 730 = $200,00, y el monto final es 1.000 + 200 = $1.200,00.",
+        "El interés es 200 / 1.000 = 20,00% del inicio y 200 / 1.200 = 16,67% del monto final."
+      ]
+    },
+    "continuous-interest": {
+      "title": "Interés continuo",
+      "description": "Escriba un monto, una tasa y un plazo. El dinero gana interés en cada instante, no una vez por período.",
+      "summary": "Cuánto crece un monto cuando el interés se suma todo el tiempo, sin etapas.",
+      "fields": {
+        "principal": "Monto inicial",
+        "interestRate": "Tasa de interés",
+        "period": "Plazo"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" }
+      },
+      "outputs": {
+        "finalAmount": "Monto final",
+        "interest": "Interés",
+        "interestPerPrincipal": "Interés / monto inicial",
+        "interestPerFinal": "Interés / monto final"
+      },
+      "hints": {
+        "principal": "El dinero con el que empieza.",
+        "interestRate": "Cuánto gana el dinero en un año o en un mes, en porcentaje.",
+        "period": "Cuánto tiempo queda invertido el dinero.",
+        "finalAmount": "El monto inicial más todo el interés.",
+        "interest": "El monto final menos el monto inicial.",
+        "interestPerPrincipal": "Cuánto creció el dinero respecto del inicio.",
+        "interestPerFinal": "La parte del monto final que vino del interés."
+      },
+      "formula": {
+        "terms": [
+          "A — monto final",
+          "P — monto inicial",
+          "r — tasa en su propio período: año o mes",
+          "t — períodos del plazo",
+          "e — la constante 2,71828…"
+        ]
+      },
+      "notes": [
+        "El interés continuo suma interés en cada instante. El crecimiento sigue el número e, así que el resultado es un poco mayor que la misma tasa sumada una vez por año.",
+        "La tasa y el plazo usan la misma unidad. Una tasa anual con plazo en meses convierte los meses en años: 6 meses son 0,5 año."
+      ],
+      "examples": [
+        "Tome $1.000 al 12% anual durante 2 años. P = 1.000, r = 0,12 y t = 2.",
+        "El exponente es 0,12 × 2 = 0,24, así que el crecimiento es e^0,24 = 1,2712.",
+        "El monto final es 1.000 × 1,2712 = $1.271,25, y el interés es $271,25.",
+        "El interés es 271,25 / 1.000 = 27,12% del inicio y 271,25 / 1.271,25 = 21,34% del monto final."
+      ]
+    },
+    "equivalent-rates": {
+      "title": "Tasas equivalentes",
+      "description": "Escriba una tasa y vea la misma tasa por año, por mes, por día hábil y por día corrido.",
+      "summary": "Convierte la tasa de un período en la tasa equivalente de otro período.",
+      "fields": {
+        "interestRate": "Tasa de interés"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "rateBasis": {
+          "annual": "por año",
+          "monthly": "por mes",
+          "workingDay": "por día hábil",
+          "calendarDay": "por día corrido"
+        }
+      },
+      "outputs": {
+        "annualRate": "Por año",
+        "monthlyRate": "Por mes",
+        "workingDayRate": "Por día hábil (252)",
+        "calendarDayRate": "Por día corrido (365)"
+      },
+      "hints": {
+        "interestRate": "La tasa que conoce, en porcentaje, en el período que elige al lado.",
+        "annualRate": "La misma tasa, escrita por año.",
+        "monthlyRate": "La misma tasa, escrita por mes.",
+        "workingDayRate": "La misma tasa, escrita por día hábil. Un año hábil tiene 252 días.",
+        "calendarDayRate": "La misma tasa, escrita por día corrido. Un año corrido tiene 365 días."
+      },
+      "formula": {
+        "terms": [
+          "r — la tasa que escribió",
+          "n — períodos en un año: 1, 12, 252 o 365",
+          "1 + tasa anual — (1 + r) elevado a n"
+        ]
+      },
+      "notes": [
+        "Las tasas equivalentes rinden el mismo dinero en el mismo tiempo. 1% por mes no es 12% por año: es 12,68% por año.",
+        "Un año hábil tiene 252 días y un año corrido tiene 365 días. Un mes siempre vale 1 / 12 de año."
+      ],
+      "examples": [
+        "Tome 12% por año.",
+        "La tasa por mes es (1 + 0,12)^(1 / 12) − 1 = 0,9489% por mes.",
+        "La tasa por día hábil es (1 + 0,12)^(1 / 252) − 1 = 0,0450% por día hábil.",
+        "La tasa por día corrido es (1 + 0,12)^(1 / 365) − 1 = 0,0311% por día."
+      ]
+    },
+    "growth-rate": {
+      "title": "Tasa de crecimiento",
+      "description": "Escriba un valor inicial, un valor final y un plazo. Vea la tasa de crecimiento por año y el crecimiento total.",
+      "summary": "La tasa anual que lleva un valor inicial hasta un valor final en un plazo.",
+      "fields": {
+        "initialAmount": "Valor inicial",
+        "finalAmount": "Valor final",
+        "period": "Plazo"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "periodUnit": { "years": "años", "months": "meses" }
+      },
+      "outputs": {
+        "growthRate": "Crecimiento por año",
+        "totalGrowth": "Crecimiento total"
+      },
+      "hints": {
+        "initialAmount": "El valor al inicio.",
+        "finalAmount": "El valor al final.",
+        "period": "El tiempo entre los dos valores.",
+        "growthRate": "La misma tasa cada año, en porcentaje.",
+        "totalGrowth": "Cuánto creció el valor en todo el plazo, en porcentaje."
+      },
+      "formula": {
+        "terms": [
+          "g — crecimiento por año",
+          "F — valor final",
+          "P — valor inicial",
+          "n — años del plazo"
+        ]
+      },
+      "notes": [
+        "La tasa de crecimiento es la misma cada año. Es la tasa que lleva el valor inicial hasta el valor final en ese plazo, con interés compuesto.",
+        "Un plazo en meses se convierte en años: 18 meses son 1,5 año."
+      ],
+      "examples": [
+        "Un fondo va de $1.000 a $1.500 en 3 años.",
+        "El crecimiento total es 1.500 / 1.000 − 1 = 50,00%.",
+        "El crecimiento por año es (1.500 / 1.000)^(1 / 3) − 1 = 14,47%.",
+        "Compruebe: 1.000 × 1,1447 elevado a 3 = $1.500,00."
+      ]
+    },
+    "bank-discount": {
+      "title": "Descuento bancario",
+      "description": "Escriba el valor de un título, la tasa de descuento y el tiempo hasta el vencimiento. Vea cuánto se queda el banco y cuánto paga hoy.",
+      "summary": "El descuento que toma el banco cuando paga un título antes del vencimiento, simple o compuesto.",
+      "fields": {
+        "nominalAmount": "Valor al vencimiento",
+        "interestRate": "Tasa de descuento",
+        "period": "Tiempo hasta el vencimiento",
+        "discountType": "Tipo de descuento"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" },
+        "discountType": { "simple": "Simple", "compound": "Compuesto" }
+      },
+      "outputs": {
+        "discountedAmount": "Pagado hoy",
+        "discountAmount": "Descuento",
+        "discountPerNominal": "Descuento / valor"
+      },
+      "hints": {
+        "nominalAmount": "El valor escrito en el título, pagado al vencimiento.",
+        "interestRate": "La tasa que usa el banco, en porcentaje.",
+        "period": "Cuánto falta hasta el vencimiento.",
+        "discountType": "El simple toma la tasa sobre el valor. El compuesto toma la tasa otra vez sobre el valor de cada período.",
+        "discountedAmount": "Lo que el banco le paga hoy.",
+        "discountAmount": "Lo que se queda el banco.",
+        "discountPerNominal": "La parte del valor que toma el descuento."
+      },
+      "formula": {
+        "terms": [
+          "D — descuento",
+          "N — valor al vencimiento",
+          "i — tasa por período",
+          "t — número de períodos"
+        ]
+      },
+      "notes": [
+        "En el descuento bancario la tasa se toma sobre el valor del vencimiento, no sobre el monto pagado hoy. Por eso el descuento es mayor que el interés de la misma tasa.",
+        "El simple crece en línea recta. El compuesto toma la tasa otra vez sobre el valor de cada período."
+      ],
+      "examples": [
+        "Un título de $1.000 vence en 2 años y el banco usa 10% por año.",
+        "Simple: D = 1.000 × 0,10 × 2 = $200,00, así que el banco paga 1.000 − 200 = $800,00 hoy.",
+        "Compuesto: D = 1.000 × (1 − 0,90²) = $190,00, así que el banco paga $810,00 hoy.",
+        "En el caso simple el descuento es 200 / 1.000 = 20,00% del valor."
+      ]
+    },
+    "rational-discount": {
+      "title": "Descuento racional",
+      "description": "Escriba el valor de un título, la tasa de descuento y el tiempo hasta el vencimiento. Vea el valor hoy y el descuento, simple o compuesto.",
+      "summary": "El descuento que da el mismo resultado que el interés sobre el monto pagado hoy.",
+      "fields": {
+        "nominalAmount": "Valor al vencimiento",
+        "interestRate": "Tasa de descuento",
+        "period": "Tiempo hasta el vencimiento",
+        "discountType": "Tipo de descuento"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" },
+        "discountType": { "simple": "Simple", "compound": "Compuesto" }
+      },
+      "outputs": {
+        "discountedAmount": "Pagado hoy",
+        "discountAmount": "Descuento",
+        "discountPerNominal": "Descuento / valor"
+      },
+      "hints": {
+        "nominalAmount": "El valor escrito en el título, pagado al vencimiento.",
+        "interestRate": "La tasa del descuento, en porcentaje.",
+        "period": "Cuánto falta hasta el vencimiento.",
+        "discountType": "El simple crece en línea recta. El compuesto toma la tasa otra vez sobre el valor de cada período.",
+        "discountedAmount": "Lo que recibe hoy, después del descuento.",
+        "discountAmount": "Cuánto toma el descuento del valor.",
+        "discountPerNominal": "La parte del valor que toma el descuento."
+      },
+      "formula": {
+        "terms": [
+          "D — descuento",
+          "N — valor al vencimiento",
+          "i — tasa por período",
+          "t — número de períodos"
+        ]
+      },
+      "notes": [
+        "En el descuento racional la tasa se toma sobre el monto pagado hoy. El descuento bancario la toma sobre el valor del vencimiento, así que los dos dan números distintos con la misma tasa.",
+        "El simple crece en línea recta. El compuesto toma la tasa otra vez sobre el valor de cada período."
+      ],
+      "examples": [
+        "Un título de $1.000 vence en 2 años y la tasa es 10% por año.",
+        "Simple: D = 1.000 × (1 − 1 / (1 + 0,10 × 2)) = $166,67, así que recibe $833,33 hoy.",
+        "Compuesto: D = 1.000 × (1 − 1 / 1,10²) = $173,55, así que recibe $826,45 hoy.",
+        "En el caso simple el descuento es 166,67 / 1.000 = 16,67% del valor."
+      ]
+    },
+    "loan-simulator": {
+      "title": "Simulador de préstamo",
+      "description": "Escriba el monto del préstamo, la tasa, el número de cuotas y el sistema. Vea la primera y la última cuota, el total y el interés.",
+      "summary": "Las cuotas y el costo total de un préstamo, con cuota fija o con cuota que baja.",
+      "fields": {
+        "loanAmount": "Monto del préstamo",
+        "interestRate": "Tasa de interés",
+        "installments": "Número de cuotas",
+        "loanSystem": "Sistema"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "loanSystem": { "price": "Price (fija)", "sac": "SAC (bajando)" }
+      },
+      "outputs": {
+        "firstInstallment": "Primera cuota",
+        "lastInstallment": "Última cuota",
+        "totalAmount": "Total pagado",
+        "totalInterest": "Interés total"
+      },
+      "hints": {
+        "loanAmount": "El dinero que pide.",
+        "interestRate": "La tasa del préstamo, en porcentaje.",
+        "installments": "Cuántas cuotas mensuales tiene el préstamo.",
+        "loanSystem": "Price mantiene la cuota igual. SAC baja un poco la cuota cada mes.",
+        "firstInstallment": "La primera cuota.",
+        "lastInstallment": "La última cuota.",
+        "totalAmount": "Todas las cuotas juntas.",
+        "totalInterest": "El total pagado menos el monto del préstamo."
+      },
+      "formula": {
+        "terms": [
+          "P — monto del préstamo",
+          "i — tasa por mes",
+          "n — número de cuotas",
+          "A — cuota en Price, amortización en SAC"
+        ]
+      },
+      "notes": [
+        "Las cuotas son mensuales. La tasa anual se convierte en la tasa equivalente por mes, no se divide por 12.",
+        "En Price todas las cuotas son iguales. En SAC la amortización es igual cada mes y el interés baja, así que la cuota también baja."
+      ],
+      "examples": [
+        "Pida $100.000 al 12% por año en 120 meses. La tasa por mes es (1 + 0,12)^(1 / 12) − 1 = 0,9489%.",
+        "Price: la cuota es 100.000 × 0,0094888 / (1 − 1,0094888^−120) = $1.399,47, y las 120 son iguales.",
+        "SAC: la amortización es 100.000 / 120 = $833,33. La primera cuota es 833,33 + 100.000 × 0,0094888 = $1.782,21 y la última es 833,33 + 833,33 × 0,0094888 = $841,24.",
+        "SAC paga menos interés, porque la deuda baja más rápido."
+      ]
+    },
+    "gordon-model": {
+      "title": "Modelo de Gordon",
+      "description": "Escriba el dividendo del próximo año, el crecimiento del dividendo y la tasa de descuento. Vea el precio que da el modelo.",
+      "summary": "El precio de una acción a partir del dividendo, su crecimiento y el retorno que usted pide.",
+      "fields": {
+        "dividend": "Dividendo del próximo año",
+        "growthRate": "Crecimiento del dividendo",
+        "discountRate": "Tasa de descuento"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": { "price": "Precio" },
+      "hints": {
+        "dividend": "El dividendo del próximo año, por acción.",
+        "growthRate": "Cuánto crece el dividendo cada año, en porcentaje.",
+        "discountRate": "El retorno que usted pide para la inversión, en porcentaje.",
+        "price": "El precio que da el modelo para una acción."
+      },
+      "formula": {
+        "terms": [
+          "P — precio",
+          "D — dividendo del próximo año",
+          "r — tasa de descuento",
+          "g — crecimiento del dividendo"
+        ]
+      },
+      "notes": [
+        "El modelo supone que el dividendo crece a la misma tasa para siempre. Solo funciona cuando la tasa de descuento es mayor que el crecimiento.",
+        "Cuando la tasa de descuento no es mayor que el crecimiento, el precio no tiene límite. El resultado muestra una raya."
+      ],
+      "examples": [
+        "Una acción paga $5 de dividendo el próximo año. El dividendo crece 3% por año y usted pide 10% por año.",
+        "El precio es 5 / (0,10 − 0,03) = 5 / 0,07 = $71,43.",
+        "Si usted pide solo 8%, el precio es 5 / 0,05 = $100,00. Una tasa de descuento menor da un precio mayor."
+      ]
+    },
+    "wealth-with-deposits": {
+      "title": "Patrimonio con aportes mensuales",
+      "description": "Escriba un monto inicial, un aporte mensual, una tasa y un plazo. Vea el monto final, cuánto puso y el interés.",
+      "summary": "Cuánto tiene después de depositar el mismo monto cada mes, con interés sobre el total.",
+      "fields": {
+        "principal": "Monto inicial",
+        "contribution": "Aporte mensual",
+        "interestRate": "Tasa de interés",
+        "period": "Plazo"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" }
+      },
+      "outputs": {
+        "finalAmount": "Monto final",
+        "totalInvested": "Total invertido",
+        "interest": "Interés",
+        "interestPerInvested": "Interés / total invertido"
+      },
+      "hints": {
+        "principal": "El dinero con el que empieza.",
+        "contribution": "El monto que deposita al final de cada mes.",
+        "interestRate": "Cuánto gana el dinero, en porcentaje.",
+        "period": "Cuánto tiempo sigue depositando.",
+        "finalAmount": "El monto inicial, los aportes y el interés.",
+        "totalInvested": "El monto inicial más todos los aportes.",
+        "interest": "El monto final menos el total invertido.",
+        "interestPerInvested": "Cuánto creció el dinero respecto de lo que puso."
+      },
+      "formula": {
+        "terms": [
+          "F — monto final",
+          "P — monto inicial",
+          "C — aporte mensual",
+          "i — tasa por mes",
+          "n — número de meses"
+        ]
+      },
+      "notes": [
+        "El aporte entra al final de cada mes, así que el aporte del último mes no gana interés.",
+        "La tasa anual se convierte en la tasa equivalente por mes. El plazo en años se convierte en meses."
+      ],
+      "examples": [
+        "Empiece con $10.000 y deposite $1.000 al final de cada mes durante 10 años, al 1% por mes.",
+        "El plazo es 10 × 12 = 120 meses, así que el crecimiento es 1,01^120 = 3,3004.",
+        "El inicio se convierte en 10.000 × 3,3004 = $33.003,87 y los aportes en 1.000 × (3,3004 − 1) / 0,01 = $230.038,69.",
+        "El monto final es $263.042,56. Usted puso 10.000 + 120.000 = $130.000, así que el interés es $133.042,56."
+      ]
+    },
+    "wealth-for-monthly-income": {
+      "title": "Patrimonio para renta mensual",
+      "description": "Escriba la renta mensual que quiere, la tasa de interés y la inflación. Vea el patrimonio que necesita para vivir del interés para siempre.",
+      "summary": "El capital que paga una renta mensual para siempre y mantiene el poder de compra.",
+      "fields": {
+        "monthlyAmount": "Renta mensual",
+        "interestRate": "Tasa de interés",
+        "inflationRate": "Inflación"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": { "neededAmount": "Patrimonio necesario" },
+      "hints": {
+        "monthlyAmount": "El dinero que quiere cada mes, en el valor de hoy.",
+        "interestRate": "El rendimiento de la inversión por mes, en porcentaje.",
+        "inflationRate": "La inflación por mes, en porcentaje.",
+        "neededAmount": "El capital que paga esa renta y todavía crece con la inflación."
+      },
+      "formula": {
+        "terms": [
+          "W — patrimonio necesario",
+          "M — renta mensual",
+          "i — rendimiento por mes",
+          "f — inflación por mes"
+        ]
+      },
+      "notes": [
+        "Solo se gasta la parte del rendimiento por encima de la inflación. El resto queda en el capital, así que la renta mantiene el poder de compra.",
+        "Las dos tasas son por mes. La calculadora de tasas equivalentes convierte una tasa anual en tasa por mes."
+      ],
+      "examples": [
+        "Quiere $5.000 por mes. La inversión rinde 1% por mes y la inflación es 0,5% por mes.",
+        "La parte por encima de la inflación es (1,01 / 1,005) − 1 = 0,4975% por mes.",
+        "El patrimonio es 5.000 / 0,004975 = $1.005.000,00."
+      ]
+    },
+    "monthly-income-from-wealth": {
+      "title": "Renta mensual con patrimonio",
+      "description": "Escriba su patrimonio, la tasa de interés y la inflación. Vea cuánto puede retirar por mes sin perder poder de compra.",
+      "summary": "La renta mensual que un capital paga para siempre, sin perder valor.",
+      "fields": {
+        "wealth": "Patrimonio",
+        "interestRate": "Tasa de interés",
+        "inflationRate": "Inflación"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": { "monthlyAmount": "Renta mensual" },
+      "hints": {
+        "wealth": "El dinero que tiene invertido.",
+        "interestRate": "El rendimiento por mes, en porcentaje.",
+        "inflationRate": "La inflación por mes, en porcentaje.",
+        "monthlyAmount": "Lo que puede retirar por mes y todavía mantener el capital."
+      },
+      "formula": {
+        "terms": [
+          "M — renta mensual",
+          "W — patrimonio",
+          "i — rendimiento por mes",
+          "f — inflación por mes"
+        ]
+      },
+      "notes": [
+        "La renta es solo la parte del rendimiento por encima de la inflación. El resto queda en el capital, así que al mes siguiente la renta es un poco mayor.",
+        "Las dos tasas son por mes. El resultado es la renta del primer mes, en el valor de hoy."
+      ],
+      "examples": [
+        "Tiene $500.000, la inversión rinde 1% por mes y la inflación es 0,5% por mes.",
+        "La parte por encima de la inflación es (1,01 / 1,005) − 1 = 0,4975% por mes.",
+        "La renta es 500.000 × 0,004975 = $2.487,56 por mes."
+      ]
+    },
+    "fixed-income-tax": {
+      "title": "Impuesto en renta fija",
+      "description": "Escriba el monto, la tasa, el plazo y el tipo de inversión. Vea cuánto va al IOF y al impuesto a la renta en Brasil.",
+      "summary": "El IOF y el impuesto a la renta de una inversión en renta fija en Brasil, según el plazo.",
+      "fields": {
+        "principal": "Monto invertido",
+        "interestRate": "Tasa de interés",
+        "period": "Plazo",
+        "investmentType": "Inversión"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" },
+        "investmentType": {
+          "tesouroDireto": "Tesouro Direto",
+          "cdb": "CDB",
+          "debenture": "Obligación (debênture)",
+          "lc": "LC (letra de cambio)",
+          "lci": "LCI",
+          "lca": "LCA",
+          "cri": "CRI",
+          "cra": "CRA",
+          "debentureIncentive": "Obligación incentivada"
+        }
+      },
+      "outputs": {
+        "iofTax": "IOF",
+        "incomeTax": "Impuesto a la renta",
+        "totalTaxes": "Total de impuestos"
+      },
+      "hints": {
+        "principal": "El dinero que invierte.",
+        "interestRate": "La tasa de la inversión, en porcentaje.",
+        "period": "Cuánto tiempo queda invertido el dinero.",
+        "investmentType": "LCI, LCA, CRI, CRA y la obligación incentivada no pagan impuesto a la renta ni IOF en Brasil.",
+        "iofTax": "El impuesto sobre dinero retirado antes de 30 días.",
+        "incomeTax": "El impuesto sobre el interés que queda después del IOF.",
+        "totalTaxes": "El IOF más el impuesto a la renta."
+      },
+      "formula": {
+        "terms": [
+          "IR — impuesto a la renta",
+          "J — interés",
+          "IOF — impuesto de los primeros días",
+          "alícuota — 22,5%, 20%, 17,5% o 15%"
+        ]
+      },
+      "notes": [
+        "El IOF baja cada día y es cero desde el día 30. El impuesto a la renta también baja con el plazo: 22,5% hasta 180 días, 20% hasta 360, 17,5% hasta 720 y 15% después.",
+        "El impuesto a la renta se toma sobre el interés que queda después del IOF. LCI, LCA, CRI, CRA y la obligación incentivada no pagan impuesto sobre el interés."
+      ],
+      "examples": [
+        "Invierta $10.000 al 12% por año durante 2 años. El plazo es 730 días.",
+        "El IOF es cero después del día 30, así que solo se toma el impuesto a la renta.",
+        "El monto bruto es 10.000 × 1,12² = $12.544,00 y el interés es $2.544,00.",
+        "Con 730 días el impuesto a la renta es 15%: 2.544,00 × 0,15 = $381,60."
+      ]
+    },
+    "fixed-income-simulator": {
+      "title": "Simulador de renta fija",
+      "description": "Escriba el monto, la tasa, el plazo y el tipo de inversión. Vea el monto bruto, los impuestos y lo que queda después del impuesto.",
+      "summary": "Cuánto paga una inversión en renta fija en Brasil, después del IOF y del impuesto a la renta.",
+      "fields": {
+        "principal": "Monto invertido",
+        "interestRate": "Tasa de interés",
+        "period": "Plazo",
+        "investmentType": "Inversión"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" },
+        "periodUnit": { "years": "años", "months": "meses" },
+        "investmentType": {
+          "tesouroDireto": "Tesouro Direto",
+          "cdb": "CDB",
+          "debenture": "Obligación (debênture)",
+          "lc": "LC (letra de cambio)",
+          "lci": "LCI",
+          "lca": "LCA",
+          "cri": "CRI",
+          "cra": "CRA",
+          "debentureIncentive": "Obligación incentivada"
+        }
+      },
+      "outputs": {
+        "grossAmount": "Monto bruto",
+        "interest": "Interés",
+        "totalTaxes": "Total de impuestos",
+        "netAmount": "Monto neto"
+      },
+      "hints": {
+        "principal": "El dinero que invierte.",
+        "interestRate": "La tasa de la inversión, en porcentaje.",
+        "period": "Cuánto tiempo queda invertido el dinero.",
+        "investmentType": "LCI, LCA, CRI, CRA y la obligación incentivada no pagan impuesto a la renta ni IOF en Brasil.",
+        "grossAmount": "El monto antes de los impuestos.",
+        "interest": "El monto bruto menos el monto invertido.",
+        "totalTaxes": "El IOF más el impuesto a la renta.",
+        "netAmount": "El monto que recibe después de los impuestos."
+      },
+      "formula": {
+        "terms": [
+          "L — monto neto",
+          "G — monto bruto",
+          "IOF — impuesto de los primeros días",
+          "IR — impuesto a la renta"
+        ]
+      },
+      "notes": [
+        "El IOF baja cada día y es cero desde el día 30. El impuesto a la renta baja con el plazo: 22,5% hasta 180 días, 20% hasta 360, 17,5% hasta 720 y 15% después.",
+        "El crecimiento es compuesto. La tasa y el plazo pueden usar unidades distintas: la calculadora convierte la tasa a tasa diaria primero."
+      ],
+      "examples": [
+        "Invierta $10.000 al 12% por año durante 2 años en un CDB. El plazo es 730 días.",
+        "El monto bruto es 10.000 × 1,12² = $12.544,00 y el interés es $2.544,00.",
+        "El IOF es cero después del día 30. El impuesto a la renta para 730 días es 15%: $381,60.",
+        "El monto neto es 12.544,00 − 381,60 = $12.162,40."
+      ]
+    },
+    "time-to-wealth": {
+      "title": "Tiempo para alcanzar un monto",
+      "description": "Escriba el monto inicial, el aporte mensual, el objetivo y la tasa. Vea cuántos meses y cuántos años faltan para llegar.",
+      "summary": "Cuánto tiempo lleva alcanzar un monto, con un monto inicial y aportes mensuales.",
+      "fields": {
+        "principal": "Monto inicial",
+        "contribution": "Aporte mensual",
+        "targetAmount": "Monto objetivo",
+        "interestRate": "Tasa de interés"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "por año", "month": "por mes" }
+      },
+      "outputs": {
+        "months": "Tiempo en meses",
+        "years": "Tiempo en años"
+      },
+      "hints": {
+        "principal": "El dinero que tiene al inicio. Déjelo vacío para empezar de cero.",
+        "contribution": "El monto que deposita cada mes. Déjelo vacío si no deposita nada.",
+        "targetAmount": "El monto que quiere alcanzar.",
+        "interestRate": "El rendimiento por año o por mes, en porcentaje.",
+        "months": "El tiempo en meses, con un decimal.",
+        "years": "El mismo tiempo en años, con un decimal."
+      },
+      "formula": {
+        "terms": [
+          "n — tiempo en meses",
+          "F — monto objetivo",
+          "P — monto inicial",
+          "C — aporte mensual",
+          "i — tasa por mes"
+        ]
+      },
+      "notes": [
+        "El aporte entra al final de cada mes. La tasa anual se convierte en la tasa equivalente por mes, no se divide por 12.",
+        "Si no deposita nada, solo crece el monto inicial. Si el monto inicial es cero, el resultado cuenta solo los aportes."
+      ],
+      "examples": [
+        "Tiene $10.000, deposita $1.000 por mes y quiere $500.000, con 10% por año.",
+        "La tasa por mes es (1 + 0,10)^(1 / 12) − 1 = 0,7974%.",
+        "El tiempo es ln((500.000 × 0,007974 + 1.000) / (1.000 + 10.000 × 0,007974)) / ln(1,007974) = 192,7 meses.",
+        "Eso es 192,7 / 12 = 16,1 años."
+      ]
+    },
+    "cash-vs-installments": {
+      "title": "Al contado o en cuotas",
+      "description": "Escriba el precio al contado, el total en cuotas, el número de cuotas y la tasa de interés. Vea cuál cuesta menos hoy.",
+      "summary": "Compara el precio al contado con las cuotas, trayendo las cuotas al valor de hoy.",
+      "fields": {
+        "cashPrice": "Precio al contado",
+        "installmentTotal": "Total en cuotas",
+        "installments": "Número de cuotas",
+        "interestRate": "Tasa de interés por año"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": {
+        "presentValue": "Cuotas hoy",
+        "difference": "Contado menos cuotas"
+      },
+      "hints": {
+        "cashPrice": "El precio si paga ahora.",
+        "installmentTotal": "La suma de todas las cuotas.",
+        "installments": "Cuántas cuotas mensuales.",
+        "interestRate": "El rendimiento por año de su dinero, en porcentaje. Es lo que el dinero rendiría hoy.",
+        "presentValue": "Cuánto valen las cuotas hoy.",
+        "difference": "El precio al contado menos las cuotas hoy. Un número positivo quiere decir que el contado es mayor."
+      },
+      "formula": {
+        "terms": [
+          "VP — cuotas hoy",
+          "P — valor de una cuota",
+          "i — tasa por mes",
+          "n — número de cuotas"
+        ]
+      },
+      "notes": [
+        "Las cuotas se traen a hoy una por una, porque cada una se paga en un mes distinto. La tasa se convierte en la tasa equivalente por mes.",
+        "Si la diferencia es positiva, el precio al contado es mayor que las cuotas hoy, así que las cuotas son más baratas. Si es negativa, el contado es más barato."
+      ],
+      "examples": [
+        "Un producto cuesta $9.000 al contado o 12 cuotas que suman $10.000. Su dinero rinde 12% por año.",
+        "La tasa por mes es (1 + 0,12)^(1 / 12) − 1 = 0,9489%.",
+        "Una cuota es 10.000 / 12 = $833,33. Hoy las 12 cuotas valen 833,33 × (1 − 1,009489^−12) / 0,009489 = $9.409,60.",
+        "La diferencia es 9.000 − 9.409,60 = −$409,60. Es negativa, así que el contado es más barato hoy."
+      ]
     }
   }
 }

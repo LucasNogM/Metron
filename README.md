@@ -59,12 +59,13 @@ No color is written in a page. The pages read `theme.css`, and every color, radi
 
 1. Add an entry to `assets/calculators.json`: slug, category, icon, form fields (with `required` and `default`), and the outputs to show.
    - A field can carry a `select` block with its own `key`, a `default` and its `options`. The page then shows a small selector next to the input, for units such as "per year" or "per month".
+   - A field with `"type": "select"` is a choice only, with no number: the discount type, the loan system. It needs no unit.
    - `step` is how much the two arrows next to the field add or remove on a click. A field with `"step": 100` moves by 100.
    - A field with `"unit": "none"` shows no unit, for numbers whose unit comes from a selector.
    - An output is `{ "key": "...", "unit": "currency" }` or `{ "key": "...", "unit": "percent" }`. Money shows the symbol before the number, percent after it.
 2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, selector labels (`selects`), output labels, short hints for each field and output, the `formula` (its `lines` and the meaning of each `terms`), the notes, and the example as a list of steps. The build stops and lists any missing key.
 3. Add the icon to `assets/icons/`, named after the slug.
-4. Add `assets/calc/{slug}.js` with a `compute` function that takes numbers and returns numbers, then renders the outputs.
+4. Add `assets/calc/{slug}.js` with a `compute` function that takes numbers and returns numbers, then call `startCalculator(form, compute, digits)`. The shared module writes the results and repeats them when the language changes.
 5. Run `node scripts/build.mjs`.
 
 If a translation or a field label is missing, the build stops and prints the list of what is missing. It does not write a half-empty page.

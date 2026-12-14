@@ -95,6 +95,711 @@
         "The interest is the final amount minus the initial amount: 1,210.00 − 1,000 = $210.00. Against the start, the interest is 210 / 1,000 = 21.00%. Against the final amount, it is 210 / 1,210 = 17.36%.",
         "The second year earns more than the first because it also earns interest on the interest of the first year. That is what makes the interest compound."
       ]
+    },
+    "simple-interest": {
+      "title": "Simple interest",
+      "description": "Enter an amount, an interest rate and a time period. See the final amount and the interest, with no interest on interest.",
+      "summary": "How much an amount becomes in a time period, with interest on the start only.",
+      "fields": {
+        "principal": "Initial amount",
+        "interestRate": "Interest rate",
+        "period": "Time period"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" }
+      },
+      "outputs": {
+        "finalAmount": "Final amount",
+        "interest": "Interest",
+        "interestPerPrincipal": "Interest / initial amount",
+        "interestPerFinal": "Interest / final amount"
+      },
+      "hints": {
+        "principal": "The money you start with.",
+        "interestRate": "How much the money earns in one year or one month, in percent.",
+        "period": "How long the money stays invested.",
+        "finalAmount": "The initial amount plus all the interest.",
+        "interest": "The final amount minus the initial amount.",
+        "interestPerPrincipal": "How much the money grew, compared to the start.",
+        "interestPerFinal": "The part of the final amount that came from interest."
+      },
+      "formula": {
+        "terms": [
+          "A — final amount",
+          "P — initial amount",
+          "t — days in the time period",
+          "r — rate in its own period: year or month",
+          "i — rate of one day: r / k",
+          "k — days in that period: 365 or 365 / 12"
+        ]
+      },
+      "notes": [
+        "In simple interest only the initial amount earns interest. The interest of one period does not earn interest in the next period.",
+        "A year counts 365 days and a month counts 365 / 12 days. The rate is divided by these days, so the period is used as it is, with no rounding."
+      ],
+      "examples": [
+        "Take $1,000 at 10% per year for 2 years. P = 1,000, r = 0.10 and t = 2 × 365 = 730 days.",
+        "One year has 365 days, so the rate of one day is i = 0.10 / 365 = 0.0002740.",
+        "The interest is 1,000 × 0.0002740 × 730 = $200.00, and the final amount is 1,000 + 200 = $1,200.00.",
+        "The interest is 200 / 1,000 = 20.00% of the start and 200 / 1,200 = 16.67% of the final amount."
+      ]
+    },
+    "continuous-interest": {
+      "title": "Continuous interest",
+      "description": "Enter an amount, a rate and a time period. The money grows at every instant, not once per period.",
+      "summary": "How much an amount becomes when the interest is added all the time, without steps.",
+      "fields": {
+        "principal": "Initial amount",
+        "interestRate": "Interest rate",
+        "period": "Time period"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" }
+      },
+      "outputs": {
+        "finalAmount": "Final amount",
+        "interest": "Interest",
+        "interestPerPrincipal": "Interest / initial amount",
+        "interestPerFinal": "Interest / final amount"
+      },
+      "hints": {
+        "principal": "The money you start with.",
+        "interestRate": "How much the money earns in one year or one month, in percent.",
+        "period": "How long the money stays invested.",
+        "finalAmount": "The initial amount plus all the interest.",
+        "interest": "The final amount minus the initial amount.",
+        "interestPerPrincipal": "How much the money grew, compared to the start.",
+        "interestPerFinal": "The part of the final amount that came from interest."
+      },
+      "formula": {
+        "terms": [
+          "A — final amount",
+          "P — initial amount",
+          "r — rate in its own period: year or month",
+          "t — periods in the time period",
+          "e — the constant 2.71828…"
+        ]
+      },
+      "notes": [
+        "Continuous interest adds interest at every instant. The growth follows the number e, so the result is a little bigger than the same rate added once per year.",
+        "The rate and the period use the same unit. A rate per year with a period in months turns the months into years: 6 months are 0.5 year."
+      ],
+      "examples": [
+        "Take $1,000 at 12% per year for 2 years. P = 1,000, r = 0.12 and t = 2.",
+        "The exponent is 0.12 × 2 = 0.24, so the growth is e^0.24 = 1.2712.",
+        "The final amount is 1,000 × 1.2712 = $1,271.25, and the interest is $271.25.",
+        "The interest is 271.25 / 1,000 = 27.12% of the start and 271.25 / 1,271.25 = 21.34% of the final amount."
+      ]
+    },
+    "equivalent-rates": {
+      "title": "Equivalent rates",
+      "description": "Enter one rate and see the same rate per year, per month, per working day and per calendar day.",
+      "summary": "Turns the rate of one period into the equivalent rate of another period.",
+      "fields": {
+        "interestRate": "Interest rate"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "rateBasis": {
+          "annual": "per year",
+          "monthly": "per month",
+          "workingDay": "per working day",
+          "calendarDay": "per calendar day"
+        }
+      },
+      "outputs": {
+        "annualRate": "Per year",
+        "monthlyRate": "Per month",
+        "workingDayRate": "Per working day (252)",
+        "calendarDayRate": "Per calendar day (365)"
+      },
+      "hints": {
+        "interestRate": "The rate you know, in percent, in the period you choose next to it.",
+        "annualRate": "The same rate, written per year.",
+        "monthlyRate": "The same rate, written per month.",
+        "workingDayRate": "The same rate, written per working day. A working year has 252 days.",
+        "calendarDayRate": "The same rate, written per calendar day. A calendar year has 365 days."
+      },
+      "formula": {
+        "terms": [
+          "r — the rate you entered",
+          "n — periods in one year: 1, 12, 252 or 365",
+          "1 + annual rate — (1 + r) to the power n"
+        ]
+      },
+      "notes": [
+        "Equivalent rates grow the same money in the same time. 1% per month is not 12% per year: it is 12.68% per year.",
+        "A working year counts 252 days and a calendar year counts 365 days. A month always counts 1 / 12 of a year."
+      ],
+      "examples": [
+        "Take 12% per year.",
+        "The monthly rate is (1 + 0.12)^(1 / 12) − 1 = 0.9489% per month.",
+        "The working-day rate is (1 + 0.12)^(1 / 252) − 1 = 0.0450% per working day.",
+        "The calendar-day rate is (1 + 0.12)^(1 / 365) − 1 = 0.0311% per day."
+      ]
+    },
+    "growth-rate": {
+      "title": "Growth rate",
+      "description": "Enter a start value, an end value and a time period. See the growth rate per year and the total growth.",
+      "summary": "The yearly rate that turns a start value into an end value in a given time.",
+      "fields": {
+        "initialAmount": "Initial amount",
+        "finalAmount": "Final amount",
+        "period": "Time period"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "periodUnit": { "years": "years", "months": "months" }
+      },
+      "outputs": {
+        "growthRate": "Growth per year",
+        "totalGrowth": "Total growth"
+      },
+      "hints": {
+        "initialAmount": "The value at the start.",
+        "finalAmount": "The value at the end.",
+        "period": "The time between the two values.",
+        "growthRate": "The same rate every year, in percent.",
+        "totalGrowth": "How much the value grew in the whole period, in percent."
+      },
+      "formula": {
+        "terms": [
+          "g — growth per year",
+          "F — final amount",
+          "P — initial amount",
+          "n — years in the period"
+        ]
+      },
+      "notes": [
+        "The growth rate is the same every year. It is the rate that turns the start value into the end value in that time, with the interest compounding.",
+        "A period in months is turned into years: 18 months are 1.5 year."
+      ],
+      "examples": [
+        "A fund goes from $1,000 to $1,500 in 3 years.",
+        "The total growth is 1,500 / 1,000 − 1 = 50.00%.",
+        "The growth per year is (1,500 / 1,000)^(1 / 3) − 1 = 14.47%.",
+        "Check: 1,000 × 1.1447 to the power 3 = $1,500.00."
+      ]
+    },
+    "bank-discount": {
+      "title": "Bank discount",
+      "description": "Enter the value of a title, the discount rate and the time to the due date. See how much the bank keeps and how much it pays today.",
+      "summary": "The discount a bank takes when it pays a title before the due date, simple or compound.",
+      "fields": {
+        "nominalAmount": "Value at due date",
+        "interestRate": "Discount rate",
+        "period": "Time to due date",
+        "discountType": "Discount type"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" },
+        "discountType": { "simple": "Simple", "compound": "Compound" }
+      },
+      "outputs": {
+        "discountedAmount": "Paid today",
+        "discountAmount": "Discount",
+        "discountPerNominal": "Discount / value"
+      },
+      "hints": {
+        "nominalAmount": "The value written on the title, paid at the due date.",
+        "interestRate": "The rate the bank uses, in percent.",
+        "period": "How long until the due date.",
+        "discountType": "Simple takes the rate on the value. Compound takes the rate again on the value of each period.",
+        "discountedAmount": "What the bank pays you today.",
+        "discountAmount": "What the bank keeps.",
+        "discountPerNominal": "The part of the value that the discount takes."
+      },
+      "formula": {
+        "terms": [
+          "D — discount",
+          "N — value at the due date",
+          "i — rate per period",
+          "t — number of periods"
+        ]
+      },
+      "notes": [
+        "In the bank discount the rate is taken on the value at the due date, not on the amount paid today. That is why the discount is bigger than the interest of the same rate.",
+        "Simple grows in a straight line. Compound takes the rate again on the value of each period."
+      ],
+      "examples": [
+        "A title of $1,000 is due in 2 years and the bank uses 10% per year.",
+        "Simple: D = 1,000 × 0.10 × 2 = $200.00, so the bank pays 1,000 − 200 = $800.00 today.",
+        "Compound: D = 1,000 × (1 − 0.90²) = $190.00, so the bank pays $810.00 today.",
+        "In the simple case the discount is 200 / 1,000 = 20.00% of the value."
+      ]
+    },
+    "rational-discount": {
+      "title": "Rational discount",
+      "description": "Enter the value of a title, the discount rate and the time to the due date. See the value today and the discount, simple or compound.",
+      "summary": "The discount that gives the same result as interest on the amount paid today.",
+      "fields": {
+        "nominalAmount": "Value at due date",
+        "interestRate": "Discount rate",
+        "period": "Time to due date",
+        "discountType": "Discount type"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" },
+        "discountType": { "simple": "Simple", "compound": "Compound" }
+      },
+      "outputs": {
+        "discountedAmount": "Paid today",
+        "discountAmount": "Discount",
+        "discountPerNominal": "Discount / value"
+      },
+      "hints": {
+        "nominalAmount": "The value written on the title, paid at the due date.",
+        "interestRate": "The rate of the discount, in percent.",
+        "period": "How long until the due date.",
+        "discountType": "Simple grows in a straight line. Compound takes the rate again on the value of each period.",
+        "discountedAmount": "What you get today, before the discount.",
+        "discountAmount": "How much the discount takes from the value.",
+        "discountPerNominal": "The part of the value that the discount takes."
+      },
+      "formula": {
+        "terms": [
+          "D — discount",
+          "N — value at the due date",
+          "i — rate per period",
+          "t — number of periods"
+        ]
+      },
+      "notes": [
+        "In the rational discount the rate is taken on the amount paid today. The bank discount takes it on the value at the due date, so the two give different numbers for the same rate.",
+        "Simple grows in a straight line. Compound takes the rate again on the value of each period."
+      ],
+      "examples": [
+        "A title of $1,000 is due in 2 years and the rate is 10% per year.",
+        "Simple: D = 1,000 × (1 − 1 / (1 + 0.10 × 2)) = $166.67, so you get $833.33 today.",
+        "Compound: D = 1,000 × (1 − 1 / 1.10²) = $173.55, so you get $826.45 today.",
+        "In the simple case the discount is 166.67 / 1,000 = 16.67% of the value."
+      ]
+    },
+    "loan-simulator": {
+      "title": "Loan simulator",
+      "description": "Enter the loan amount, the interest rate, the number of installments and the system. See the first and the last installment, the total and the interest.",
+      "summary": "The installments and the total cost of a loan, with fixed installments or with falling installments.",
+      "fields": {
+        "loanAmount": "Loan amount",
+        "interestRate": "Interest rate",
+        "installments": "Number of installments",
+        "loanSystem": "System"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "loanSystem": { "price": "Price (fixed)", "sac": "SAC (falling)" }
+      },
+      "outputs": {
+        "firstInstallment": "First installment",
+        "lastInstallment": "Last installment",
+        "totalAmount": "Total paid",
+        "totalInterest": "Total interest"
+      },
+      "hints": {
+        "loanAmount": "The money you borrow.",
+        "interestRate": "The rate of the loan, in percent.",
+        "installments": "How many monthly payments the loan has.",
+        "loanSystem": "Price keeps the installment the same. SAC lowers the installment a little every month.",
+        "firstInstallment": "The first payment.",
+        "lastInstallment": "The last payment.",
+        "totalAmount": "All the installments together.",
+        "totalInterest": "The total paid minus the loan amount."
+      },
+      "formula": {
+        "terms": [
+          "P — loan amount",
+          "i — monthly rate",
+          "n — number of installments",
+          "A — installment in Price, amortization in SAC"
+        ]
+      },
+      "notes": [
+        "The installments are monthly. A rate per year is turned into the equivalent rate per month, not divided by 12.",
+        "In Price every installment is the same. In SAC the amortization is the same every month and the interest falls, so the installment falls too."
+      ],
+      "examples": [
+        "Borrow $100,000 at 12% per year for 120 months. The monthly rate is (1 + 0.12)^(1 / 12) − 1 = 0.9489%.",
+        "Price: the installment is 100,000 × 0.0094888 / (1 − 1.0094888^−120) = $1,399.47, and all 120 are the same.",
+        "SAC: the amortization is 100,000 / 120 = $833.33. The first installment is 833.33 + 100,000 × 0.0094888 = $1,782.21 and the last is 833.33 + 833.33 × 0.0094888 = $841.24.",
+        "SAC pays less interest, because the debt falls faster."
+      ]
+    },
+    "gordon-model": {
+      "title": "Gordon model",
+      "description": "Enter the dividend of the next year, the growth of the dividend and the discount rate. See the price that the model gives.",
+      "summary": "The price of a stock from its dividend, the growth of the dividend and the return you ask.",
+      "fields": {
+        "dividend": "Dividend of next year",
+        "growthRate": "Dividend growth",
+        "discountRate": "Discount rate"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": { "price": "Price" },
+      "hints": {
+        "dividend": "The dividend of the next year, for one share.",
+        "growthRate": "How much the dividend grows each year, in percent.",
+        "discountRate": "The return you ask for the investment, in percent.",
+        "price": "The price the model gives for one share."
+      },
+      "formula": {
+        "terms": [
+          "P — price",
+          "D — dividend of the next year",
+          "r — discount rate",
+          "g — growth of the dividend"
+        ]
+      },
+      "notes": [
+        "The model assumes the dividend grows at the same rate forever. It only works when the discount rate is bigger than the growth rate.",
+        "When the discount rate is not bigger than the growth, the price has no end. The result then shows a dash."
+      ],
+      "examples": [
+        "A share pays a dividend of $5 next year. The dividend grows 3% per year and you ask 10% per year.",
+        "The price is 5 / (0.10 − 0.03) = 5 / 0.07 = $71.43.",
+        "If you ask only 8%, the price is 5 / 0.05 = $100.00. A smaller discount rate gives a bigger price."
+      ]
+    },
+    "wealth-with-deposits": {
+      "title": "Wealth with monthly deposits",
+      "description": "Enter a start amount, a monthly deposit, a rate and a time period. See the final amount, how much you put in and the interest.",
+      "summary": "How much you have after depositing the same amount every month, with interest on the total.",
+      "fields": {
+        "principal": "Initial amount",
+        "contribution": "Monthly deposit",
+        "interestRate": "Interest rate",
+        "period": "Time period"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" }
+      },
+      "outputs": {
+        "finalAmount": "Final amount",
+        "totalInvested": "Total invested",
+        "interest": "Interest",
+        "interestPerInvested": "Interest / total invested"
+      },
+      "hints": {
+        "principal": "The money you start with.",
+        "contribution": "The amount you add at the end of each month.",
+        "interestRate": "How much the money earns, in percent.",
+        "period": "How long you keep depositing.",
+        "finalAmount": "The initial amount, the deposits and the interest.",
+        "totalInvested": "The initial amount plus all the deposits.",
+        "interest": "The final amount minus the total invested.",
+        "interestPerInvested": "How much the money grew, compared to what you put in."
+      },
+      "formula": {
+        "terms": [
+          "F — final amount",
+          "P — initial amount",
+          "C — monthly deposit",
+          "i — monthly rate",
+          "n — number of months"
+        ]
+      },
+      "notes": [
+        "The deposit is added at the end of each month, so the deposit of the last month earns no interest.",
+        "A rate per year is turned into the equivalent rate per month. A period in years is turned into months."
+      ],
+      "examples": [
+        "Start with $10,000 and deposit $1,000 at the end of each month for 10 years, at 1% per month.",
+        "The time is 10 × 12 = 120 months, so the growth is 1.01^120 = 3.3004.",
+        "The start becomes 10,000 × 3.3004 = $33,003.87 and the deposits become 1,000 × (3.3004 − 1) / 0.01 = $230,038.69.",
+        "The final amount is $263,042.56. You put in 10,000 + 120,000 = $130,000, so the interest is $133,042.56."
+      ]
+    },
+    "wealth-for-monthly-income": {
+      "title": "Wealth for a monthly income",
+      "description": "Enter the monthly income you want, the interest rate and the inflation. See the wealth you need to live on the interest forever.",
+      "summary": "The capital that pays a monthly income forever and keeps its buying power.",
+      "fields": {
+        "monthlyAmount": "Monthly income",
+        "interestRate": "Interest rate",
+        "inflationRate": "Inflation"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": { "neededAmount": "Wealth needed" },
+      "hints": {
+        "monthlyAmount": "The money you want each month, in today's money.",
+        "interestRate": "The return of the investment per month, in percent.",
+        "inflationRate": "The inflation per month, in percent.",
+        "neededAmount": "The capital that pays that income and still grows with the inflation."
+      },
+      "formula": {
+        "terms": [
+          "W — wealth needed",
+          "M — monthly income",
+          "i — monthly return",
+          "f — monthly inflation"
+        ]
+      },
+      "notes": [
+        "Only the part of the return above the inflation is spent. The rest stays in the capital, so the income keeps its buying power.",
+        "Both rates are per month. The equivalent rates calculator turns a rate per year into a rate per month."
+      ],
+      "examples": [
+        "You want $5,000 per month. The investment gives 1% per month and the inflation is 0.5% per month.",
+        "The part above the inflation is (1.01 / 1.005) − 1 = 0.4975% per month.",
+        "The wealth is 5,000 / 0.004975 = $1,005,000.00."
+      ]
+    },
+    "monthly-income-from-wealth": {
+      "title": "Monthly income from wealth",
+      "description": "Enter your wealth, the interest rate and the inflation. See how much you can take out each month without losing buying power.",
+      "summary": "The monthly income that a capital pays forever, with the capital keeping its value.",
+      "fields": {
+        "wealth": "Wealth",
+        "interestRate": "Interest rate",
+        "inflationRate": "Inflation"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": { "monthlyAmount": "Monthly income" },
+      "hints": {
+        "wealth": "The money you have invested.",
+        "interestRate": "The return per month, in percent.",
+        "inflationRate": "The inflation per month, in percent.",
+        "monthlyAmount": "What you can take out each month and still keep the capital."
+      },
+      "formula": {
+        "terms": [
+          "M — monthly income",
+          "W — wealth",
+          "i — monthly return",
+          "f — monthly inflation"
+        ]
+      },
+      "notes": [
+        "The income is only the part of the return above the inflation. The rest stays in the capital, so next month the income is a little bigger.",
+        "Both rates are per month. The result is the income of the first month, in today's money."
+      ],
+      "examples": [
+        "You have $500,000, the investment gives 1% per month and the inflation is 0.5% per month.",
+        "The part above the inflation is (1.01 / 1.005) − 1 = 0.4975% per month.",
+        "The income is 500,000 × 0.004975 = $2,487.56 per month."
+      ]
+    },
+    "fixed-income-tax": {
+      "title": "Fixed income tax",
+      "description": "Enter the amount, the rate, the time and the type of investment. See how much goes to IOF and to income tax in Brazil.",
+      "summary": "The IOF and the income tax of a fixed income investment in Brazil, from the time invested.",
+      "fields": {
+        "principal": "Amount invested",
+        "interestRate": "Interest rate",
+        "period": "Time invested",
+        "investmentType": "Investment"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" },
+        "investmentType": {
+          "tesouroDireto": "Tesouro Direto",
+          "cdb": "CDB",
+          "debenture": "Debenture",
+          "lc": "LC (letra de câmbio)",
+          "lci": "LCI",
+          "lca": "LCA",
+          "cri": "CRI",
+          "cra": "CRA",
+          "debentureIncentive": "Incentivized debenture"
+        }
+      },
+      "outputs": {
+        "iofTax": "IOF",
+        "incomeTax": "Income tax",
+        "totalTaxes": "Total tax"
+      },
+      "hints": {
+        "principal": "The money you invest.",
+        "interestRate": "The rate of the investment, in percent.",
+        "period": "How long the money stays invested.",
+        "investmentType": "LCI, LCA, CRI, CRA and the incentivized debenture pay no income tax and no IOF in Brazil.",
+        "iofTax": "The tax on money taken out before 30 days.",
+        "incomeTax": "The tax on the interest that is left after the IOF.",
+        "totalTaxes": "The IOF plus the income tax."
+      },
+      "formula": {
+        "terms": [
+          "IR — income tax",
+          "J — interest",
+          "IOF — tax of the first days",
+          "alíquota — 22.5%, 20%, 17.5% or 15%"
+        ]
+      },
+      "notes": [
+        "The IOF falls every day and is zero from day 30. The income tax also falls with the time: 22.5% up to 180 days, 20% up to 360, 17.5% up to 720 and 15% after that.",
+        "The income tax is taken on the interest that is left after the IOF. LCI, LCA, CRI, CRA and the incentivized debenture pay no tax on the interest."
+      ],
+      "examples": [
+        "Invest $10,000 at 12% per year for 2 years. The time is 730 days.",
+        "The IOF is zero after day 30, so only the income tax is taken.",
+        "The gross amount is 10,000 × 1.12² = $12,544.00 and the interest is $2,544.00.",
+        "With 730 days the income tax is 15%: 2,544.00 × 0.15 = $381.60."
+      ]
+    },
+    "fixed-income-simulator": {
+      "title": "Fixed income simulator",
+      "description": "Enter the amount, the rate, the time and the type of investment. See the gross amount, the taxes and what you get after tax.",
+      "summary": "How much a fixed income investment pays in Brazil, after the IOF and the income tax.",
+      "fields": {
+        "principal": "Amount invested",
+        "interestRate": "Interest rate",
+        "period": "Time invested",
+        "investmentType": "Investment"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" },
+        "periodUnit": { "years": "years", "months": "months" },
+        "investmentType": {
+          "tesouroDireto": "Tesouro Direto",
+          "cdb": "CDB",
+          "debenture": "Debenture",
+          "lc": "LC (letra de câmbio)",
+          "lci": "LCI",
+          "lca": "LCA",
+          "cri": "CRI",
+          "cra": "CRA",
+          "debentureIncentive": "Incentivized debenture"
+        }
+      },
+      "outputs": {
+        "grossAmount": "Gross amount",
+        "interest": "Interest",
+        "totalTaxes": "Total tax",
+        "netAmount": "Net amount"
+      },
+      "hints": {
+        "principal": "The money you invest.",
+        "interestRate": "The rate of the investment, in percent.",
+        "period": "How long the money stays invested.",
+        "investmentType": "LCI, LCA, CRI, CRA and the incentivized debenture pay no income tax and no IOF in Brazil.",
+        "grossAmount": "The amount before the taxes.",
+        "interest": "The gross amount minus the amount invested.",
+        "totalTaxes": "The IOF plus the income tax.",
+        "netAmount": "The amount you get after the taxes."
+      },
+      "formula": {
+        "terms": [
+          "L — net amount",
+          "G — gross amount",
+          "IOF — tax of the first days",
+          "IR — income tax"
+        ]
+      },
+      "notes": [
+        "The IOF falls every day and is zero from day 30. The income tax falls with the time: 22.5% up to 180 days, 20% up to 360, 17.5% up to 720 and 15% after that.",
+        "The growth is compound. The rate and the time can use different units: the calculator turns the rate into a daily rate first."
+      ],
+      "examples": [
+        "Invest $10,000 at 12% per year for 2 years in a CDB. The time is 730 days.",
+        "The gross amount is 10,000 × 1.12² = $12,544.00 and the interest is $2,544.00.",
+        "The IOF is zero after day 30. The income tax for 730 days is 15%: $381.60.",
+        "The net amount is 12,544.00 − 381.60 = $12,162.40."
+      ]
+    },
+    "time-to-wealth": {
+      "title": "Time to reach an amount",
+      "description": "Enter the start amount, the monthly deposit, the target and the rate. See how many months and years it takes to get there.",
+      "summary": "How long it takes to reach an amount, with a start amount and monthly deposits.",
+      "fields": {
+        "principal": "Initial amount",
+        "contribution": "Monthly deposit",
+        "targetAmount": "Target amount",
+        "interestRate": "Interest rate"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {
+        "ratePeriod": { "year": "per year", "month": "per month" }
+      },
+      "outputs": {
+        "months": "Time in months",
+        "years": "Time in years"
+      },
+      "hints": {
+        "principal": "The money you start with. Leave it empty to start from zero.",
+        "contribution": "The amount you add each month. Leave it empty if you add nothing.",
+        "targetAmount": "The amount you want to reach.",
+        "interestRate": "The return per year or per month, in percent.",
+        "months": "The time in months, with one decimal.",
+        "years": "The same time in years, with one decimal."
+      },
+      "formula": {
+        "terms": [
+          "n — time in months",
+          "F — target amount",
+          "P — initial amount",
+          "C — monthly deposit",
+          "i — monthly rate"
+        ]
+      },
+      "notes": [
+        "The deposit is added at the end of each month. A rate per year is turned into the equivalent rate per month, not divided by 12.",
+        "If you add nothing, only the initial amount grows. If the initial amount is zero, the result counts the deposits only."
+      ],
+      "examples": [
+        "You have $10,000, deposit $1,000 each month and want $500,000, with 10% per year.",
+        "The monthly rate is (1 + 0.10)^(1 / 12) − 1 = 0.7974%.",
+        "The time is ln((500,000 × 0.007974 + 1,000) / (1,000 + 10,000 × 0.007974)) / ln(1.007974) = 192.7 months.",
+        "That is 192.7 / 12 = 16.1 years."
+      ]
+    },
+    "cash-vs-installments": {
+      "title": "Cash or installments",
+      "description": "Enter the cash price, the total with installments, the number of installments and the interest rate. See which one costs less today.",
+      "summary": "Compares the cash price with the installments, using the interest rate to bring the installments to today.",
+      "fields": {
+        "cashPrice": "Cash price",
+        "installmentTotal": "Total in installments",
+        "installments": "Number of installments",
+        "interestRate": "Interest rate per year"
+      },
+      "units": { "currency": "$", "percent": "%", "none": "" },
+      "selects": {},
+      "outputs": {
+        "presentValue": "Installments today",
+        "difference": "Cash minus installments"
+      },
+      "hints": {
+        "cashPrice": "The price if you pay now.",
+        "installmentTotal": "The sum of all the installments.",
+        "installments": "How many monthly payments.",
+        "interestRate": "The yearly return of your money, in percent. It is what the money would earn today.",
+        "presentValue": "What the installments are worth today.",
+        "difference": "The cash price minus the installments today. A positive number means the cash price is higher."
+      },
+      "formula": {
+        "terms": [
+          "VP — installments today",
+          "P — value of one installment",
+          "i — monthly rate",
+          "n — number of installments"
+        ]
+      },
+      "notes": [
+        "The installments are brought to today one by one, because each one is paid in a different month. The rate is turned into the equivalent monthly rate.",
+        "If the difference is positive, the cash price is higher than the installments today, so the installments are cheaper. If it is negative, cash is cheaper."
+      ],
+      "examples": [
+        "A product costs $9,000 in cash or 12 installments that add up to $10,000. Your money gives 12% per year.",
+        "The monthly rate is (1 + 0.12)^(1 / 12) − 1 = 0.9489%.",
+        "One installment is 10,000 / 12 = $833.33. Today the 12 installments are worth 833.33 × (1 − 1.009489^−12) / 0.009489 = $9,409.60.",
+        "The difference is 9,000 − 9,409.60 = −$409.60. It is negative, so the cash price is cheaper today."
+      ]
     }
   }
 }

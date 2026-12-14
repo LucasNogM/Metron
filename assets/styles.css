@@ -400,6 +400,29 @@ a:hover {
   border-color: var(--negative);
 }
 
+/* A field that is only a choice, with no number: the discount type, the loan system. */
+.field .select-field {
+  width: 100%;
+  padding: 9px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.field .select-field:hover {
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+
+.field .select-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 .input-row {
   display: flex;
   align-items: stretch;

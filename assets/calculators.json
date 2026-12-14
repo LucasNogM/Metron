@@ -65,6 +65,258 @@
         { "key": "interestPerPrincipal", "unit": "percent" },
         { "key": "interestPerFinal", "unit": "percent" }
       ]
+    },
+    {
+      "slug": "simple-interest",
+      "group": "finance",
+      "order": 2,
+      "icon": "simple-interest.svg",
+      "fields": [
+        { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 2, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } }
+      ],
+      "formula": { "lines": ["<var>A</var> = <var>P</var> × (1 + <var>i</var> × <var>t</var>)", "<var>i</var> = <var>r</var> / <var>k</var>"] },
+      "outputs": [
+        { "key": "finalAmount", "unit": "currency" },
+        { "key": "interest", "unit": "currency" },
+        { "key": "interestPerPrincipal", "unit": "percent" },
+        { "key": "interestPerFinal", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "continuous-interest",
+      "group": "finance",
+      "order": 3,
+      "icon": "continuous-interest.svg",
+      "fields": [
+        { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 2, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } }
+      ],
+      "formula": { "lines": ["<var>A</var> = <var>P</var> × e<sup><var>r</var> × <var>t</var></sup>"] },
+      "outputs": [
+        { "key": "finalAmount", "unit": "currency" },
+        { "key": "interest", "unit": "currency" },
+        { "key": "interestPerPrincipal", "unit": "percent" },
+        { "key": "interestPerFinal", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "equivalent-rates",
+      "group": "finance",
+      "order": 4,
+      "icon": "equivalent-rates.svg",
+      "fields": [
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "rateBasis", "default": "annual", "options": ["annual", "monthly", "workingDay", "calendarDay"] } }
+      ],
+      "formula": { "lines": ["(1 + <var>r</var><sub>ano</sub>) = (1 + <var>r</var><sub>mês</sub>)<sup>12</sup> = (1 + <var>r</var><sub>dia</sub>)<sup>365</sup>"] },
+      "outputs": [
+        { "key": "annualRate", "unit": "percent" },
+        { "key": "monthlyRate", "unit": "percent" },
+        { "key": "workingDayRate", "unit": "percent" },
+        { "key": "calendarDayRate", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "growth-rate",
+      "group": "finance",
+      "order": 5,
+      "icon": "growth-rate.svg",
+      "fields": [
+        { "key": "initialAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
+        { "key": "finalAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1500, "required": true },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 3, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } }
+      ],
+      "formula": { "lines": ["<var>g</var> = (<var>F</var> / <var>P</var>)<sup>1 / <var>n</var></sup> − 1"] },
+      "outputs": [
+        { "key": "growthRate", "unit": "percent" },
+        { "key": "totalGrowth", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "bank-discount",
+      "group": "finance",
+      "order": 6,
+      "icon": "bank-discount.svg",
+      "fields": [
+        { "key": "nominalAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 2, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } },
+        { "key": "discountType", "type": "select", "select": { "key": "discountType", "default": "simple", "options": ["simple", "compound"] } }
+      ],
+      "formula": { "lines": ["<var>D</var> = <var>N</var> × <var>i</var> × <var>t</var>", "<var>D</var> = <var>N</var> × (1 − (1 − <var>i</var>)<sup><var>t</var></sup>)"] },
+      "outputs": [
+        { "key": "discountedAmount", "unit": "currency" },
+        { "key": "discountAmount", "unit": "currency" },
+        { "key": "discountPerNominal", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "rational-discount",
+      "group": "finance",
+      "order": 7,
+      "icon": "rational-discount.svg",
+      "fields": [
+        { "key": "nominalAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 2, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } },
+        { "key": "discountType", "type": "select", "select": { "key": "discountType", "default": "simple", "options": ["simple", "compound"] } }
+      ],
+      "formula": { "lines": ["<var>D</var> = <var>N</var> × (1 − 1 / (1 + <var>i</var> × <var>t</var>))", "<var>D</var> = <var>N</var> × (1 − 1 / (1 + <var>i</var>)<sup><var>t</var></sup>)"] },
+      "outputs": [
+        { "key": "discountedAmount", "unit": "currency" },
+        { "key": "discountAmount", "unit": "currency" },
+        { "key": "discountPerNominal", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "loan-simulator",
+      "group": "finance",
+      "order": 8,
+      "icon": "loan-simulator.svg",
+      "fields": [
+        { "key": "loanAmount", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 100000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "installments", "type": "number", "unit": "none", "min": 1, "step": 1, "default": 120, "required": true },
+        { "key": "loanSystem", "type": "select", "select": { "key": "loanSystem", "default": "price", "options": ["price", "sac"] } }
+      ],
+      "formula": { "lines": ["<var>P</var> = <var>A</var> × (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>) / <var>i</var>", "<var>A</var><sub><var>k</var></sub> = <var>P</var> / <var>n</var> + <var>i</var> × <var>S</var><sub><var>k</var>−1</sub>"] },
+      "outputs": [
+        { "key": "firstInstallment", "unit": "currency" },
+        { "key": "lastInstallment", "unit": "currency" },
+        { "key": "totalAmount", "unit": "currency" },
+        { "key": "totalInterest", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "gordon-model",
+      "group": "finance",
+      "order": 9,
+      "icon": "gordon-model.svg",
+      "fields": [
+        { "key": "dividend", "type": "number", "unit": "currency", "min": 0, "step": 0.5, "default": 5, "required": true },
+        { "key": "growthRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 3, "required": true },
+        { "key": "discountRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true }
+      ],
+      "formula": { "lines": ["<var>P</var> = <var>D</var> / (<var>r</var> − <var>g</var>)"] },
+      "outputs": [{ "key": "price", "unit": "currency" }]
+    },
+    {
+      "slug": "wealth-with-deposits",
+      "group": "finance",
+      "order": 10,
+      "icon": "wealth-with-deposits.svg",
+      "fields": [
+        { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": true },
+        { "key": "contribution", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 1, "required": true, "select": { "key": "ratePeriod", "default": "month", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 10, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } }
+      ],
+      "formula": { "lines": ["<var>F</var> = <var>P</var>(1 + <var>i</var>)<sup><var>n</var></sup> + <var>C</var> × ((1 + <var>i</var>)<sup><var>n</var></sup> − 1) / <var>i</var>"] },
+      "outputs": [
+        { "key": "finalAmount", "unit": "currency" },
+        { "key": "totalInvested", "unit": "currency" },
+        { "key": "interest", "unit": "currency" },
+        { "key": "interestPerInvested", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "wealth-for-monthly-income",
+      "group": "finance",
+      "order": 11,
+      "icon": "wealth-for-monthly-income.svg",
+      "fields": [
+        { "key": "monthlyAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.25, "default": 1, "required": true },
+        { "key": "inflationRate", "type": "number", "unit": "percent", "min": 0, "step": 0.25, "default": 0.5, "required": true }
+      ],
+      "formula": { "lines": ["<var>W</var> = <var>M</var> / ((1 + <var>i</var>) / (1 + <var>f</var>) − 1)"] },
+      "outputs": [{ "key": "neededAmount", "unit": "currency" }]
+    },
+    {
+      "slug": "monthly-income-from-wealth",
+      "group": "finance",
+      "order": 12,
+      "icon": "monthly-income-from-wealth.svg",
+      "fields": [
+        { "key": "wealth", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 500000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.25, "default": 1, "required": true },
+        { "key": "inflationRate", "type": "number", "unit": "percent", "min": 0, "step": 0.25, "default": 0.5, "required": true }
+      ],
+      "formula": { "lines": ["<var>M</var> = <var>W</var> × ((1 + <var>i</var>) / (1 + <var>f</var>) − 1)"] },
+      "outputs": [{ "key": "monthlyAmount", "unit": "currency" }]
+    },
+    {
+      "slug": "fixed-income-tax",
+      "group": "finance",
+      "order": 13,
+      "icon": "fixed-income-tax.svg",
+      "fields": [
+        { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 2, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } },
+        { "key": "investmentType", "type": "select", "select": { "key": "investmentType", "default": "cdb", "options": ["tesouroDireto", "cdb", "debenture", "lc", "lci", "lca", "cri", "cra", "debentureIncentive"] } }
+      ],
+      "formula": { "lines": ["<var>IR</var> = (<var>J</var> − <var>IOF</var>) × <var>alíquota</var>"] },
+      "outputs": [
+        { "key": "iofTax", "unit": "currency" },
+        { "key": "incomeTax", "unit": "currency" },
+        { "key": "totalTaxes", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "fixed-income-simulator",
+      "group": "finance",
+      "order": 14,
+      "icon": "fixed-income-simulator.svg",
+      "fields": [
+        { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
+        { "key": "period", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 2, "required": true, "select": { "key": "periodUnit", "default": "years", "options": ["years", "months"] } },
+        { "key": "investmentType", "type": "select", "select": { "key": "investmentType", "default": "cdb", "options": ["tesouroDireto", "cdb", "debenture", "lc", "lci", "lca", "cri", "cra", "debentureIncentive"] } }
+      ],
+      "formula": { "lines": ["<var>L</var> = <var>G</var> − <var>IOF</var> − <var>IR</var>"] },
+      "outputs": [
+        { "key": "grossAmount", "unit": "currency" },
+        { "key": "interest", "unit": "currency" },
+        { "key": "totalTaxes", "unit": "currency" },
+        { "key": "netAmount", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "time-to-wealth",
+      "group": "finance",
+      "order": 15,
+      "icon": "time-to-wealth.svg",
+      "fields": [
+        { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": false },
+        { "key": "contribution", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": false },
+        { "key": "targetAmount", "type": "number", "unit": "currency", "min": 1, "step": 1000, "default": 500000, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } }
+      ],
+      "formula": { "lines": ["<var>n</var> = ln((<var>F</var> × <var>i</var> + <var>C</var>) / (<var>C</var> + <var>P</var> × <var>i</var>)) / ln(1 + <var>i</var>)"] },
+      "outputs": [
+        { "key": "months", "unit": "none" },
+        { "key": "years", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "cash-vs-installments",
+      "group": "finance",
+      "order": 16,
+      "icon": "cash-vs-installments.svg",
+      "fields": [
+        { "key": "cashPrice", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 9000, "required": true },
+        { "key": "installmentTotal", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 10000, "required": true },
+        { "key": "installments", "type": "number", "unit": "none", "min": 1, "step": 1, "default": 12, "required": true },
+        { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true }
+      ],
+      "formula": { "lines": ["<var>VP</var> = <var>P</var> × (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>) / <var>i</var>"] },
+      "outputs": [
+        { "key": "presentValue", "unit": "currency" },
+        { "key": "difference", "unit": "currency" }
+      ]
     }
   ]
 }

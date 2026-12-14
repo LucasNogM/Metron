@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.cash-vs-installments.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.cash-vs-installments.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash or installments — Metron</title>
+  <meta name="description" content="Enter the cash price, the total with installments, the number of installments and the interest rate. See which one costs less today.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/cash-vs-installments.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.cash-vs-installments.title">Cash or installments</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="5.6" y="3.4" width="13.2" height="8.2" rx="1.4" transform="rotate(-12 12.2 7.5)"/>
+  <rect x="3.4" y="11.2" width="17.2" height="9.4" rx="1.6"/>
+  <path d="M3.4 14.4h17.2"/>
+  <path d="M6.8 17.8h2.4M11 17.8h2.4M15.2 17.8h2.4"/>
+</svg><span data-i18n="calculators.cash-vs-installments.title">Cash or installments</span></h1>
+    <p data-i18n="calculators.cash-vs-installments.description">Enter the cash price, the total with installments, the number of installments and the interest rate. See which one costs less today.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="cash-vs-installments" novalidate>
+      <div class="field">
+        <label for="f-cashPrice"><span data-i18n="calculators.cash-vs-installments.fields.cashPrice">Cash price</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cash-vs-installments-cashPrice" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cash-vs-installments-cashPrice" data-i18n="calculators.cash-vs-installments.hints.cashPrice">The price if you pay now.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.cash-vs-installments.units.currency">$</span>
+              <input id="f-cashPrice" name="cashPrice" type="text" inputmode="decimal"
+                   data-key="cashPrice" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="9000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="cashPrice" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-installmentTotal"><span data-i18n="calculators.cash-vs-installments.fields.installmentTotal">Total in installments</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cash-vs-installments-installmentTotal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cash-vs-installments-installmentTotal" data-i18n="calculators.cash-vs-installments.hints.installmentTotal">The sum of all the installments.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.cash-vs-installments.units.currency">$</span>
+              <input id="f-installmentTotal" name="installmentTotal" type="text" inputmode="decimal"
+                   data-key="installmentTotal" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="10000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="installmentTotal" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-installments"><span data-i18n="calculators.cash-vs-installments.fields.installments">Number of installments</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cash-vs-installments-installments" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cash-vs-installments-installments" data-i18n="calculators.cash-vs-installments.hints.installments">How many monthly payments.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-installments" name="installments" type="text" inputmode="decimal"
+                   data-key="installments" data-unit="none" data-required="true" data-min="1" value="12"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="installments" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.cash-vs-installments.fields.interestRate">Interest rate per year</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cash-vs-installments-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cash-vs-installments-interestRate" data-i18n="calculators.cash-vs-installments.hints.interestRate">The yearly return of your money, in percent. It is what the money would earn today.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="12"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.cash-vs-installments.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.cash-vs-installments.outputs.presentValue">Installments today</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cash-vs-installments-presentValue" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cash-vs-installments-presentValue" data-i18n="calculators.cash-vs-installments.hints.presentValue">What the installments are worth today.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.cash-vs-installments.units.currency">$</span><span class="out-value" data-out="presentValue">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.cash-vs-installments.outputs.difference">Cash minus installments</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cash-vs-installments-difference" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cash-vs-installments-difference" data-i18n="calculators.cash-vs-installments.hints.difference">The cash price minus the installments today. A positive number means the cash price is higher.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.cash-vs-installments.units.currency">$</span><span class="out-value" data-out="difference">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>VP</var> = <var>P</var> × (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>) / <var>i</var></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.cash-vs-installments.formula.terms.0">VP — installments today</li>
+          <li data-i18n="calculators.cash-vs-installments.formula.terms.1">P — value of one installment</li>
+          <li data-i18n="calculators.cash-vs-installments.formula.terms.2">i — monthly rate</li>
+          <li data-i18n="calculators.cash-vs-installments.formula.terms.3">n — number of installments</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.cash-vs-installments.notes.0">The installments are brought to today one by one, because each one is paid in a different month. The rate is turned into the equivalent monthly rate.</p>
+        <p data-i18n="calculators.cash-vs-installments.notes.1">If the difference is positive, the cash price is higher than the installments today, so the installments are cheaper. If it is negative, cash is cheaper.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.cash-vs-installments.examples.0">A product costs $9,000 in cash or 12 installments that add up to $10,000. Your money gives 12% per year.</li>
+          <li data-i18n="calculators.cash-vs-installments.examples.1">The monthly rate is (1 + 0.12)^(1 / 12) − 1 = 0.9489%.</li>
+          <li data-i18n="calculators.cash-vs-installments.examples.2">One installment is 10,000 / 12 = $833.33. Today the 12 installments are worth 833.33 × (1 − 1.009489^−12) / 0.009489 = $9,409.60.</li>
+          <li data-i18n="calculators.cash-vs-installments.examples.3">The difference is 9,000 − 9,409.60 = −$409.60. It is negative, so the cash price is cheaper today.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/cash-vs-installments.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.time-to-wealth.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.time-to-wealth.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time to reach an amount — Metron</title>
+  <meta name="description" content="Enter the start amount, the monthly deposit, the target and the rate. See how many months and years it takes to get there.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/time-to-wealth.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.time-to-wealth.title">Time to reach an amount</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4.6 3.4h14.8"/>
+  <path d="M4.6 20.6h14.8"/>
+  <path d="M7 3.4c0 3.4 5 5 5 8.6 0 3.6-5 5.2-5 9.6"/>
+  <path d="M17 3.4c0 3.4-5 5-5 8.6 0 3.6 5 5.2 5 9.6"/>
+  <path d="M9.2 17.6h5.6"/>
+</svg><span data-i18n="calculators.time-to-wealth.title">Time to reach an amount</span></h1>
+    <p data-i18n="calculators.time-to-wealth.description">Enter the start amount, the monthly deposit, the target and the rate. See how many months and years it takes to get there.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="time-to-wealth" novalidate>
+      <div class="field">
+        <label for="f-principal"><span data-i18n="calculators.time-to-wealth.fields.principal">Initial amount</span><span class="optional" data-i18n="ui.optional">optional</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-to-wealth-principal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-to-wealth-principal" data-i18n="calculators.time-to-wealth.hints.principal">The money you start with. Leave it empty to start from zero.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.time-to-wealth.units.currency">$</span>
+              <input id="f-principal" name="principal" type="text" inputmode="decimal"
+                   data-key="principal" data-unit="currency" data-prefix="true" data-min="0" value="10000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1000" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1000" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="principal" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-contribution"><span data-i18n="calculators.time-to-wealth.fields.contribution">Monthly deposit</span><span class="optional" data-i18n="ui.optional">optional</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-to-wealth-contribution" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-to-wealth-contribution" data-i18n="calculators.time-to-wealth.hints.contribution">The amount you add each month. Leave it empty if you add nothing.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.time-to-wealth.units.currency">$</span>
+              <input id="f-contribution" name="contribution" type="text" inputmode="decimal"
+                   data-key="contribution" data-unit="currency" data-prefix="true" data-min="0" value="1000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="contribution" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-targetAmount"><span data-i18n="calculators.time-to-wealth.fields.targetAmount">Target amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-to-wealth-targetAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-to-wealth-targetAmount" data-i18n="calculators.time-to-wealth.hints.targetAmount">The amount you want to reach.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.time-to-wealth.units.currency">$</span>
+              <input id="f-targetAmount" name="targetAmount" type="text" inputmode="decimal"
+                   data-key="targetAmount" data-unit="currency" data-prefix="true" data-required="true" data-min="1" value="500000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1000" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1000" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="targetAmount" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.time-to-wealth.fields.interestRate">Interest rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-to-wealth-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-to-wealth-interestRate" data-i18n="calculators.time-to-wealth.hints.interestRate">The return per year or per month, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="10"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.time-to-wealth.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="ratePeriod" data-i18n-aria="calculators.time-to-wealth.fields.interestRate">
+              <option value="year" selected data-i18n="calculators.time-to-wealth.selects.ratePeriod.year">per year</option>
+              <option value="month" data-i18n="calculators.time-to-wealth.selects.ratePeriod.month">per month</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.time-to-wealth.outputs.months">Time in months</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-to-wealth-months" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-to-wealth-months" data-i18n="calculators.time-to-wealth.hints.months">The time in months, with one decimal.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="months">—</span><span class="out-unit" data-i18n="calculators.time-to-wealth.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.time-to-wealth.outputs.years">Time in years</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-to-wealth-years" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-to-wealth-years" data-i18n="calculators.time-to-wealth.hints.years">The same time in years, with one decimal.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="years">—</span><span class="out-unit" data-i18n="calculators.time-to-wealth.units.none"></span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>n</var> = ln((<var>F</var> × <var>i</var> + <var>C</var>) / (<var>C</var> + <var>P</var> × <var>i</var>)) / ln(1 + <var>i</var>)</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.time-to-wealth.formula.terms.0">n — time in months</li>
+          <li data-i18n="calculators.time-to-wealth.formula.terms.1">F — target amount</li>
+          <li data-i18n="calculators.time-to-wealth.formula.terms.2">P — initial amount</li>
+          <li data-i18n="calculators.time-to-wealth.formula.terms.3">C — monthly deposit</li>
+          <li data-i18n="calculators.time-to-wealth.formula.terms.4">i — monthly rate</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.time-to-wealth.notes.0">The deposit is added at the end of each month. A rate per year is turned into the equivalent rate per month, not divided by 12.</p>
+        <p data-i18n="calculators.time-to-wealth.notes.1">If you add nothing, only the initial amount grows. If the initial amount is zero, the result counts the deposits only.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.time-to-wealth.examples.0">You have $10,000, deposit $1,000 each month and want $500,000, with 10% per year.</li>
+          <li data-i18n="calculators.time-to-wealth.examples.1">The monthly rate is (1 + 0.10)^(1 / 12) − 1 = 0.7974%.</li>
+          <li data-i18n="calculators.time-to-wealth.examples.2">The time is ln((500,000 × 0.007974 + 1,000) / (1,000 + 10,000 × 0.007974)) / ln(1.007974) = 192.7 months.</li>
+          <li data-i18n="calculators.time-to-wealth.examples.3">That is 192.7 / 12 = 16.1 years.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/time-to-wealth.js"></script>
+</body>
+</html>

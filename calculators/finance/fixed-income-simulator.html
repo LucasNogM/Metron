@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.fixed-income-simulator.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.fixed-income-simulator.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixed income simulator — Metron</title>
+  <meta name="description" content="Enter the amount, the rate, the time and the type of investment. See the gross amount, the taxes and what you get after tax.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/fixed-income-simulator.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.fixed-income-simulator.title">Fixed income simulator</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="10.2" cy="13.8" r="6.6"/>
+  <circle cx="8.2" cy="11.8" r="1.2"/>
+  <circle cx="12.2" cy="15.8" r="1.2"/>
+  <path d="M12.4 11.4 8 16.2"/>
+  <rect x="14.6" y="2.8" width="6.6" height="6.6" rx="1.6"/>
+  <path d="M16.4 6.2l1.2 1.2 2.2-2.4"/>
+</svg><span data-i18n="calculators.fixed-income-simulator.title">Fixed income simulator</span></h1>
+    <p data-i18n="calculators.fixed-income-simulator.description">Enter the amount, the rate, the time and the type of investment. See the gross amount, the taxes and what you get after tax.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="fixed-income-simulator" novalidate>
+      <div class="field">
+        <label for="f-principal"><span data-i18n="calculators.fixed-income-simulator.fields.principal">Amount invested</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-principal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-principal" data-i18n="calculators.fixed-income-simulator.hints.principal">The money you invest.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.fixed-income-simulator.units.currency">$</span>
+              <input id="f-principal" name="principal" type="text" inputmode="decimal"
+                   data-key="principal" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="10000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1000" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1000" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="principal" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.fixed-income-simulator.fields.interestRate">Interest rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-interestRate" data-i18n="calculators.fixed-income-simulator.hints.interestRate">The rate of the investment, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="12"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.fixed-income-simulator.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="ratePeriod" data-i18n-aria="calculators.fixed-income-simulator.fields.interestRate">
+              <option value="year" selected data-i18n="calculators.fixed-income-simulator.selects.ratePeriod.year">per year</option>
+              <option value="month" data-i18n="calculators.fixed-income-simulator.selects.ratePeriod.month">per month</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-period"><span data-i18n="calculators.fixed-income-simulator.fields.period">Time invested</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-period" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-period" data-i18n="calculators.fixed-income-simulator.hints.period">How long the money stays invested.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-period" name="period" type="text" inputmode="decimal"
+                   data-key="period" data-unit="none" data-required="true" data-min="0" value="2"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="periodUnit" data-i18n-aria="calculators.fixed-income-simulator.fields.period">
+              <option value="years" selected data-i18n="calculators.fixed-income-simulator.selects.periodUnit.years">years</option>
+              <option value="months" data-i18n="calculators.fixed-income-simulator.selects.periodUnit.months">months</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="period" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-investmentType"><span data-i18n="calculators.fixed-income-simulator.fields.investmentType">Investment</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-investmentType" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-investmentType" data-i18n="calculators.fixed-income-simulator.hints.investmentType">LCI, LCA, CRI, CRA and the incentivized debenture pay no income tax and no IOF in Brazil.</span>
+          </span></label>
+        <select class="select-field" id="f-investmentType" data-select="investmentType" data-i18n-aria="calculators.fixed-income-simulator.fields.investmentType">
+              <option value="tesouroDireto" data-i18n="calculators.fixed-income-simulator.selects.investmentType.tesouroDireto">Tesouro Direto</option>
+              <option value="cdb" selected data-i18n="calculators.fixed-income-simulator.selects.investmentType.cdb">CDB</option>
+              <option value="debenture" data-i18n="calculators.fixed-income-simulator.selects.investmentType.debenture">Debenture</option>
+              <option value="lc" data-i18n="calculators.fixed-income-simulator.selects.investmentType.lc">LC (letra de câmbio)</option>
+              <option value="lci" data-i18n="calculators.fixed-income-simulator.selects.investmentType.lci">LCI</option>
+              <option value="lca" data-i18n="calculators.fixed-income-simulator.selects.investmentType.lca">LCA</option>
+              <option value="cri" data-i18n="calculators.fixed-income-simulator.selects.investmentType.cri">CRI</option>
+              <option value="cra" data-i18n="calculators.fixed-income-simulator.selects.investmentType.cra">CRA</option>
+              <option value="debentureIncentive" data-i18n="calculators.fixed-income-simulator.selects.investmentType.debentureIncentive">Incentivized debenture</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.fixed-income-simulator.outputs.grossAmount">Gross amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-grossAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-grossAmount" data-i18n="calculators.fixed-income-simulator.hints.grossAmount">The amount before the taxes.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="grossAmount">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.fixed-income-simulator.outputs.interest">Interest</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-interest" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-interest" data-i18n="calculators.fixed-income-simulator.hints.interest">The gross amount minus the amount invested.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="interest">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.fixed-income-simulator.outputs.totalTaxes">Total tax</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-totalTaxes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-totalTaxes" data-i18n="calculators.fixed-income-simulator.hints.totalTaxes">The IOF plus the income tax.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="totalTaxes">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.fixed-income-simulator.outputs.netAmount">Net amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-netAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-netAmount" data-i18n="calculators.fixed-income-simulator.hints.netAmount">The amount you get after the taxes.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="netAmount">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>L</var> = <var>G</var> − <var>IOF</var> − <var>IR</var></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.fixed-income-simulator.formula.terms.0">L — net amount</li>
+          <li data-i18n="calculators.fixed-income-simulator.formula.terms.1">G — gross amount</li>
+          <li data-i18n="calculators.fixed-income-simulator.formula.terms.2">IOF — tax of the first days</li>
+          <li data-i18n="calculators.fixed-income-simulator.formula.terms.3">IR — income tax</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.fixed-income-simulator.notes.0">The IOF falls every day and is zero from day 30. The income tax falls with the time: 22.5% up to 180 days, 20% up to 360, 17.5% up to 720 and 15% after that.</p>
+        <p data-i18n="calculators.fixed-income-simulator.notes.1">The growth is compound. The rate and the time can use different units: the calculator turns the rate into a daily rate first.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.fixed-income-simulator.examples.0">Invest $10,000 at 12% per year for 2 years in a CDB. The time is 730 days.</li>
+          <li data-i18n="calculators.fixed-income-simulator.examples.1">The gross amount is 10,000 × 1.12² = $12,544.00 and the interest is $2,544.00.</li>
+          <li data-i18n="calculators.fixed-income-simulator.examples.2">The IOF is zero after day 30. The income tax for 730 days is 15%: $381.60.</li>
+          <li data-i18n="calculators.fixed-income-simulator.examples.3">The net amount is 12,544.00 − 381.60 = $12,162.40.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/fixed-income-simulator.js"></script>
+</body>
+</html>

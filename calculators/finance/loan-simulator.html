@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.loan-simulator.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.loan-simulator.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan simulator — Metron</title>
+  <meta name="description" content="Enter the loan amount, the interest rate, the number of installments and the system. See the first and the last installment, the total and the interest.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/loan-simulator.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.loan-simulator.title">Loan simulator</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M6.2 3.4h7.4l4.4 4.4v11.4a1.6 1.6 0 0 1-1.6 1.6H6.2a1.6 1.6 0 0 1-1.6-1.6V5a1.6 1.6 0 0 1 1.6-1.6Z"/>
+  <path d="M13.2 3.4v4.6h4.6"/>
+  <path d="M7.6 13.8l2.4 2.4 4.6-4.8"/>
+  <path d="M7.6 19.2h4.6"/>
+</svg><span data-i18n="calculators.loan-simulator.title">Loan simulator</span></h1>
+    <p data-i18n="calculators.loan-simulator.description">Enter the loan amount, the interest rate, the number of installments and the system. See the first and the last installment, the total and the interest.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="loan-simulator" novalidate>
+      <div class="field">
+        <label for="f-loanAmount"><span data-i18n="calculators.loan-simulator.fields.loanAmount">Loan amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-loanAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-loanAmount" data-i18n="calculators.loan-simulator.hints.loanAmount">The money you borrow.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.loan-simulator.units.currency">$</span>
+              <input id="f-loanAmount" name="loanAmount" type="text" inputmode="decimal"
+                   data-key="loanAmount" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="100000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1000" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1000" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="loanAmount" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.loan-simulator.fields.interestRate">Interest rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-interestRate" data-i18n="calculators.loan-simulator.hints.interestRate">The rate of the loan, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="12"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.loan-simulator.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="ratePeriod" data-i18n-aria="calculators.loan-simulator.fields.interestRate">
+              <option value="year" selected data-i18n="calculators.loan-simulator.selects.ratePeriod.year">per year</option>
+              <option value="month" data-i18n="calculators.loan-simulator.selects.ratePeriod.month">per month</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-installments"><span data-i18n="calculators.loan-simulator.fields.installments">Number of installments</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-installments" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-installments" data-i18n="calculators.loan-simulator.hints.installments">How many monthly payments the loan has.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-installments" name="installments" type="text" inputmode="decimal"
+                   data-key="installments" data-unit="none" data-required="true" data-min="1" value="120"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="installments" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-loanSystem"><span data-i18n="calculators.loan-simulator.fields.loanSystem">System</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-loanSystem" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-loanSystem" data-i18n="calculators.loan-simulator.hints.loanSystem">Price keeps the installment the same. SAC lowers the installment a little every month.</span>
+          </span></label>
+        <select class="select-field" id="f-loanSystem" data-select="loanSystem" data-i18n-aria="calculators.loan-simulator.fields.loanSystem">
+              <option value="price" selected data-i18n="calculators.loan-simulator.selects.loanSystem.price">Price (fixed)</option>
+              <option value="sac" data-i18n="calculators.loan-simulator.selects.loanSystem.sac">SAC (falling)</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.loan-simulator.outputs.firstInstallment">First installment</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-firstInstallment" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-firstInstallment" data-i18n="calculators.loan-simulator.hints.firstInstallment">The first payment.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="firstInstallment">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.loan-simulator.outputs.lastInstallment">Last installment</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-lastInstallment" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-lastInstallment" data-i18n="calculators.loan-simulator.hints.lastInstallment">The last payment.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="lastInstallment">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.loan-simulator.outputs.totalAmount">Total paid</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-totalAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-totalAmount" data-i18n="calculators.loan-simulator.hints.totalAmount">All the installments together.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="totalAmount">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.loan-simulator.outputs.totalInterest">Total interest</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-totalInterest" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-totalInterest" data-i18n="calculators.loan-simulator.hints.totalInterest">The total paid minus the loan amount.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="totalInterest">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>P</var> = <var>A</var> × (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>) / <var>i</var></p>
+          <p class="formula-line"><var>A</var><sub><var>k</var></sub> = <var>P</var> / <var>n</var> + <var>i</var> × <var>S</var><sub><var>k</var>−1</sub></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.loan-simulator.formula.terms.0">P — loan amount</li>
+          <li data-i18n="calculators.loan-simulator.formula.terms.1">i — monthly rate</li>
+          <li data-i18n="calculators.loan-simulator.formula.terms.2">n — number of installments</li>
+          <li data-i18n="calculators.loan-simulator.formula.terms.3">A — installment in Price, amortization in SAC</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.loan-simulator.notes.0">The installments are monthly. A rate per year is turned into the equivalent rate per month, not divided by 12.</p>
+        <p data-i18n="calculators.loan-simulator.notes.1">In Price every installment is the same. In SAC the amortization is the same every month and the interest falls, so the installment falls too.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.loan-simulator.examples.0">Borrow $100,000 at 12% per year for 120 months. The monthly rate is (1 + 0.12)^(1 / 12) − 1 = 0.9489%.</li>
+          <li data-i18n="calculators.loan-simulator.examples.1">Price: the installment is 100,000 × 0.0094888 / (1 − 1.0094888^−120) = $1,399.47, and all 120 are the same.</li>
+          <li data-i18n="calculators.loan-simulator.examples.2">SAC: the amortization is 100,000 / 120 = $833.33. The first installment is 833.33 + 100,000 × 0.0094888 = $1,782.21 and the last is 833.33 + 833.33 × 0.0094888 = $841.24.</li>
+          <li data-i18n="calculators.loan-simulator.examples.3">SAC pays less interest, because the debt falls faster.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/loan-simulator.js"></script>
+</body>
+</html>

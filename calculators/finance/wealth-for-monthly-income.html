@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.wealth-for-monthly-income.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.wealth-for-monthly-income.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wealth for a monthly income — Metron</title>
+  <meta name="description" content="Enter the monthly income you want, the interest rate and the inflation. See the wealth you need to live on the interest forever.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/wealth-for-monthly-income.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.wealth-for-monthly-income.title">Wealth for a monthly income</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M8.4 8.2h7.2c2.7 0 4.6 2.1 4.6 4.8 0 3.7-2.7 6.6-8.2 6.6S3.8 16.7 3.8 13c0-2.7 1.9-4.8 4.6-4.8Z"/>
+  <path d="M8.4 8.2 10.1 5.2h3.8l1.7 3"/>
+  <path d="M12 10.6v5.4"/>
+  <path d="M13.6 11.5c-.4-.7-2.6-.8-2.6.5 0 1.3 2.6.7 2.6 2 0 1.4-2.2 1.3-2.7.5"/>
+</svg><span data-i18n="calculators.wealth-for-monthly-income.title">Wealth for a monthly income</span></h1>
+    <p data-i18n="calculators.wealth-for-monthly-income.description">Enter the monthly income you want, the interest rate and the inflation. See the wealth you need to live on the interest forever.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="wealth-for-monthly-income" novalidate>
+      <div class="field">
+        <label for="f-monthlyAmount"><span data-i18n="calculators.wealth-for-monthly-income.fields.monthlyAmount">Monthly income</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-wealth-for-monthly-income-monthlyAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-wealth-for-monthly-income-monthlyAmount" data-i18n="calculators.wealth-for-monthly-income.hints.monthlyAmount">The money you want each month, in today's money.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.wealth-for-monthly-income.units.currency">$</span>
+              <input id="f-monthlyAmount" name="monthlyAmount" type="text" inputmode="decimal"
+                   data-key="monthlyAmount" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="5000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="monthlyAmount" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.wealth-for-monthly-income.fields.interestRate">Interest rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-wealth-for-monthly-income-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-wealth-for-monthly-income-interestRate" data-i18n="calculators.wealth-for-monthly-income.hints.interestRate">The return of the investment per month, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.wealth-for-monthly-income.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.25" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.25" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-inflationRate"><span data-i18n="calculators.wealth-for-monthly-income.fields.inflationRate">Inflation</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-wealth-for-monthly-income-inflationRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-wealth-for-monthly-income-inflationRate" data-i18n="calculators.wealth-for-monthly-income.hints.inflationRate">The inflation per month, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-inflationRate" name="inflationRate" type="text" inputmode="decimal"
+                   data-key="inflationRate" data-unit="percent" data-required="true" data-min="0" value="0.5"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.wealth-for-monthly-income.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.25" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.25" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="inflationRate" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.wealth-for-monthly-income.outputs.neededAmount">Wealth needed</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-wealth-for-monthly-income-neededAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-wealth-for-monthly-income-neededAmount" data-i18n="calculators.wealth-for-monthly-income.hints.neededAmount">The capital that pays that income and still grows with the inflation.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.wealth-for-monthly-income.units.currency">$</span><span class="out-value" data-out="neededAmount">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>W</var> = <var>M</var> / ((1 + <var>i</var>) / (1 + <var>f</var>) − 1)</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.wealth-for-monthly-income.formula.terms.0">W — wealth needed</li>
+          <li data-i18n="calculators.wealth-for-monthly-income.formula.terms.1">M — monthly income</li>
+          <li data-i18n="calculators.wealth-for-monthly-income.formula.terms.2">i — monthly return</li>
+          <li data-i18n="calculators.wealth-for-monthly-income.formula.terms.3">f — monthly inflation</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.wealth-for-monthly-income.notes.0">Only the part of the return above the inflation is spent. The rest stays in the capital, so the income keeps its buying power.</p>
+        <p data-i18n="calculators.wealth-for-monthly-income.notes.1">Both rates are per month. The equivalent rates calculator turns a rate per year into a rate per month.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.wealth-for-monthly-income.examples.0">You want $5,000 per month. The investment gives 1% per month and the inflation is 0.5% per month.</li>
+          <li data-i18n="calculators.wealth-for-monthly-income.examples.1">The part above the inflation is (1.01 / 1.005) − 1 = 0.4975% per month.</li>
+          <li data-i18n="calculators.wealth-for-monthly-income.examples.2">The wealth is 5,000 / 0.004975 = $1,005,000.00.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/wealth-for-monthly-income.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.rational-discount.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.rational-discount.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rational discount — Metron</title>
+  <meta name="description" content="Enter the value of a title, the discount rate and the time to the due date. See the value today and the discount, simple or compound.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/rational-discount.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.rational-discount.title">Rational discount</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="8.6"/>
+  <circle cx="9.3" cy="9.6" r="1.4"/>
+  <circle cx="14.7" cy="14.4" r="1.4"/>
+  <path d="M15 9.2 9 14.8"/>
+</svg><span data-i18n="calculators.rational-discount.title">Rational discount</span></h1>
+    <p data-i18n="calculators.rational-discount.description">Enter the value of a title, the discount rate and the time to the due date. See the value today and the discount, simple or compound.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="rational-discount" novalidate>
+      <div class="field">
+        <label for="f-nominalAmount"><span data-i18n="calculators.rational-discount.fields.nominalAmount">Value at due date</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-nominalAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-nominalAmount" data-i18n="calculators.rational-discount.hints.nominalAmount">The value written on the title, paid at the due date.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.rational-discount.units.currency">$</span>
+              <input id="f-nominalAmount" name="nominalAmount" type="text" inputmode="decimal"
+                   data-key="nominalAmount" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="1000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="nominalAmount" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.rational-discount.fields.interestRate">Discount rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-interestRate" data-i18n="calculators.rational-discount.hints.interestRate">The rate of the discount, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="10"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.rational-discount.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="ratePeriod" data-i18n-aria="calculators.rational-discount.fields.interestRate">
+              <option value="year" selected data-i18n="calculators.rational-discount.selects.ratePeriod.year">per year</option>
+              <option value="month" data-i18n="calculators.rational-discount.selects.ratePeriod.month">per month</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-period"><span data-i18n="calculators.rational-discount.fields.period">Time to due date</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-period" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-period" data-i18n="calculators.rational-discount.hints.period">How long until the due date.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-period" name="period" type="text" inputmode="decimal"
+                   data-key="period" data-unit="none" data-required="true" data-min="0" value="2"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="periodUnit" data-i18n-aria="calculators.rational-discount.fields.period">
+              <option value="years" selected data-i18n="calculators.rational-discount.selects.periodUnit.years">years</option>
+              <option value="months" data-i18n="calculators.rational-discount.selects.periodUnit.months">months</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="period" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-discountType"><span data-i18n="calculators.rational-discount.fields.discountType">Discount type</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-discountType" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-discountType" data-i18n="calculators.rational-discount.hints.discountType">Simple grows in a straight line. Compound takes the rate again on the value of each period.</span>
+          </span></label>
+        <select class="select-field" id="f-discountType" data-select="discountType" data-i18n-aria="calculators.rational-discount.fields.discountType">
+              <option value="simple" selected data-i18n="calculators.rational-discount.selects.discountType.simple">Simple</option>
+              <option value="compound" data-i18n="calculators.rational-discount.selects.discountType.compound">Compound</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.rational-discount.outputs.discountedAmount">Paid today</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-discountedAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-discountedAmount" data-i18n="calculators.rational-discount.hints.discountedAmount">What you get today, before the discount.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.rational-discount.units.currency">$</span><span class="out-value" data-out="discountedAmount">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.rational-discount.outputs.discountAmount">Discount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-discountAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-discountAmount" data-i18n="calculators.rational-discount.hints.discountAmount">How much the discount takes from the value.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.rational-discount.units.currency">$</span><span class="out-value" data-out="discountAmount">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.rational-discount.outputs.discountPerNominal">Discount / value</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-rational-discount-discountPerNominal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-rational-discount-discountPerNominal" data-i18n="calculators.rational-discount.hints.discountPerNominal">The part of the value that the discount takes.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="discountPerNominal">—</span><span class="out-unit" data-i18n="calculators.rational-discount.units.percent">%</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>D</var> = <var>N</var> × (1 − 1 / (1 + <var>i</var> × <var>t</var>))</p>
+          <p class="formula-line"><var>D</var> = <var>N</var> × (1 − 1 / (1 + <var>i</var>)<sup><var>t</var></sup>)</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.rational-discount.formula.terms.0">D — discount</li>
+          <li data-i18n="calculators.rational-discount.formula.terms.1">N — value at the due date</li>
+          <li data-i18n="calculators.rational-discount.formula.terms.2">i — rate per period</li>
+          <li data-i18n="calculators.rational-discount.formula.terms.3">t — number of periods</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.rational-discount.notes.0">In the rational discount the rate is taken on the amount paid today. The bank discount takes it on the value at the due date, so the two give different numbers for the same rate.</p>
+        <p data-i18n="calculators.rational-discount.notes.1">Simple grows in a straight line. Compound takes the rate again on the value of each period.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.rational-discount.examples.0">A title of $1,000 is due in 2 years and the rate is 10% per year.</li>
+          <li data-i18n="calculators.rational-discount.examples.1">Simple: D = 1,000 × (1 − 1 / (1 + 0.10 × 2)) = $166.67, so you get $833.33 today.</li>
+          <li data-i18n="calculators.rational-discount.examples.2">Compound: D = 1,000 × (1 − 1 / 1.10²) = $173.55, so you get $826.45 today.</li>
+          <li data-i18n="calculators.rational-discount.examples.3">In the simple case the discount is 166.67 / 1,000 = 16.67% of the value.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/rational-discount.js"></script>
+</body>
+</html>

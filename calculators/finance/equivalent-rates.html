@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.equivalent-rates.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.equivalent-rates.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equivalent rates — Metron</title>
+  <meta name="description" content="Enter one rate and see the same rate per year, per month, per working day and per calendar day.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/equivalent-rates.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.equivalent-rates.title">Equivalent rates</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 6.6v12.4"/>
+  <path d="M8.4 19.8h7.2"/>
+  <path d="M2.8 7.4h18.4"/>
+  <circle cx="12" cy="6.6" r="1.1"/>
+  <path d="M4.3 7.4v1.8M19.7 7.4v1.8"/>
+  <path d="M2.9 9.2h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
+  <path d="M15.9 9.2h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
+</svg><span data-i18n="calculators.equivalent-rates.title">Equivalent rates</span></h1>
+    <p data-i18n="calculators.equivalent-rates.description">Enter one rate and see the same rate per year, per month, per working day and per calendar day.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="equivalent-rates" novalidate>
+      <div class="field">
+        <label for="f-interestRate"><span data-i18n="calculators.equivalent-rates.fields.interestRate">Interest rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-equivalent-rates-interestRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-equivalent-rates-interestRate" data-i18n="calculators.equivalent-rates.hints.interestRate">The rate you know, in percent, in the period you choose next to it.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-interestRate" name="interestRate" type="text" inputmode="decimal"
+                   data-key="interestRate" data-unit="percent" data-required="true" data-min="0" value="12"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.equivalent-rates.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+            <select class="unit-select" data-select="rateBasis" data-i18n-aria="calculators.equivalent-rates.fields.interestRate">
+              <option value="annual" selected data-i18n="calculators.equivalent-rates.selects.rateBasis.annual">per year</option>
+              <option value="monthly" data-i18n="calculators.equivalent-rates.selects.rateBasis.monthly">per month</option>
+              <option value="workingDay" data-i18n="calculators.equivalent-rates.selects.rateBasis.workingDay">per working day</option>
+              <option value="calendarDay" data-i18n="calculators.equivalent-rates.selects.rateBasis.calendarDay">per calendar day</option>
+            </select>
+        </div>
+        <p class="error" data-error-for="interestRate" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.equivalent-rates.outputs.annualRate">Per year</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-equivalent-rates-annualRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-equivalent-rates-annualRate" data-i18n="calculators.equivalent-rates.hints.annualRate">The same rate, written per year.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="annualRate">—</span><span class="out-unit" data-i18n="calculators.equivalent-rates.units.percent">%</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.equivalent-rates.outputs.monthlyRate">Per month</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-equivalent-rates-monthlyRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-equivalent-rates-monthlyRate" data-i18n="calculators.equivalent-rates.hints.monthlyRate">The same rate, written per month.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="monthlyRate">—</span><span class="out-unit" data-i18n="calculators.equivalent-rates.units.percent">%</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.equivalent-rates.outputs.workingDayRate">Per working day (252)</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-equivalent-rates-workingDayRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-equivalent-rates-workingDayRate" data-i18n="calculators.equivalent-rates.hints.workingDayRate">The same rate, written per working day. A working year has 252 days.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="workingDayRate">—</span><span class="out-unit" data-i18n="calculators.equivalent-rates.units.percent">%</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.equivalent-rates.outputs.calendarDayRate">Per calendar day (365)</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-equivalent-rates-calendarDayRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-equivalent-rates-calendarDayRate" data-i18n="calculators.equivalent-rates.hints.calendarDayRate">The same rate, written per calendar day. A calendar year has 365 days.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="calendarDayRate">—</span><span class="out-unit" data-i18n="calculators.equivalent-rates.units.percent">%</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line">(1 + <var>r</var><sub>ano</sub>) = (1 + <var>r</var><sub>mês</sub>)<sup>12</sup> = (1 + <var>r</var><sub>dia</sub>)<sup>365</sup></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.equivalent-rates.formula.terms.0">r — the rate you entered</li>
+          <li data-i18n="calculators.equivalent-rates.formula.terms.1">n — periods in one year: 1, 12, 252 or 365</li>
+          <li data-i18n="calculators.equivalent-rates.formula.terms.2">1 + annual rate — (1 + r) to the power n</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.equivalent-rates.notes.0">Equivalent rates grow the same money in the same time. 1% per month is not 12% per year: it is 12.68% per year.</p>
+        <p data-i18n="calculators.equivalent-rates.notes.1">A working year counts 252 days and a calendar year counts 365 days. A month always counts 1 / 12 of a year.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.equivalent-rates.examples.0">Take 12% per year.</li>
+          <li data-i18n="calculators.equivalent-rates.examples.1">The monthly rate is (1 + 0.12)^(1 / 12) − 1 = 0.9489% per month.</li>
+          <li data-i18n="calculators.equivalent-rates.examples.2">The working-day rate is (1 + 0.12)^(1 / 252) − 1 = 0.0450% per working day.</li>
+          <li data-i18n="calculators.equivalent-rates.examples.3">The calendar-day rate is (1 + 0.12)^(1 / 365) − 1 = 0.0311% per day.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/equivalent-rates.js"></script>
+</body>
+</html>

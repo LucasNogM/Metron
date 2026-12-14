@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.gordon-model.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.gordon-model.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gordon model — Metron</title>
+  <meta name="description" content="Enter the dividend of the next year, the growth of the dividend and the discount rate. See the price that the model gives.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/gordon-model.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a> /
+    <span data-i18n="calculators.gordon-model.title">Gordon model</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="8.2" r="3.6"/>
+  <path d="M5.4 20.4c0-3.7 2.9-6.2 6.6-6.2s6.6 2.5 6.6 6.2"/>
+</svg><span data-i18n="calculators.gordon-model.title">Gordon model</span></h1>
+    <p data-i18n="calculators.gordon-model.description">Enter the dividend of the next year, the growth of the dividend and the discount rate. See the price that the model gives.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="gordon-model" novalidate>
+      <div class="field">
+        <label for="f-dividend"><span data-i18n="calculators.gordon-model.fields.dividend">Dividend of next year</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-gordon-model-dividend" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-gordon-model-dividend" data-i18n="calculators.gordon-model.hints.dividend">The dividend of the next year, for one share.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.gordon-model.units.currency">$</span>
+              <input id="f-dividend" name="dividend" type="text" inputmode="decimal"
+                   data-key="dividend" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="5"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="dividend" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-growthRate"><span data-i18n="calculators.gordon-model.fields.growthRate">Dividend growth</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-gordon-model-growthRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-gordon-model-growthRate" data-i18n="calculators.gordon-model.hints.growthRate">How much the dividend grows each year, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-growthRate" name="growthRate" type="text" inputmode="decimal"
+                   data-key="growthRate" data-unit="percent" data-required="true" data-min="0" value="3"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.gordon-model.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="growthRate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-discountRate"><span data-i18n="calculators.gordon-model.fields.discountRate">Discount rate</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-gordon-model-discountRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-gordon-model-discountRate" data-i18n="calculators.gordon-model.hints.discountRate">The return you ask for the investment, in percent.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-discountRate" name="discountRate" type="text" inputmode="decimal"
+                   data-key="discountRate" data-unit="percent" data-required="true" data-min="0" value="10"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.gordon-model.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="discountRate" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.gordon-model.outputs.price">Price</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-gordon-model-price" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-gordon-model-price" data-i18n="calculators.gordon-model.hints.price">The price the model gives for one share.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.gordon-model.units.currency">$</span><span class="out-value" data-out="price">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>P</var> = <var>D</var> / (<var>r</var> − <var>g</var>)</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.gordon-model.formula.terms.0">P — price</li>
+          <li data-i18n="calculators.gordon-model.formula.terms.1">D — dividend of the next year</li>
+          <li data-i18n="calculators.gordon-model.formula.terms.2">r — discount rate</li>
+          <li data-i18n="calculators.gordon-model.formula.terms.3">g — growth of the dividend</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.gordon-model.notes.0">The model assumes the dividend grows at the same rate forever. It only works when the discount rate is bigger than the growth rate.</p>
+        <p data-i18n="calculators.gordon-model.notes.1">When the discount rate is not bigger than the growth, the price has no end. The result then shows a dash.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.gordon-model.examples.0">A share pays a dividend of $5 next year. The dividend grows 3% per year and you ask 10% per year.</li>
+          <li data-i18n="calculators.gordon-model.examples.1">The price is 5 / (0.10 − 0.03) = 5 / 0.07 = $71.43.</li>
+          <li data-i18n="calculators.gordon-model.examples.2">If you ask only 8%, the price is 5 / 0.05 = $100.00. A smaller discount rate gives a bigger price.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/gordon-model.js"></script>
+</body>
+</html>

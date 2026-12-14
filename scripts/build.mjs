@@ -60,7 +60,10 @@ for (const lang of site.langs) {
     }
     for (const key of ["title", "description", "summary"]) need(c[key], `${lang}: ${calc.slug}.${key}`);
     for (const field of calc.fields) need(c.fields?.[field.key], `${lang}: ${calc.slug}.fields.${field.key}`);
-    for (const field of calc.fields) need(c.units?.[field.unit] !== undefined, `${lang}: ${calc.slug}.units.${field.unit}`);
+    for (const field of calc.fields) {
+      if (field.type === "select") continue;
+      need(c.units?.[field.unit] !== undefined, `${lang}: ${calc.slug}.units.${field.unit}`);
+    }
     for (const field of calc.fields) {
       if (!field.select) continue;
       need(c.selects?.[field.select.key], `${lang}: ${calc.slug}.selects.${field.select.key}`);
@@ -243,9 +246,30 @@ function hintMarkup(calc, key) {
           </span>`;
 }
 
+function selectOptions(calc, s) {
+  const c = t0.calculators[calc.slug];
+  return s.options
+    .map((option) => {
+      const chosen = option === s.default ? " selected" : "";
+      return `              <option value="${option}"${chosen} data-i18n="calculators.${calc.slug}.selects.${s.key}.${option}">${esc(c.selects[s.key][option])}</option>`;
+    })
+    .join("\n");
+}
+
 function fieldMarkup(calc, field) {
   const c = t0.calculators[calc.slug];
   const id = `f-${field.key}`;
+
+  // Some fields are a choice only, with no number: the discount type, the loan system.
+  if (field.type === "select") {
+    const s = field.select;
+    return `      <div class="field" data-select-only="true">
+        <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${hintMarkup(calc, field.key)}</label>
+        <select class="select-field" id="${id}" data-select="${s.key}" data-i18n-aria="calculators.${calc.slug}.fields.${field.key}">
+${selectOptions(calc, s)}
+        </select>
+      </div>`;
+  }
   const optional = field.required
     ? ""
     : `<span class="optional" data-i18n="ui.optional">${esc(t0.ui.optional)}</span>`;
@@ -282,15 +306,9 @@ function fieldMarkup(calc, field) {
   let select = "";
   if (field.select) {
     const s = field.select;
-    const options = s.options
-      .map((option) => {
-        const chosen = option === s.default ? " selected" : "";
-        return `              <option value="${option}"${chosen} data-i18n="calculators.${calc.slug}.selects.${s.key}.${option}">${esc(c.selects[s.key][option])}</option>`;
-      })
-      .join("\n");
     select = `
             <select class="unit-select" data-select="${s.key}" data-i18n-aria="calculators.${calc.slug}.fields.${field.key}">
-${options}
+${selectOptions(calc, s)}
             </select>`;
   }
 

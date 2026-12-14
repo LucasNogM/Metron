@@ -2182,7 +2182,8 @@
         "cltNet": "CLT net",
         "pjNet": "PJ net",
         "difference": "PJ net − CLT net − Benefits",
-        "cltBenefits": "CLT benefits per month"
+        "cltBenefits": "CLT benefits per month",
+        "breakEvenRevenue": "PJ revenue at break-even point"
       },
       "hints": {
         "cltSalary": "The salary before the INSS and the income tax.",
@@ -2194,7 +2195,8 @@
         "cltNet": "The salary after the INSS and the income tax.",
         "pjNet": "The revenue after the tax.",
         "difference": "The PJ net minus the CLT net and minus the CLT benefits for one month. A positive number means PJ pays more. A negative number, with the minus sign in front, means CLT, with the benefits, pays more.",
-        "cltBenefits": "The 13th salary for one month, the vacation for one month with its third, the FGTS for one month, plus the health plan, the meal voucher and the transport voucher."
+        "cltBenefits": "The 13th salary for one month, the vacation for one month with its third, the FGTS for one month, plus the health plan, the meal voucher and the transport voucher.",
+        "breakEvenRevenue": "The PJ revenue that leaves the difference at zero. At that value both sides pay the same. If the tax is 100% or more, there is no break-even."
       },
       "formula": {
         "terms": [
@@ -2203,7 +2205,8 @@
           "IR — the income tax",
           "receita — the money of the PJ",
           "imposto — the tax on the revenue",
-          "benefícios — the CLT benefits listed below"
+          "benefícios — the CLT benefits listed below",
+          "receita de equilíbrio — the PJ revenue that leaves the difference at zero"
         ]
       },
       "notes": [
@@ -2216,7 +2219,8 @@
       "examples": [
         "CLT salary of R$ 8,000: the INSS is R$ 921.51, the income tax is R$ 1,037.85 and the net is R$ 6,040.63.",
         "PJ revenue of R$ 8,000 with 6% of tax: 8,000 − 480 = R$ 7,520.00.",
-        "The difference is 7,520.00 − 6,040.63 − 2,195.56 = R$ −716.19. It is negative, so CLT, with the 13th salary, vacation and FGTS for one month, pays more."
+        "The difference is 7,520.00 − 6,040.63 − 2,195.56 = R$ −716.19. It is negative, so CLT, with the 13th salary, vacation and FGTS for one month, pays more.",
+        "To make the difference zero, the PJ revenue must reach (6,040.63 + 2,195.56) / 0.94 = R$ 8,761.87."
       ]
     },
     "overtime": {

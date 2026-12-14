@@ -200,6 +200,13 @@
           </span></dt>
         <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="cltBenefits">—</span></dd>
       </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pj-vs-clt.outputs.breakEvenRevenue">PJ revenue at break-even point</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-breakEvenRevenue" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-breakEvenRevenue" data-i18n="calculators.pj-vs-clt.hints.breakEvenRevenue">The PJ revenue that leaves the difference at zero. At that value both sides pay the same. If the tax is 100% or more, there is no break-even.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="breakEvenRevenue">—</span></dd>
+      </div>
       </dl>
     </aside>
   </div>
@@ -260,6 +267,7 @@
           <p class="formula-line"><var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var></p>
           <p class="formula-line"><var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var></p>
           <p class="formula-line"><var>diferença</var> = <var>líquido<sub>PJ</sub></var> − <var>líquido<sub>CLT</sub></var> − <var>benefícios</var></p>
+          <p class="formula-line"><var>receita de equilíbrio</var> = (<var>líquido<sub>CLT</sub></var> + <var>benefícios</var>) / (1 − <var>imposto</var>)</p>
         </div>
         <ul class="formula-terms">
           <li data-i18n="calculators.pj-vs-clt.formula.terms.0">bruto — the CLT salary</li>
@@ -268,6 +276,7 @@
           <li data-i18n="calculators.pj-vs-clt.formula.terms.3">receita — the money of the PJ</li>
           <li data-i18n="calculators.pj-vs-clt.formula.terms.4">imposto — the tax on the revenue</li>
           <li data-i18n="calculators.pj-vs-clt.formula.terms.5">benefícios — the CLT benefits listed below</li>
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.6">receita de equilíbrio — the PJ revenue that leaves the difference at zero</li>
         </ul>
       </div>
         <p data-i18n="calculators.pj-vs-clt.notes.0">The CLT side uses the INSS and the income tax tables of 2026.</p>
@@ -283,6 +292,7 @@
           <li data-i18n="calculators.pj-vs-clt.examples.0">CLT salary of R$ 8,000: the INSS is R$ 921.51, the income tax is R$ 1,037.85 and the net is R$ 6,040.63.</li>
           <li data-i18n="calculators.pj-vs-clt.examples.1">PJ revenue of R$ 8,000 with 6% of tax: 8,000 − 480 = R$ 7,520.00.</li>
           <li data-i18n="calculators.pj-vs-clt.examples.2">The difference is 7,520.00 − 6,040.63 − 2,195.56 = R$ −716.19. It is negative, so CLT, with the 13th salary, vacation and FGTS for one month, pays more.</li>
+          <li data-i18n="calculators.pj-vs-clt.examples.3">To make the difference zero, the PJ revenue must reach (6,040.63 + 2,195.56) / 0.94 = R$ 8,761.87.</li>
         </ol>
       </div>
     </div>

@@ -177,6 +177,9 @@ near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, healthPlan: 400, me
 {
   const withBenefits = pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 });
   near(withBenefits.difference, withBenefits.pjNet - withBenefits.cltNet - withBenefits.cltBenefits, 1e-9, "PJ vs CLT main result includes benefits");
+  const equilibrium = pjVsClt({ cltSalary: 8000, pjRevenue: 8000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 });
+  near(equilibrium.breakEvenRevenue, (equilibrium.cltNet + equilibrium.cltBenefits) / 0.94, 1e-9, "PJ vs CLT break-even revenue");
+  near(pjVsClt({ cltSalary: 8000, pjRevenue: equilibrium.breakEvenRevenue, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 }).difference, 0, 0.01, "PJ vs CLT break-even difference is zero");
 }
 
 near(paint({ wallWidth: 4, wallHeight: 2.8, coats: 2, coverage: 10 }).area, 11.2, 1e-9, "paint area");

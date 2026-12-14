@@ -1935,7 +1935,8 @@
         "cltNet": "Neto CLT",
         "pjNet": "Neto PJ",
         "difference": "Neto PJ − Neto CLT − Beneficios",
-        "cltBenefits": "Beneficios CLT por mes"
+        "cltBenefits": "Beneficios CLT por mes",
+        "breakEvenRevenue": "Facturación PJ de equilibrio"
       },
       "hints": {
         "cltSalary": "El salario antes del INSS y del impuesto de renta.",
@@ -1947,7 +1948,8 @@
         "cltNet": "El salario después del INSS y del impuesto de renta.",
         "pjNet": "La facturación después del impuesto.",
         "difference": "El neto PJ menos el neto CLT y menos los beneficios CLT de un mes. Un número positivo significa que el PJ paga más. Un número negativo, con el signo menos delante, significa que el CLT, con los beneficios, paga más.",
-        "cltBenefits": "El 13º sueldo de un mes, las vacaciones de un mes con su tercio, el FGTS de un mes, más el plan de salud, el vale de alimentación/comida y el vale de transporte."
+        "cltBenefits": "El 13º sueldo de un mes, las vacaciones de un mes con su tercio, el FGTS de un mes, más el plan de salud, el vale de alimentación/comida y el vale de transporte.",
+        "breakEvenRevenue": "La facturación PJ que deja la diferencia en cero. En ese valor los dos lados pagan lo mismo. Si el impuesto es del 100 % o más, no hay equilibrio."
       },
       "formula": {
         "terms": [
@@ -1956,7 +1958,8 @@
           "IR — el impuesto de renta",
           "receita — el dinero del PJ",
           "imposto — el impuesto sobre la facturación",
-          "beneficios — los beneficios CLT enumerados abajo"
+          "beneficios — los beneficios CLT enumerados abajo",
+          "receita de equilíbrio — la facturación PJ que deja la diferencia en cero"
         ]
       },
       "notes": [
@@ -1969,7 +1972,8 @@
       "examples": [
         "Salario CLT de R$ 8.000: el INSS es R$ 921,51, el impuesto es R$ 1.037,85 y el neto es R$ 6.040,63.",
         "Facturación PJ de R$ 8.000 con 6% de impuesto: 8.000 − 480 = R$ 7.520,00.",
-        "La diferencia es 7.520,00 − 6.040,63 − 2.195,56 = R$ −716,19. Es negativa, así que el CLT, con el 13º sueldo, las vacaciones y el FGTS de un mes, paga más."
+        "La diferencia es 7.520,00 − 6.040,63 − 2.195,56 = R$ −716,19. Es negativa, así que el CLT, con el 13º sueldo, las vacaciones y el FGTS de un mes, paga más.",
+        "Para dejar la diferencia en cero, la facturación PJ debe llegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,87."
       ]
     },
     "overtime": {

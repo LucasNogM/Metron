@@ -870,14 +870,16 @@
         "lines": [
           "<var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var>",
           "<var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var>",
-          "<var>diferença</var> = <var>líquido<sub>PJ</sub></var> − <var>líquido<sub>CLT</sub></var> − <var>benefícios</var>"
+          "<var>diferença</var> = <var>líquido<sub>PJ</sub></var> − <var>líquido<sub>CLT</sub></var> − <var>benefícios</var>",
+          "<var>receita de equilíbrio</var> = (<var>líquido<sub>CLT</sub></var> + <var>benefícios</var>) / (1 − <var>imposto</var>)"
         ]
       },
       "outputs": [
         { "key": "cltNet", "unit": "currency" },
         { "key": "pjNet", "unit": "currency" },
         { "key": "difference", "unit": "currency", "emphasis": true },
-        { "key": "cltBenefits", "unit": "currency" }
+        { "key": "cltBenefits", "unit": "currency" },
+        { "key": "breakEvenRevenue", "unit": "currency" }
       ]
     },
     {

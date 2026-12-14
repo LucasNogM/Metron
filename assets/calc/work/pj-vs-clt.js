@@ -22,11 +22,18 @@ export function compute({ cltSalary, pjRevenue, taxRate, healthPlan, mealVoucher
   // The CLT total adds the benefits to the net. It is the value for one month.
   const cltTotal = cltNet + cltBenefits;
 
+  // Break-even revenue: the PJ revenue that makes the difference zero.
+  // PJ net must equal cltTotal, so revenue = cltTotal / (1 − tax rate).
+  // A tax rate of 100% or more divides by zero or less, so the break-even is not defined.
+  const keepRate = 1 - (taxRate || 0) / 100;
+  const breakEvenRevenue = keepRate > 0 ? cltTotal / keepRate : null;
+
   return {
     cltNet,
     pjNet,
     difference: pjNet - cltTotal,
-    cltBenefits
+    cltBenefits,
+    breakEvenRevenue
   };
 }
 

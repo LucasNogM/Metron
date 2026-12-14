@@ -19,7 +19,7 @@
       "slug": "compound-interest",
       "group": "finance",
       "order": 1,
-      "icon": "compound-interest.svg",
+      "icon": "finance/compound-interest.svg",
       "fields": [
         {
           "key": "principal",
@@ -76,7 +76,7 @@
       "slug": "simple-interest",
       "group": "finance",
       "order": 2,
-      "icon": "simple-interest.svg",
+      "icon": "finance/simple-interest.svg",
       "fields": [
         { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
@@ -94,7 +94,7 @@
       "slug": "continuous-interest",
       "group": "finance",
       "order": 3,
-      "icon": "continuous-interest.svg",
+      "icon": "finance/continuous-interest.svg",
       "fields": [
         { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
@@ -112,7 +112,7 @@
       "slug": "equivalent-rates",
       "group": "finance",
       "order": 4,
-      "icon": "equivalent-rates.svg",
+      "icon": "finance/equivalent-rates.svg",
       "fields": [
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "rateBasis", "default": "annual", "options": ["annual", "monthly", "workingDay", "calendarDay"] } }
       ],
@@ -128,7 +128,7 @@
       "slug": "growth-rate",
       "group": "finance",
       "order": 5,
-      "icon": "growth-rate.svg",
+      "icon": "finance/growth-rate.svg",
       "fields": [
         { "key": "initialAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
         { "key": "finalAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1500, "required": true },
@@ -144,7 +144,7 @@
       "slug": "bank-discount",
       "group": "finance",
       "order": 6,
-      "icon": "bank-discount.svg",
+      "icon": "finance/bank-discount.svg",
       "fields": [
         { "key": "nominalAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
@@ -162,7 +162,7 @@
       "slug": "rational-discount",
       "group": "finance",
       "order": 7,
-      "icon": "rational-discount.svg",
+      "icon": "finance/rational-discount.svg",
       "fields": [
         { "key": "nominalAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 10, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
@@ -180,7 +180,7 @@
       "slug": "loan-simulator",
       "group": "finance",
       "order": 8,
-      "icon": "loan-simulator.svg",
+      "icon": "finance/loan-simulator.svg",
       "fields": [
         { "key": "loanAmount", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 100000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 12, "required": true, "select": { "key": "ratePeriod", "default": "year", "options": ["year", "month"] } },
@@ -199,7 +199,7 @@
       "slug": "gordon-model",
       "group": "finance",
       "order": 9,
-      "icon": "gordon-model.svg",
+      "icon": "finance/gordon-model.svg",
       "fields": [
         { "key": "dividend", "type": "number", "unit": "currency", "min": 0, "step": 0.5, "default": 5, "required": true },
         { "key": "growthRate", "type": "number", "unit": "percent", "min": 0, "step": 0.5, "default": 3, "required": true },
@@ -212,7 +212,7 @@
       "slug": "wealth-with-deposits",
       "group": "finance",
       "order": 10,
-      "icon": "wealth-with-deposits.svg",
+      "icon": "finance/wealth-with-deposits.svg",
       "fields": [
         { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": true },
         { "key": "contribution", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": true },
@@ -231,7 +231,7 @@
       "slug": "wealth-for-monthly-income",
       "group": "finance",
       "order": 11,
-      "icon": "wealth-for-monthly-income.svg",
+      "icon": "finance/wealth-for-monthly-income.svg",
       "fields": [
         { "key": "monthlyAmount", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.25, "default": 1, "required": true },
@@ -244,7 +244,7 @@
       "slug": "monthly-income-from-wealth",
       "group": "finance",
       "order": 12,
-      "icon": "monthly-income-from-wealth.svg",
+      "icon": "finance/monthly-income-from-wealth.svg",
       "fields": [
         { "key": "wealth", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 500000, "required": true },
         { "key": "interestRate", "type": "number", "unit": "percent", "min": 0, "step": 0.25, "default": 1, "required": true },
@@ -257,7 +257,7 @@
       "slug": "fixed-income-tax",
       "group": "finance",
       "order": 13,
-      "icon": "fixed-income-tax.svg",
+      "icon": "finance/fixed-income-tax.svg",
       "country": "br",
       "fields": [
         { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": true },
@@ -276,7 +276,7 @@
       "slug": "fixed-income-simulator",
       "group": "finance",
       "order": 14,
-      "icon": "fixed-income-simulator.svg",
+      "icon": "finance/fixed-income-simulator.svg",
       "country": "br",
       "fields": [
         { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": true },
@@ -296,7 +296,7 @@
       "slug": "time-to-wealth",
       "group": "finance",
       "order": 15,
-      "icon": "time-to-wealth.svg",
+      "icon": "finance/time-to-wealth.svg",
       "fields": [
         { "key": "principal", "type": "number", "unit": "currency", "min": 0, "step": 1000, "default": 10000, "required": false },
         { "key": "contribution", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 1000, "required": false },
@@ -313,7 +313,7 @@
       "slug": "cash-vs-installments",
       "group": "finance",
       "order": 16,
-      "icon": "cash-vs-installments.svg",
+      "icon": "finance/cash-vs-installments.svg",
       "fields": [
         { "key": "cashPrice", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 9000, "required": true },
         { "key": "installmentTotal", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 10000, "required": true },
@@ -330,7 +330,7 @@
       "slug": "days-between-dates",
       "group": "calendar",
       "order": 1,
-      "icon": "days-between-dates.svg",
+      "icon": "calendar/days-between-dates.svg",
       "fields": [
         { "key": "startDate", "type": "date", "unit": "none", "default": "2026-01-01", "required": true },
         { "key": "endDate", "type": "date", "unit": "none", "default": "2026-12-31", "required": true }
@@ -346,7 +346,7 @@
       "slug": "age",
       "group": "calendar",
       "order": 2,
-      "icon": "age.svg",
+      "icon": "calendar/age.svg",
       "fields": [
         { "key": "birthDate", "type": "date", "unit": "none", "default": "1990-06-15", "required": true }
       ],
@@ -362,7 +362,7 @@
       "slug": "weekday",
       "group": "calendar",
       "order": 3,
-      "icon": "weekday.svg",
+      "icon": "calendar/weekday.svg",
       "fields": [
         { "key": "date", "type": "date", "unit": "none", "default": "2026-12-25", "required": true }
       ],
@@ -373,7 +373,7 @@
       "slug": "moon-phase",
       "group": "calendar",
       "order": 4,
-      "icon": "moon-phase.svg",
+      "icon": "calendar/moon-phase.svg",
       "fields": [
         { "key": "date", "type": "date", "unit": "none", "default": "2026-12-24", "required": true }
       ],
@@ -393,7 +393,7 @@
       "slug": "calendar-conversion",
       "group": "calendar",
       "order": 5,
-      "icon": "calendar-conversion.svg",
+      "icon": "calendar/calendar-conversion.svg",
       "fields": [
         { "key": "date", "type": "date", "unit": "none", "default": "2026-12-14", "required": true },
         { "key": "fromCalendar", "type": "select", "select": { "key": "fromCalendar", "default": "gregorian", "options": ["gregorian", "julian"] } }
@@ -412,7 +412,7 @@
       "slug": "distance-coordinates",
       "group": "geography",
       "order": 1,
-      "icon": "distance-coordinates.svg",
+      "icon": "geography/distance-coordinates.svg",
       "fields": [
         { "key": "latitude1", "type": "number", "unit": "degree", "min": -90, "max": 90, "step": 0.5, "default": -23.55, "required": true },
         { "key": "longitude1", "type": "number", "unit": "degree", "min": -180, "max": 180, "step": 0.5, "default": -46.63, "required": true },
@@ -429,7 +429,7 @@
       "slug": "coordinates-conversion",
       "group": "geography",
       "order": 2,
-      "icon": "coordinates-conversion.svg",
+      "icon": "geography/coordinates-conversion.svg",
       "fields": [
         { "key": "latitude", "type": "number", "unit": "degree", "min": -90, "max": 90, "step": 0.5, "default": -23.55, "required": true },
         { "key": "longitude", "type": "number", "unit": "degree", "min": -180, "max": 180, "step": 0.5, "default": -46.63, "required": true }
@@ -449,7 +449,7 @@
       "slug": "time-zone",
       "group": "geography",
       "order": 3,
-      "icon": "time-zone.svg",
+      "icon": "geography/time-zone.svg",
       "fields": [
         { "key": "hours", "type": "number", "unit": "hour", "min": 0, "max": 23, "step": 1, "default": 14, "required": true },
         { "key": "minutes", "type": "number", "unit": "minute", "min": 0, "max": 59, "step": 5, "default": 30, "required": true },
@@ -466,7 +466,7 @@
       "slug": "factorial",
       "group": "math",
       "order": 1,
-      "icon": "factorial.svg",
+      "icon": "math/factorial.svg",
       "fields": [
         { "key": "number", "type": "number", "unit": "none", "min": 0, "max": 25, "step": 1, "default": 5, "required": true }
       ],
@@ -480,7 +480,7 @@
       "slug": "combinations",
       "group": "math",
       "order": 2,
-      "icon": "combinations.svg",
+      "icon": "math/combinations.svg",
       "fields": [
         { "key": "total", "type": "number", "unit": "none", "min": 0, "max": 100, "step": 1, "default": 10, "required": true },
         { "key": "choose", "type": "number", "unit": "none", "min": 0, "max": 100, "step": 1, "default": 3, "required": true },
@@ -493,7 +493,7 @@
       "slug": "permutations",
       "group": "math",
       "order": 3,
-      "icon": "permutations.svg",
+      "icon": "math/permutations.svg",
       "fields": [
         { "key": "total", "type": "number", "unit": "none", "min": 0, "max": 20, "step": 1, "default": 5, "required": true },
         { "key": "choose", "type": "number", "unit": "none", "min": 0, "max": 20, "step": 1, "default": 2, "required": true },
@@ -507,7 +507,7 @@
       "slug": "thirteenth-salary",
       "group": "work",
       "order": 1,
-      "icon": "thirteenth-salary.svg",
+      "icon": "work/thirteenth-salary.svg",
       "country": "br",
       "fields": [
         { "key": "monthlySalary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true },
@@ -524,7 +524,7 @@
       "slug": "fgts",
       "group": "work",
       "order": 2,
-      "icon": "fgts.svg",
+      "icon": "work/fgts.svg",
       "country": "br",
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true },
@@ -547,7 +547,7 @@
       "slug": "inss",
       "group": "work",
       "order": 3,
-      "icon": "inss.svg",
+      "icon": "work/inss.svg",
       "country": "br",
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true }
@@ -562,7 +562,7 @@
       "slug": "income-tax",
       "group": "work",
       "order": 4,
-      "icon": "income-tax.svg",
+      "icon": "work/income-tax.svg",
       "country": "br",
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true }
@@ -577,7 +577,7 @@
       "slug": "net-salary",
       "group": "work",
       "order": 5,
-      "icon": "net-salary.svg",
+      "icon": "work/net-salary.svg",
       "country": "br",
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true }
@@ -593,7 +593,7 @@
       "slug": "length",
       "group": "units",
       "order": 1,
-      "icon": "length.svg",
+      "icon": "units/length.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 100, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "centimeter", "options": ["millimeter", "centimeter", "meter", "kilometer", "inch", "foot", "mile"] } }
@@ -611,7 +611,7 @@
       "slug": "angle",
       "group": "units",
       "order": 2,
-      "icon": "angle.svg",
+      "icon": "units/angle.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 15, "default": 90, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "degree", "options": ["degree", "radian", "gradian", "arcMinute", "arcSecond"] } }
@@ -629,7 +629,7 @@
       "slug": "area",
       "group": "units",
       "order": 3,
-      "icon": "area.svg",
+      "icon": "units/area.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "hectare", "options": ["squareMeter", "squareKilometer", "hectare", "squareFoot", "acre"] } }
@@ -647,7 +647,7 @@
       "slug": "cooking",
       "group": "units",
       "order": 4,
-      "icon": "cooking.svg",
+      "icon": "units/cooking.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 10, "default": 200, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "milliliter", "options": ["milliliter", "liter", "tablespoon", "teaspoon", "cup"] } }
@@ -665,7 +665,7 @@
       "slug": "energy",
       "group": "units",
       "order": 5,
-      "icon": "energy.svg",
+      "icon": "units/energy.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "kilocalorie", "options": ["joule", "kilojoule", "calorie", "kilocalorie", "wattHour", "kilowattHour", "btu"] } }
@@ -683,7 +683,7 @@
       "slug": "mass",
       "group": "units",
       "order": 6,
-      "icon": "mass.svg",
+      "icon": "units/mass.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "kilogram", "options": ["kilogram", "gram", "milligram", "tonne", "pound", "ounce"] } }
@@ -701,7 +701,7 @@
       "slug": "pressure",
       "group": "units",
       "order": 7,
-      "icon": "pressure.svg",
+      "icon": "units/pressure.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "atmosphere", "options": ["pascal", "bar", "atmosphere", "psi", "torr"] } }
@@ -719,7 +719,7 @@
       "slug": "temperature",
       "group": "units",
       "order": 8,
-      "icon": "temperature.svg",
+      "icon": "units/temperature.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": -500, "step": 1, "default": 25, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "celsius", "options": ["celsius", "fahrenheit", "kelvin"] } }
@@ -740,7 +740,7 @@
       "slug": "time",
       "group": "units",
       "order": 9,
-      "icon": "time.svg",
+      "icon": "units/time.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "hour", "options": ["second", "minute", "hour", "day", "week"] } }
@@ -758,7 +758,7 @@
       "slug": "speed",
       "group": "units",
       "order": 10,
-      "icon": "speed.svg",
+      "icon": "units/speed.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 10, "default": 100, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "kilometerPerHour", "options": ["kilometerPerHour", "meterPerSecond", "milePerHour", "knot"] } }
@@ -775,7 +775,7 @@
       "slug": "volume",
       "group": "units",
       "order": 11,
-      "icon": "volume.svg",
+      "icon": "units/volume.svg",
       "fields": [
         { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
         { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "liter", "options": ["liter", "milliliter", "cubicMeter", "usGallon", "imperialGallon"] } }
@@ -793,7 +793,7 @@
       "slug": "body-mass-index",
       "group": "utilities",
       "order": 1,
-      "icon": "body-mass-index.svg",
+      "icon": "utilities/body-mass-index.svg",
       "fields": [
         { "key": "weight", "type": "number", "unit": "kilogram", "min": 1, "step": 1, "default": 70, "required": true },
         { "key": "height", "type": "number", "unit": "centimeter", "min": 30, "step": 1, "default": 175, "required": true }
@@ -809,7 +809,7 @@
       "slug": "alcohol-or-gasoline",
       "group": "utilities",
       "order": 2,
-      "icon": "alcohol-or-gasoline.svg",
+      "icon": "utilities/alcohol-or-gasoline.svg",
       "country": "br",
       "fields": [
         { "key": "alcoholPrice", "type": "number", "unit": "currency", "min": 0, "step": 0.1, "default": 4.29, "required": true },
@@ -825,7 +825,7 @@
       "slug": "basal-metabolic-rate",
       "group": "utilities",
       "order": 3,
-      "icon": "basal-metabolic-rate.svg",
+      "icon": "utilities/basal-metabolic-rate.svg",
       "fields": [
         { "key": "weight", "type": "number", "unit": "kilogram", "min": 1, "step": 1, "default": 70, "required": true },
         { "key": "height", "type": "number", "unit": "centimeter", "min": 30, "step": 1, "default": 175, "required": true },

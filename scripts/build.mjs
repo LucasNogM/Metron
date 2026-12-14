@@ -461,7 +461,7 @@ ${footer}
 <script type="application/json" id="messages">${messages}</script>
 <script type="module" src="${assetPrefix}assets/shared/i18n.js"></script>
 <script type="module" src="${assetPrefix}assets/shared/tooltip.js"></script>
-<script type="module" src="${assetPrefix}assets/calc/${calc.slug}.js"></script>
+<script type="module" src="${assetPrefix}assets/calc/${calc.group}/${calc.slug}.js"></script>
 </body>
 </html>
 `;

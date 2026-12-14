@@ -174,6 +174,10 @@ near(vacation({ monthlySalary: 3000, days: 15 }).third, 500, 1e-9, "vacation thi
 near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6 }).cltNet, 5000 - inssOn(5000), 0.001, "PJ vs CLT net of 5000");
 near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6 }).pjNet, 4700, 1e-9, "PJ net of 5000");
 near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 }).cltBenefits, 5000 / 12 + 5000 / 9 + 400 + 1200, 1e-9, "CLT benefits with benefits");
+{
+  const withBenefits = pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 });
+  near(withBenefits.difference, withBenefits.pjNet - withBenefits.cltNet - withBenefits.cltBenefits, 1e-9, "PJ vs CLT main result includes benefits");
+}
 
 near(paint({ wallWidth: 4, wallHeight: 2.8, coats: 2, coverage: 10 }).area, 11.2, 1e-9, "paint area");
 near(paint({ wallWidth: 4, wallHeight: 2.8, coats: 2, coverage: 10 }).cans, 1, 0, "paint cans");

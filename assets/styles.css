@@ -326,11 +326,15 @@ a:hover {
   color: var(--accent);
 }
 
-/* Next to the title, a smaller round flag for the calculators of one country. */
+/* Next to the title, a round flag as tall as the capital letters of the title. */
 .calc-head h1 .flag {
-  width: 22px;
-  height: 22px;
+  width: 0.74em;
+  height: 0.74em;
   margin-left: 2px;
+  align-self: center;
+  flex: none;
+  /* The circle has no descender, so lift it to the middle of the capital letters. */
+  transform: translateY(0.02em);
 }
 
 .calc-head h1 .flag svg {

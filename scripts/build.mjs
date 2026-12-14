@@ -3,7 +3,7 @@
    assets/calculators.json and assets/i18n/*.json. Text is written in English;
    assets/shared/i18n.js swaps it at runtime.
    Run: node scripts/build.mjs */
-import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -26,6 +26,25 @@ const cssVersion = createHash("sha256")
   .update(await readFile(path.join(root, "assets/styles.css")))
   .digest("hex")
   .slice(0, 10);
+
+// The same problem hits the calculator scripts: a fresh page with an old cached
+// script leaves new outputs blank ("—"). The script tag gets a hash of every
+// JavaScript file, so any change to the code changes the address.
+async function jsFiles(dir) {
+  const files = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await jsFiles(full)));
+    else if (entry.isFile() && entry.name.endsWith(".js")) files.push(full);
+  }
+  return files.sort();
+}
+
+const jsHash = createHash("sha256");
+for (const file of [...(await jsFiles(path.join(root, "assets/calc"))), ...(await jsFiles(path.join(root, "assets/shared")))]) {
+  jsHash.update(await readFile(file));
+}
+const jsVersion = jsHash.digest("hex").slice(0, 10);
 
 /* ---------- checks ---------- */
 
@@ -556,7 +575,7 @@ ${footer}
 <script type="module" src="${assetPrefix}assets/shared/i18n.js"></script>
 <script type="module" src="${assetPrefix}assets/shared/nav-scroll.js"></script>
 <script type="module" src="${assetPrefix}assets/shared/tooltip.js"></script>
-<script type="module" src="${assetPrefix}assets/calc/${calc.group}/${calc.slug}.js"></script>
+<script type="module" src="${assetPrefix}assets/calc/${calc.group}/${calc.slug}.js?v=${jsVersion}"></script>
 </body>
 </html>
 `;

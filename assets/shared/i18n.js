@@ -26,7 +26,9 @@ export function translate(key) {
 async function fetchDict(lang) {
   if (cache.has(lang)) return cache.get(lang);
   const url = new URL(`../i18n/${lang}.json`, import.meta.url);
-  const response = await fetch(url);
+  // Revalidate on every load. A cached old dictionary leaves new labels in
+  // English. The in-page cache above still avoids a second download.
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`Cannot load ${url.pathname}`);
   const dict = await response.json();
   cache.set(lang, dict);

@@ -1975,7 +1975,7 @@
         "Salário CLT de R$ 8.000: o INSS é R$ 921,51, o imposto é R$ 1.037,85 e o líquido é R$ 6.040,63.",
         "Faturamento PJ de R$ 8.000 com 6% de imposto: 8.000 − 480 = R$ 7.520,00.",
         "A diferença é 7.520,00 − 6.040,63 − 2.195,56 = R$ −716,19. É negativa, então o CLT, com 13º, férias e FGTS proporcionais de um mês, paga mais.",
-        "Para zerar a diferença, o faturamento PJ precisa chegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,87."
+        "Para zerar a diferença, o faturamento PJ precisa chegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,90."
       ]
     },
     "overtime": {

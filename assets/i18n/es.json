@@ -1973,7 +1973,7 @@
         "Salario CLT de R$ 8.000: el INSS es R$ 921,51, el impuesto es R$ 1.037,85 y el neto es R$ 6.040,63.",
         "Facturación PJ de R$ 8.000 con 6% de impuesto: 8.000 − 480 = R$ 7.520,00.",
         "La diferencia es 7.520,00 − 6.040,63 − 2.195,56 = R$ −716,19. Es negativa, así que el CLT, con el 13º sueldo, las vacaciones y el FGTS de un mes, paga más.",
-        "Para dejar la diferencia en cero, la facturación PJ debe llegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,87."
+        "Para dejar la diferencia en cero, la facturación PJ debe llegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,90."
       ]
     },
     "overtime": {

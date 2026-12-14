@@ -560,7 +560,18 @@ a:hover {
   gap: 7px;
   margin-bottom: 6px;
   font-size: 0.86rem;
+  line-height: 1.35;
   color: var(--text-2);
+}
+
+/* Fields side by side share one row. A long label may wrap to two lines,
+   so reserve two lines for every label. The boxes below start at the
+   same height. One line: two rows of 0.86rem at 1.35 line height.
+   Two lines: double that height. */
+@media (min-width: 781px) {
+  .field label {
+    min-height: calc(0.86rem * 1.35 * 2 + 1px);
+  }
 }
 
 .field .optional {

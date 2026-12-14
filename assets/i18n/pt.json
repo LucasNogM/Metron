@@ -1936,7 +1936,7 @@
       "outputs": {
         "cltNet": "Líquido CLT",
         "pjNet": "Líquido PJ",
-        "difference": "Diferença",
+        "difference": "Líquido PJ − Líquido CLT",
         "cltBenefits": "Benefícios CLT por mês"
       },
       "hints": {
@@ -1948,7 +1948,7 @@
         "transportVoucher": "O vale-transporte em um mês. Deixe zero se o cargo não tem vale.",
         "cltNet": "O salário depois do INSS e do imposto de renda.",
         "pjNet": "O faturamento depois do imposto.",
-        "difference": "O líquido PJ menos o líquido CLT. Um número positivo significa que o PJ paga mais.",
+        "difference": "O líquido PJ menos o líquido CLT. Um número positivo significa que o PJ paga mais. Um número negativo, com o sinal de menos na frente, significa que o CLT paga mais.",
         "cltBenefits": "O 13º, as férias e o FGTS por mês, mais o plano de saúde, o vale-alimentação/refeição e o vale-transporte."
       },
       "formula": {

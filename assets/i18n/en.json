@@ -2181,7 +2181,7 @@
       "outputs": {
         "cltNet": "CLT net",
         "pjNet": "PJ net",
-        "difference": "Difference",
+        "difference": "PJ net − CLT net",
         "cltBenefits": "CLT benefits per month"
       },
       "hints": {
@@ -2193,7 +2193,7 @@
         "transportVoucher": "The transport voucher in one month. Leave at zero if the job has no voucher.",
         "cltNet": "The salary after the INSS and the income tax.",
         "pjNet": "The revenue after the tax.",
-        "difference": "The PJ net minus the CLT net. A positive number means PJ pays more.",
+        "difference": "The PJ net minus the CLT net. A positive number means PJ pays more. A negative number, with the minus sign in front, means CLT pays more.",
         "cltBenefits": "The 13th salary, the vacation and the FGTS, per month, plus the health plan, the meal voucher and the transport voucher."
       },
       "formula": {

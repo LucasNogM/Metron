@@ -2162,6 +2162,435 @@
         "One installment is 10,000 / 12 = $833.33. Today the 12 installments are worth 833.33 × (1 − 1.009489^−12) / 0.009489 = $9,409.60.",
         "The difference is 9,000 − 9,409.60 = −$409.60. It is negative, so the cash price is cheaper today."
       ]
+    },
+    "pj-vs-clt": {
+      "title": "PJ vs CLT",
+      "description": "Enter the CLT salary and the PJ revenue. See how much money reaches the account in each case.",
+      "summary": "Monthly net of PJ and CLT side by side.",
+      "fields": {
+        "cltSalary": "CLT salary",
+        "pjRevenue": "PJ revenue per month",
+        "taxRate": "Tax on the PJ revenue",
+        "accountingFee": "Accountant fee"
+      },
+      "units": { "currency": "R$", "percent": "%", "none": "" },
+      "outputs": {
+        "cltNet": "CLT net",
+        "pjNet": "PJ net",
+        "difference": "Difference",
+        "cltBenefits": "CLT benefits per month"
+      },
+      "hints": {
+        "cltSalary": "The salary before the INSS and the income tax.",
+        "pjRevenue": "The money the company receives in one month, before the tax.",
+        "taxRate": "The tax of the Simples Nacional, in percent of the revenue. It changes with the activity.",
+        "accountingFee": "What the accountant charges in one month.",
+        "cltNet": "The salary after the INSS and the income tax.",
+        "pjNet": "The revenue after the tax and the accountant.",
+        "difference": "The PJ net minus the CLT net. A positive number means PJ pays more.",
+        "cltBenefits": "The 13th salary, the vacation and the FGTS, divided by 12 months."
+      },
+      "formula": {
+        "terms": [
+          "bruto — the CLT salary",
+          "INSS — the discount to the INSS",
+          "IR — the income tax",
+          "receita — the money of the PJ",
+          "imposto — the tax on the revenue",
+          "contador — the accountant fee"
+        ]
+      },
+      "notes": [
+        "The CLT side uses the INSS and the income tax tables of 2026.",
+        "The PJ side has no 13th salary, no paid vacation and no FGTS. The last number shows what those are worth in one month of CLT.",
+        "The tax rate of the Simples Nacional changes with the activity and with the revenue of the year. Check your rate with the accountant."
+      ],
+      "examples": [
+        "CLT salary of R$ 8,000: the INSS is R$ 921.51, the income tax is R$ 1,037.85 and the net is R$ 6,040.63.",
+        "PJ revenue of R$ 8,000 with 6% of tax and R$ 300 of accountant: 8,000 − 480 − 300 = R$ 7,220.00.",
+        "The difference is 7,220.00 − 6,040.63 = R$ 1,179.37. In this case the PJ pays more."
+      ]
+    },
+    "overtime": {
+      "title": "Overtime",
+      "description": "Enter the salary and the hours of overtime. See the value of the hour and the extra pay with 50% and with 100%.",
+      "summary": "Extra pay for the hours above the day.",
+      "fields": {
+        "monthlySalary": "Monthly salary",
+        "monthlyHours": "Monthly hours",
+        "hours50": "Overtime hours with 50%",
+        "hours100": "Overtime hours with 100%"
+      },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "hourlyRate": "Value of one hour",
+        "pay50": "Pay with 50%",
+        "pay100": "Pay with 100%",
+        "total": "Overtime total"
+      },
+      "hints": {
+        "monthlySalary": "The salary before the discounts.",
+        "monthlyHours": "The hours of one month. The usual contract has 220 hours.",
+        "hours50": "The hours on a working day, paid with 50% more.",
+        "hours100": "The hours on a Sunday or a holiday, paid with 100% more.",
+        "hourlyRate": "The salary divided by the monthly hours.",
+        "pay50": "The hour with 50% more, times the hours.",
+        "pay100": "The hour with 100% more, times the hours.",
+        "total": "The two extra pays together, before the discounts."
+      },
+      "formula": {
+        "terms": [
+          "salário — the monthly salary",
+          "horas — the monthly hours of the contract",
+          "hora — the value of one hour",
+          "h50 — the hours with 50%",
+          "h100 — the hours with 100%"
+        ]
+      },
+      "notes": [
+        "The law sets at least 50% more for the overtime on a working day. A company can pay more.",
+        "The extra pay enters the INSS and the income tax base of the month, with the salary.",
+        "The usual month has 220 hours. A contract of 44 hours per week gives 220 hours in the month."
+      ],
+      "examples": [
+        "Salary of R$ 3,000 and 220 hours: one hour is 3,000 / 220 = R$ 13.64.",
+        "10 hours with 50%: 13.64 × 1.5 × 10 = R$ 204.55.",
+        "4 hours with 100%: 13.64 × 2 × 4 = R$ 109.09. The total is R$ 313.64."
+      ]
+    },
+    "vacation-pay": {
+      "title": "Vacation pay",
+      "description": "Enter the salary and the days of vacation. See the value of the days and the third of the Constitution.",
+      "summary": "Vacation days plus one third.",
+      "fields": { "monthlySalary": "Monthly salary", "days": "Days of vacation" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "vacationPay": "Vacation days",
+        "third": "One third",
+        "total": "Total"
+      },
+      "hints": {
+        "monthlySalary": "The salary before the discounts.",
+        "days": "The days of rest, from 1 to 30.",
+        "vacationPay": "The salary divided by 30 and multiplied by the days.",
+        "third": "One third of the vacation days, which the Constitution adds.",
+        "total": "The vacation days plus the third, before the INSS and the income tax."
+      },
+      "formula": {
+        "terms": [
+          "salário — the monthly salary",
+          "dias — the days of vacation",
+          "férias — the value of the days",
+          "terço — one third of the days"
+        ]
+      },
+      "notes": [
+        "The employer pays the vacation and the third before the days of rest.",
+        "The INSS and the income tax come only after this total, in the month of the payment.",
+        "A worker who sells 10 days of vacation receives the 20 days here plus the money of the 10 days."
+      ],
+      "examples": [
+        "Salary of R$ 3,000 and 30 days: 3,000 / 30 × 30 = R$ 3,000.00.",
+        "The third is 3,000 / 3 = R$ 1,000.00.",
+        "The total is R$ 4,000.00. With 15 days the total is R$ 2,000.00."
+      ]
+    },
+    "data": {
+      "title": "Data size",
+      "description": "Enter a size and its unit. See the same size in bytes, kilobytes, megabytes, gigabytes, terabytes and bits.",
+      "summary": "One data size in six units.",
+      "fields": { "value": "Size", "fromUnit": "Unit" },
+      "units": {
+        "byte": "B",
+        "kilobyte": "KB",
+        "megabyte": "MB",
+        "gigabyte": "GB",
+        "terabyte": "TB",
+        "bit": "bit",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "bit": "bit",
+          "byte": "byte",
+          "kilobyte": "kilobyte",
+          "megabyte": "megabyte",
+          "gigabyte": "gigabyte",
+          "terabyte": "terabyte"
+        }
+      },
+      "outputs": {
+        "bytes": "Bytes",
+        "kilobytes": "Kilobytes",
+        "megabytes": "Megabytes",
+        "gigabytes": "Gigabytes",
+        "terabytes": "Terabytes",
+        "bits": "Bits"
+      },
+      "hints": {
+        "value": "The size you want to change to other units.",
+        "fromUnit": "The unit of the size you typed.",
+        "bytes": "The base unit of the digital data. One byte has 8 bits.",
+        "kilobytes": "One kilobyte is 1,024 bytes in this scale.",
+        "megabytes": "One megabyte is 1,024 kilobytes.",
+        "gigabytes": "One gigabyte is 1,024 megabytes.",
+        "terabytes": "One terabyte is 1,024 gigabytes.",
+        "bits": "One byte has 8 bits. The speed of the internet comes in bits."
+      },
+      "formula": {
+        "terms": [
+          "valor — the size you enter",
+          "fator — how many bytes one unit has",
+          "bytes — the size in bytes",
+          "KB, MB, GB — the same size in each unit"
+        ]
+      },
+      "notes": [
+        "This page uses the binary scale, where 1 KB is 1,024 bytes. The makers of disks use 1,000, so a disk of 1 TB shows less in the computer.",
+        "The bits are the unit of the internet speed. A plan of 300 Mbps downloads 300 megabits in one second, which is 37.5 megabytes.",
+        "A photo of a phone has about 4 MB and a film has about 4 GB."
+      ],
+      "examples": [
+        "1 GB is 1,024 MB, which is 1,048,576 KB or 1,073,741,824 bytes.",
+        "500 MB is 500 × 1,048,576 = 524,288,000 bytes.",
+        "1 GB is also 8,589,934,592 bits."
+      ]
+    },
+    "rule-of-three": {
+      "title": "Rule of three",
+      "description": "Enter the three numbers of the proportion. See the fourth one, which closes the count.",
+      "summary": "The fourth number of a proportion.",
+      "fields": { "a": "First number", "b": "Second number", "c": "Third number" },
+      "units": { "none": "" },
+      "outputs": { "x": "Fourth number" },
+      "hints": {
+        "a": "The number of the first pair that comes before the unknown.",
+        "b": "The number of the first pair that goes with a.",
+        "c": "The number of the second pair.",
+        "x": "The number that keeps the two pairs in the same proportion."
+      },
+      "formula": {
+        "terms": [
+          "a and b — the first pair",
+          "c — the known number of the second pair",
+          "x — the unknown number"
+        ]
+      },
+      "notes": [
+        "The two pairs must grow or fall together. When one grows and the other falls, the count is inverse and the page of the compound rule of three helps.",
+        "With a = 0 there is no proportion, because the first pair stays at zero."
+      ],
+      "examples": [
+        "4 books cost R$ 10. How much do 6 books cost? 10 × 6 / 4 = 15.",
+        "A car runs 15 km with 1 liter. With 7 liters it runs 15 × 7 / 1 = 105 km.",
+        "The fourth number keeps the proportion: 4 / 10 = 6 / 15."
+      ]
+    },
+    "compound-rule-of-three": {
+      "title": "Compound rule of three",
+      "description": "Enter two cases with two quantities each. See the result of the second case and how much it changed.",
+      "summary": "Two quantities change from one case to the other.",
+      "fields": {
+        "a1": "Quantity A, first case",
+        "b1": "Quantity B, first case",
+        "r1": "Result, first case",
+        "a2": "Quantity A, second case",
+        "b2": "Quantity B, second case",
+        "relationA": "Relation of A",
+        "relationB": "Relation of B"
+      },
+      "units": { "percent": "%", "none": "" },
+      "selects": {
+        "relationA": { "direct": "grows with the result", "inverse": "falls when the result grows" },
+        "relationB": { "direct": "grows with the result", "inverse": "falls when the result grows" }
+      },
+      "outputs": { "x": "Result, second case", "change": "Change" },
+      "hints": {
+        "a1": "The first quantity of the first case.",
+        "b1": "The second quantity of the first case.",
+        "r1": "The result of the first case, which you already know.",
+        "a2": "The first quantity of the second case.",
+        "b2": "The second quantity of the second case.",
+        "relationA": "Choose direct if more of A gives more result.",
+        "relationB": "Choose direct if more of B gives more result.",
+        "x": "The result of the second case.",
+        "change": "How much the result grew or fell, in percent."
+      },
+      "formula": {
+        "terms": [
+          "a1, b1 — the quantities of the first case",
+          "r1 — the result of the first case",
+          "a2, b2 — the quantities of the second case",
+          "x — the result of the second case"
+        ]
+      },
+      "notes": [
+        "A direct quantity grows with the result. An inverse quantity falls when the result grows, as the workers and the days for the same job.",
+        "With an inverse quantity the count divides in the other direction: a1 / a2 instead of a2 / a1.",
+        "Two quantities are enough for most counts. The same logic works with three or more."
+      ],
+      "examples": [
+        "2 machines make 12 parts in 3 hours. With 4 machines in 5 hours: 12 × (4 / 2) × (5 / 3) = 40 parts.",
+        "The result grew 40 / 12 − 1 = 233.33%.",
+        "If A is inverse, 12 × (2 / 4) × (5 / 3) = 10 parts, a fall of 16.67%."
+      ]
+    },
+    "quadratic-equation": {
+      "title": "Quadratic equation",
+      "description": "Enter a, b and c of a x² + b x + c = 0. See the two roots and the delta.",
+      "summary": "The two roots of a quadratic equation.",
+      "fields": { "a": "a", "b": "b", "c": "c" },
+      "units": { "none": "" },
+      "outputs": { "x1": "First root", "x2": "Second root", "delta": "Delta" },
+      "hints": {
+        "a": "The number that multiplies x². It cannot be zero.",
+        "b": "The number that multiplies x. It can be negative.",
+        "c": "The number alone. It can be negative.",
+        "x1": "The root with the plus sign before the square root.",
+        "x2": "The root with the minus sign before the square root.",
+        "delta": "b² − 4ac. A negative delta has no real root."
+      },
+      "formula": {
+        "terms": [
+          "a, b, c — the numbers of the equation",
+          "Δ — the delta",
+          "x1, x2 — the two roots"
+        ]
+      },
+      "notes": [
+        "A negative delta gives no real root, so the page shows a dash. The roots are complex numbers.",
+        "With a = 0 the equation is a line, not a parabola, and it has only one root.",
+        "The two roots are always equal when the delta is zero."
+      ],
+      "examples": [
+        "x² − 5x + 6 = 0: Δ = 25 − 24 = 1, so x1 = 3 and x2 = 2.",
+        "2x² + 4x − 6 = 0: Δ = 16 + 48 = 64, so x1 = 1 and x2 = −3.",
+        "x² + 2x + 5 = 0: Δ = 4 − 20 = −16, so there is no real root."
+      ]
+    },
+    "paint": {
+      "title": "Paint",
+      "description": "Enter the wall and the paint. See the area, the liters and the cans to buy.",
+      "summary": "Liters and cans for a wall.",
+      "fields": {
+        "wallWidth": "Wall width",
+        "wallHeight": "Wall height",
+        "coats": "Coats of paint",
+        "coverage": "Coverage of one liter"
+      },
+      "units": { "meter": "m", "squareMeter": "m²", "liter": "l", "none": "" },
+      "outputs": { "area": "Wall area", "liters": "Paint", "cans": "Cans of 18 l" },
+      "hints": {
+        "wallWidth": "The width of the wall, in meters.",
+        "wallHeight": "The height of the wall, in meters.",
+        "coats": "How many hands of paint the wall needs. Two is usual.",
+        "coverage": "How many square meters one liter covers in one coat. It is written on the can.",
+        "area": "The width times the height.",
+        "liters": "The area times the coats, divided by the coverage of one liter.",
+        "cans": "The liters divided by 18, rounded up."
+      },
+      "formula": {
+        "terms": [
+          "largura — the width of the wall",
+          "altura — the height of the wall",
+          "demãos — the coats",
+          "rendimento — the square meters of one liter in one coat"
+        ]
+      },
+      "notes": [
+        "The coverage is written on the can. A paint of good quality covers about 10 square meters per liter in one coat.",
+        "Doors and windows are not taken out. If the wall has big openings, count the area of them and subtract.",
+        "The last number rounds the cans up, because a shop sells whole cans."
+      ],
+      "examples": [
+        "A wall of 4 m by 2.8 m has 11.2 m².",
+        "With 2 coats and 10 m² per liter: 11.2 × 2 / 10 = 2.24 liters.",
+        "2.24 liters need 1 can of 18 liters."
+      ]
+    },
+    "flooring": {
+      "title": "Floor",
+      "description": "Enter the room and the box of the floor. See the area with the loss of the cuts and the boxes to buy.",
+      "summary": "Boxes of floor for a room.",
+      "fields": {
+        "roomWidth": "Room width",
+        "roomLength": "Room length",
+        "lossPercent": "Loss of the cuts",
+        "boxArea": "Area of one box"
+      },
+      "units": { "meter": "m", "squareMeter": "m²", "percent": "%", "none": "" },
+      "outputs": { "area": "Room area", "areaWithLoss": "Area with loss", "boxes": "Boxes" },
+      "hints": {
+        "roomWidth": "The width of the room, in meters.",
+        "roomLength": "The length of the room, in meters.",
+        "lossPercent": "The extra for the cuts and for the pieces that break. 10% is usual.",
+        "boxArea": "How many square meters one box covers. It is written on the box.",
+        "area": "The width times the length.",
+        "areaWithLoss": "The area plus the loss of the cuts.",
+        "boxes": "The area with loss divided by the area of one box, rounded up."
+      },
+      "formula": {
+        "terms": [
+          "largura — the width of the room",
+          "comprimento — the length of the room",
+          "perda — the extra for the cuts, in percent",
+          "área da caixa — the square meters of one box"
+        ]
+      },
+      "notes": [
+        "The loss covers the cuts at the walls and the pieces that break. A room with many corners needs more.",
+        "Buy one more box when the count is close to a whole number, so a repair has the same floor.",
+        "The boxes are rounded up, because a shop sells whole boxes."
+      ],
+      "examples": [
+        "A room of 4 m by 5 m has 20 m².",
+        "With 10% of loss: 20 × 1.1 = 22 m².",
+        "With boxes of 2.5 m²: 22 / 2.5 = 8.8, so 9 boxes."
+      ]
+    },
+    "appliance-energy": {
+      "title": "Appliance energy",
+      "description": "Enter the power of the appliance, the hours of use and the price of the kilowatt-hour. See the energy and the cost.",
+      "summary": "Energy and cost of one appliance.",
+      "fields": {
+        "power": "Power",
+        "hoursPerDay": "Hours per day",
+        "days": "Days",
+        "price": "Price of one kWh"
+      },
+      "units": { "watt": "W", "hour": "h", "kilowattHour": "kWh", "currency": "R$", "none": "" },
+      "outputs": {
+        "periodKwh": "Energy in the period",
+        "cost": "Cost in the period",
+        "yearlyCost": "Cost in one year"
+      },
+      "hints": {
+        "power": "The power in watts, written on the label of the appliance.",
+        "hoursPerDay": "How many hours the appliance works in one day.",
+        "days": "The days of the period, usually the 30 days of the month.",
+        "price": "The price of one kilowatt-hour in your energy bill.",
+        "periodKwh": "The power times the hours and the days, divided by 1000.",
+        "cost": "The energy of the period times the price of one kWh.",
+        "yearlyCost": "The same use in the 365 days of the year."
+      },
+      "formula": {
+        "terms": [
+          "potência — the power in watts",
+          "horas — the hours of use in one day",
+          "dias — the days of the period",
+          "preço — the price of one kilowatt-hour"
+        ]
+      },
+      "notes": [
+        "1000 watts for one hour is one kilowatt-hour, the unit of the energy bill.",
+        "The label gives the power of the top use. An appliance that heats water uses the top power during the whole time.",
+        "The price of the kWh changes with the state and with the flags of the bill."
+      ],
+      "examples": [
+        "A shower of 2,000 W for 2 hours in 30 days: 2,000 × 2 × 30 / 1000 = 120 kWh.",
+        "With the kWh at R$ 0.95: 120 × 0.95 = R$ 114.00.",
+        "The same 2 hours a day in the 365 days of the year cost R$ 1,387.00."
+      ]
     }
   }
 }

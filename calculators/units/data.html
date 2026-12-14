@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.data.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.data.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data size — Metron</title>
+  <meta name="description" content="Enter a size and its unit. See the same size in bytes, kilobytes, megabytes, gigabytes, terabytes and bits.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/data.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3830151994">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3830151994">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.data.title">Data size</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <ellipse cx="12" cy="6.4" rx="7.4" ry="2.8"/>
+  <path d="M4.6 6.4v11.2c0 1.55 3.31 2.8 7.4 2.8s7.4-1.25 7.4-2.8V6.4"/>
+  <path d="M4.6 12c0 1.55 3.31 2.8 7.4 2.8s7.4-1.25 7.4-2.8"/>
+</svg><span data-i18n="calculators.data.title">Data size</span></h1>
+    <p data-i18n="calculators.data.description">Enter a size and its unit. See the same size in bytes, kilobytes, megabytes, gigabytes, terabytes and bits.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="data" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.data.fields.value">Size</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-value" data-i18n="calculators.data.hints.value">The size you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.data.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-fromUnit" data-i18n="calculators.data.hints.fromUnit">The unit of the size you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.data.fields.fromUnit">
+              <option value="bit" data-i18n="calculators.data.selects.fromUnit.bit">bit</option>
+              <option value="byte" data-i18n="calculators.data.selects.fromUnit.byte">byte</option>
+              <option value="kilobyte" data-i18n="calculators.data.selects.fromUnit.kilobyte">kilobyte</option>
+              <option value="megabyte" data-i18n="calculators.data.selects.fromUnit.megabyte">megabyte</option>
+              <option value="gigabyte" selected data-i18n="calculators.data.selects.fromUnit.gigabyte">gigabyte</option>
+              <option value="terabyte" data-i18n="calculators.data.selects.fromUnit.terabyte">terabyte</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.data.outputs.bytes">Bytes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-bytes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-bytes" data-i18n="calculators.data.hints.bytes">The base unit of the digital data. One byte has 8 bits.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="bytes">—</span><span class="out-unit" data-i18n="calculators.data.units.byte">B</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.data.outputs.kilobytes">Kilobytes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-kilobytes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-kilobytes" data-i18n="calculators.data.hints.kilobytes">One kilobyte is 1,024 bytes in this scale.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="kilobytes">—</span><span class="out-unit" data-i18n="calculators.data.units.kilobyte">KB</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.data.outputs.megabytes">Megabytes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-megabytes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-megabytes" data-i18n="calculators.data.hints.megabytes">One megabyte is 1,024 kilobytes.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="megabytes">—</span><span class="out-unit" data-i18n="calculators.data.units.megabyte">MB</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.data.outputs.gigabytes">Gigabytes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-gigabytes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-gigabytes" data-i18n="calculators.data.hints.gigabytes">One gigabyte is 1,024 megabytes.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="gigabytes">—</span><span class="out-unit" data-i18n="calculators.data.units.gigabyte">GB</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.data.outputs.terabytes">Terabytes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-terabytes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-terabytes" data-i18n="calculators.data.hints.terabytes">One terabyte is 1,024 gigabytes.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="terabytes">—</span><span class="out-unit" data-i18n="calculators.data.units.terabyte">TB</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.data.outputs.bits">Bits</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-data-bits" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-data-bits" data-i18n="calculators.data.hints.bits">One byte has 8 bits. The speed of the internet comes in bits.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="bits">—</span><span class="out-unit" data-i18n="calculators.data.units.bit">bit</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="units/angle.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.6 17.8h16.8"/>
+  <path d="M4.6 17.8a7.4 7.4 0 0 1 14.8 0"/>
+  <path d="M12 17.8 8.2 12.6"/>
+  <circle cx="12" cy="17.8" r="1.2"/>
+  <path d="M7.6 17.8v-2M12 10.4V8.6M16.4 17.8v-2"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.angle.title">Angle</span>
+      </a>
+      <a class="card related-card" href="units/pressure.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.8 17.6a8.2 8.2 0 0 1 16.4 0"/>
+  <path d="M12 17.6 16.8 12"/>
+  <circle cx="12" cy="17.6" r="1.4"/>
+  <path d="M5 17.6v1.6M19 17.6v1.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.pressure.title">Pressure</span>
+      </a>
+      <a class="card related-card" href="units/energy.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M13.6 2.8 6.8 13h4.6l-.9 8.2 6.7-10.4h-4.6Z"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.energy.title">Energy</span>
+      </a>
+      <a class="card related-card" href="units/speed.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 17.6a8.6 8.6 0 1 1 17.2 0"/>
+  <path d="M12 17.6 16.4 10"/>
+  <circle cx="12" cy="17.6" r="1.4"/>
+  <path d="M12 4.4v1.8"/>
+  <path d="M5.4 8.6 6.6 9.8"/>
+  <path d="M18.6 8.6 17.4 9.8"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.speed.title">Speed</span>
+      </a>
+    </div>
+  </section>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>bytes</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line">1 KB = 1.024 bytes, 1 MB = 1.024 KB</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.data.formula.terms.0">valor — the size you enter</li>
+          <li data-i18n="calculators.data.formula.terms.1">fator — how many bytes one unit has</li>
+          <li data-i18n="calculators.data.formula.terms.2">bytes — the size in bytes</li>
+          <li data-i18n="calculators.data.formula.terms.3">KB, MB, GB — the same size in each unit</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.data.notes.0">This page uses the binary scale, where 1 KB is 1,024 bytes. The makers of disks use 1,000, so a disk of 1 TB shows less in the computer.</p>
+        <p data-i18n="calculators.data.notes.1">The bits are the unit of the internet speed. A plan of 300 Mbps downloads 300 megabits in one second, which is 37.5 megabytes.</p>
+        <p data-i18n="calculators.data.notes.2">A photo of a phone has about 4 MB and a film has about 4 GB.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.data.examples.0">1 GB is 1,024 MB, which is 1,048,576 KB or 1,073,741,824 bytes.</li>
+          <li data-i18n="calculators.data.examples.1">500 MB is 500 × 1,048,576 = 524,288,000 bytes.</li>
+          <li data-i18n="calculators.data.examples.2">1 GB is also 8,589,934,592 bits.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/units/data.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.quadratic-equation.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.quadratic-equation.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadratic equation — Metron</title>
+  <meta name="description" content="Enter a, b and c of a x² + b x + c = 0. See the two roots and the delta.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/math/quadratic-equation.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3830151994">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3830151994">
+</head>
+<body data-group="math">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#math" data-i18n="groups.math.name">Math</a> /
+    <span data-i18n="calculators.quadratic-equation.title">Quadratic equation</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4 3.6v16.8"/>
+  <path d="M4 20.4h16.4"/>
+  <path d="M6.2 4.4c1.4 9.2 4.2 14 6.8 14s5.4-4.8 6.8-14"/>
+</svg><span data-i18n="calculators.quadratic-equation.title">Quadratic equation</span></h1>
+    <p data-i18n="calculators.quadratic-equation.description">Enter a, b and c of a x² + b x + c = 0. See the two roots and the delta.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="quadratic-equation" novalidate>
+      <div class="field">
+        <label for="f-a"><span data-i18n="calculators.quadratic-equation.fields.a">a</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-quadratic-equation-a" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-quadratic-equation-a" data-i18n="calculators.quadratic-equation.hints.a">The number that multiplies x². It cannot be zero.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-a" name="a" type="text" inputmode="decimal"
+                   data-key="a" data-unit="none" data-required="true" data-min="-100" data-max="100" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="a" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-b"><span data-i18n="calculators.quadratic-equation.fields.b">b</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-quadratic-equation-b" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-quadratic-equation-b" data-i18n="calculators.quadratic-equation.hints.b">The number that multiplies x. It can be negative.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-b" name="b" type="text" inputmode="decimal"
+                   data-key="b" data-unit="none" data-required="true" data-min="-100" data-max="100" value="-5"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="b" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-c"><span data-i18n="calculators.quadratic-equation.fields.c">c</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-quadratic-equation-c" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-quadratic-equation-c" data-i18n="calculators.quadratic-equation.hints.c">The number alone. It can be negative.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-c" name="c" type="text" inputmode="decimal"
+                   data-key="c" data-unit="none" data-required="true" data-min="-100" data-max="100" value="6"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="c" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.quadratic-equation.outputs.x1">First root</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-quadratic-equation-x1" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-quadratic-equation-x1" data-i18n="calculators.quadratic-equation.hints.x1">The root with the plus sign before the square root.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="x1">—</span><span class="out-unit" data-i18n="calculators.quadratic-equation.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.quadratic-equation.outputs.x2">Second root</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-quadratic-equation-x2" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-quadratic-equation-x2" data-i18n="calculators.quadratic-equation.hints.x2">The root with the minus sign before the square root.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="x2">—</span><span class="out-unit" data-i18n="calculators.quadratic-equation.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.quadratic-equation.outputs.delta">Delta</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-quadratic-equation-delta" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-quadratic-equation-delta" data-i18n="calculators.quadratic-equation.hints.delta">b² − 4ac. A negative delta has no real root.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="delta">—</span><span class="out-unit" data-i18n="calculators.quadratic-equation.units.none"></span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="math/compound-rule-of-three.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 5.4v13.2"/>
+  <path d="M12 5.4v13.2"/>
+  <path d="M20.6 5.4v13.2"/>
+  <path d="M5.6 8.6h2.6"/>
+  <path d="M14.2 8.6h2.6"/>
+  <path d="M5.6 15.4h2.6"/>
+  <path d="M14.2 15.4h2.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.compound-rule-of-three.title">Compound rule of three</span>
+      </a>
+      <a class="card related-card" href="math/rule-of-three.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 7.2h5"/>
+  <path d="M3.4 12.8h5"/>
+  <path d="M15.6 7.2h5"/>
+  <path d="M15.6 12.8h5"/>
+  <path d="M9.8 10l1.8-1.6"/>
+  <path d="M9.8 10l1.8 1.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.rule-of-three.title">Rule of three</span>
+      </a>
+      <a class="card related-card" href="math/permutations.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.6" y="2.8" width="5.6" height="5.6" rx="1.4"/>
+  <rect x="15.8" y="8.8" width="5.6" height="5.6" rx="1.4"/>
+  <rect x="2.6" y="15" width="5.6" height="5.6" rx="1.4"/>
+  <path d="M8.2 5.6h4.4a3.2 3.2 0 0 1 0 6.4h-2.2a3.2 3.2 0 0 0 0 6.4h5.4"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.permutations.title">Permutations</span>
+      </a>
+      <a class="card related-card" href="math/combinations.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.6 4.4h4.8v1.4a1.7 1.7 0 0 0 3.4 0V4.4h4.6v3.6h1.3a1.7 1.7 0 0 1 0 3.4h-1.3v5.2H3.6Z"/>
+  <circle cx="17.6" cy="17.2" r="2.4"/>
+  <path d="M17.6 13.4v1.4"/>
+  <path d="M17.6 19.6V21"/>
+  <path d="M13.8 17.2h1.4"/>
+  <path d="M20 17.2h1.4"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.combinations.title">Combinations</span>
+      </a>
+    </div>
+  </section>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line">Δ = <var>b</var><sup>2</sup> − 4<var>a</var><var>c</var></p>
+          <p class="formula-line"><var>x</var> = (−<var>b</var> ± √Δ) / 2<var>a</var></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.quadratic-equation.formula.terms.0">a, b, c — the numbers of the equation</li>
+          <li data-i18n="calculators.quadratic-equation.formula.terms.1">Δ — the delta</li>
+          <li data-i18n="calculators.quadratic-equation.formula.terms.2">x1, x2 — the two roots</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.quadratic-equation.notes.0">A negative delta gives no real root, so the page shows a dash. The roots are complex numbers.</p>
+        <p data-i18n="calculators.quadratic-equation.notes.1">With a = 0 the equation is a line, not a parabola, and it has only one root.</p>
+        <p data-i18n="calculators.quadratic-equation.notes.2">The two roots are always equal when the delta is zero.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.quadratic-equation.examples.0">x² − 5x + 6 = 0: Δ = 25 − 24 = 1, so x1 = 3 and x2 = 2.</li>
+          <li data-i18n="calculators.quadratic-equation.examples.1">2x² + 4x − 6 = 0: Δ = 16 + 48 = 64, so x1 = 1 and x2 = −3.</li>
+          <li data-i18n="calculators.quadratic-equation.examples.2">x² + 2x + 5 = 0: Δ = 4 − 20 = −16, so there is no real root.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/math/quadratic-equation.js"></script>
+</body>
+</html>

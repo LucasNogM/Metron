@@ -103,7 +103,7 @@ The build checks the text of the site and the shape of the catalog. The test che
 
 ## Yearly tax tables
 
-Some calculators carry the year of the table they use, and the page shows it under the notes: `"tablesYear": 2026` in `assets/calculators.json`. When the tables change, edit `assets/shared/brazil-payroll.js`, update `tablesYear` in the three payslip calculators, and add the new numbers to `scripts/test.mjs`.
+Some calculators carry the year of the table they use, and the page shows it under the notes: `"tablesYear": 2026` in `assets/calculators.json`. When the tables change, edit `assets/shared/brazil-payroll.js`, update `tablesYear` in the four payslip calculators, and add the new numbers to `scripts/test.mjs`.
 
 What to review every January:
 

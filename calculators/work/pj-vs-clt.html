@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.pj-vs-clt.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.pj-vs-clt.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PJ vs CLT — Metron</title>
+  <meta name="description" content="Enter the CLT salary and the PJ revenue. See how much money reaches the account in each case.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/work/pj-vs-clt.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3830151994">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3830151994">
+</head>
+<body data-group="work">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#work" data-i18n="groups.work.name">Work</a> /
+    <span data-i18n="calculators.pj-vs-clt.title">PJ vs CLT</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="9.4" width="7.4" height="11" rx="1.4"/>
+  <path d="M5.4 12.8h2.2"/>
+  <path d="M5.4 16h2.2"/>
+  <rect x="13.8" y="4.4" width="7.4" height="16" rx="1.4"/>
+  <path d="M16.4 8h2.2"/>
+  <path d="M16.4 11.4h2.2"/>
+  <path d="M16.4 14.8h2.2"/>
+</svg><span data-i18n="calculators.pj-vs-clt.title">PJ vs CLT</span><span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span></h1>
+    <p data-i18n="calculators.pj-vs-clt.description">Enter the CLT salary and the PJ revenue. See how much money reaches the account in each case.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="pj-vs-clt" novalidate>
+      <div class="field">
+        <label for="f-cltSalary"><span data-i18n="calculators.pj-vs-clt.fields.cltSalary">CLT salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-cltSalary" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-cltSalary" data-i18n="calculators.pj-vs-clt.hints.cltSalary">The salary before the INSS and the income tax.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.pj-vs-clt.units.currency">R$</span>
+              <input id="f-cltSalary" name="cltSalary" type="text" inputmode="decimal"
+                   data-key="cltSalary" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="8000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="cltSalary" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-pjRevenue"><span data-i18n="calculators.pj-vs-clt.fields.pjRevenue">PJ revenue per month</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-pjRevenue" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-pjRevenue" data-i18n="calculators.pj-vs-clt.hints.pjRevenue">The money the company receives in one month, before the tax.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.pj-vs-clt.units.currency">R$</span>
+              <input id="f-pjRevenue" name="pjRevenue" type="text" inputmode="decimal"
+                   data-key="pjRevenue" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="8000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="pjRevenue" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-taxRate"><span data-i18n="calculators.pj-vs-clt.fields.taxRate">Tax on the PJ revenue</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-taxRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-taxRate" data-i18n="calculators.pj-vs-clt.hints.taxRate">The tax of the Simples Nacional, in percent of the revenue. It changes with the activity.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-taxRate" name="taxRate" type="text" inputmode="decimal"
+                   data-key="taxRate" data-unit="percent" data-required="true" data-min="0" data-max="100" value="6"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.pj-vs-clt.units.percent">%</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="taxRate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-accountingFee"><span data-i18n="calculators.pj-vs-clt.fields.accountingFee">Accountant fee</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-accountingFee" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-accountingFee" data-i18n="calculators.pj-vs-clt.hints.accountingFee">What the accountant charges in one month.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.pj-vs-clt.units.currency">R$</span>
+              <input id="f-accountingFee" name="accountingFee" type="text" inputmode="decimal"
+                   data-key="accountingFee" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="300"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="50" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="50" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="accountingFee" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.pj-vs-clt.outputs.difference">Difference</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-difference" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-difference" data-i18n="calculators.pj-vs-clt.hints.difference">The PJ net minus the CLT net. A positive number means PJ pays more.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="difference">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pj-vs-clt.outputs.cltNet">CLT net</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-cltNet" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-cltNet" data-i18n="calculators.pj-vs-clt.hints.cltNet">The salary after the INSS and the income tax.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="cltNet">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pj-vs-clt.outputs.pjNet">PJ net</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-pjNet" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-pjNet" data-i18n="calculators.pj-vs-clt.hints.pjNet">The revenue after the tax and the accountant.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="pjNet">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pj-vs-clt.outputs.cltBenefits">CLT benefits per month</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pj-vs-clt-cltBenefits" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pj-vs-clt-cltBenefits" data-i18n="calculators.pj-vs-clt.hints.cltBenefits">The 13th salary, the vacation and the FGTS, divided by 12 months.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.pj-vs-clt.units.currency">R$</span><span class="out-value" data-out="cltBenefits">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="work/fgts.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8a18 18 0 0 1 7.4 3v6.4c0 4.4-3 7.6-7.4 8.9-4.4-1.3-7.4-4.5-7.4-8.9V5.8a18 18 0 0 1 7.4-3Z"/>
+  <path d="M8.6 12.2 11 14.6l4.6-5"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.fgts.title">FGTS balance</span>
+      </a>
+      <a class="card related-card" href="work/overtime.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="11.6" cy="12.6" r="7.4"/>
+  <path d="M11.6 8.6v4.2l2.8 1.6"/>
+  <path d="M19.4 3.6v3.2"/>
+  <path d="M17.8 5.2h3.2"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.overtime.title">Overtime</span>
+      </a>
+      <a class="card related-card" href="work/thirteenth-salary.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
+  <path d="M2.8 9.6h18.4"/>
+  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
+  <path d="M8.4 13.4h1.8v4.4"/>
+  <path d="M13.2 13.6c1.1-.9 2.5-.4 2.5.6 0 .8-.8 1.2-1.5 1.2.7 0 1.6.4 1.6 1.2 0 1-1.4 1.5-2.6.5"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.thirteenth-salary.title">13th salary</span>
+      </a>
+      <a class="card related-card" href="work/vacation-pay.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="9" r="3.8"/>
+  <path d="M12 2.6v1.2"/>
+  <path d="M6.4 9H5.2"/>
+  <path d="M18.8 9h-1.2"/>
+  <path d="M7.9 4.9l-.9-.9"/>
+  <path d="M16.1 4.9l.9-.9"/>
+  <path d="M2.8 15.2c1.6 0 1.6 1.4 3.2 1.4s1.6-1.4 3.2-1.4 1.6 1.4 3.2 1.4 1.6-1.4 3.2-1.4 1.6 1.4 3.2 1.4"/>
+  <path d="M2.8 19.6c1.6 0 1.6 1.4 3.2 1.4s1.6-1.4 3.2-1.4 1.6 1.4 3.2 1.4 1.6-1.4 3.2-1.4 1.6 1.4 3.2 1.4"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.vacation-pay.title">Vacation pay</span>
+      </a>
+    </div>
+  </section>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var></p>
+          <p class="formula-line"><var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var> − <var>contador</var></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.0">bruto — the CLT salary</li>
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.1">INSS — the discount to the INSS</li>
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.2">IR — the income tax</li>
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.3">receita — the money of the PJ</li>
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.4">imposto — the tax on the revenue</li>
+          <li data-i18n="calculators.pj-vs-clt.formula.terms.5">contador — the accountant fee</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.pj-vs-clt.notes.0">The CLT side uses the INSS and the income tax tables of 2026.</p>
+        <p data-i18n="calculators.pj-vs-clt.notes.1">The PJ side has no 13th salary, no paid vacation and no FGTS. The last number shows what those are worth in one month of CLT.</p>
+        <p data-i18n="calculators.pj-vs-clt.notes.2">The tax rate of the Simples Nacional changes with the activity and with the revenue of the year. Check your rate with the accountant.</p>
+        <p class="table-year" data-i18n="ui.tableYear" data-i18n-vars='{"year": 2026}'>Tables of 2026.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.pj-vs-clt.examples.0">CLT salary of R$ 8,000: the INSS is R$ 921.51, the income tax is R$ 1,037.85 and the net is R$ 6,040.63.</li>
+          <li data-i18n="calculators.pj-vs-clt.examples.1">PJ revenue of R$ 8,000 with 6% of tax and R$ 300 of accountant: 8,000 − 480 − 300 = R$ 7,220.00.</li>
+          <li data-i18n="calculators.pj-vs-clt.examples.2">The difference is 7,220.00 − 6,040.63 = R$ 1,179.37. In this case the PJ pays more.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/work/pj-vs-clt.js"></script>
+</body>
+</html>

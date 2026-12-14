@@ -1915,6 +1915,435 @@
         "Una cuota es 10.000 / 12 = $833,33. Hoy las 12 cuotas valen 833,33 × (1 − 1,009489^−12) / 0,009489 = $9.409,60.",
         "La diferencia es 9.000 − 9.409,60 = −$409,60. Es negativa, así que el contado es más barato hoy."
       ]
+    },
+    "pj-vs-clt": {
+      "title": "PJ vs CLT",
+      "description": "Ingrese el salario CLT y la facturación PJ. Vea cuánto dinero llega a la cuenta en cada caso.",
+      "summary": "Neto de PJ y CLT lado a lado.",
+      "fields": {
+        "cltSalary": "Salario CLT",
+        "pjRevenue": "Facturación PJ por mes",
+        "taxRate": "Impuesto sobre la facturación",
+        "accountingFee": "Contador"
+      },
+      "units": { "currency": "R$", "percent": "%", "none": "" },
+      "outputs": {
+        "cltNet": "Neto CLT",
+        "pjNet": "Neto PJ",
+        "difference": "Diferencia",
+        "cltBenefits": "Beneficios CLT por mes"
+      },
+      "hints": {
+        "cltSalary": "El salario antes del INSS y del impuesto de renta.",
+        "pjRevenue": "El dinero que la empresa recibe en un mes, antes del impuesto.",
+        "taxRate": "El impuesto del Simples Nacional, en porcentaje de la facturación. Cambia con la actividad.",
+        "accountingFee": "Lo que el contador cobra en un mes.",
+        "cltNet": "El salario después del INSS y del impuesto de renta.",
+        "pjNet": "La facturación después del impuesto y del contador.",
+        "difference": "El neto PJ menos el neto CLT. Un número positivo significa que el PJ paga más.",
+        "cltBenefits": "El 13º sueldo, las vacaciones y el FGTS, divididos por 12 meses."
+      },
+      "formula": {
+        "terms": [
+          "bruto — el salario CLT",
+          "INSS — el descuento del INSS",
+          "IR — el impuesto de renta",
+          "receita — el dinero del PJ",
+          "imposto — el impuesto sobre la facturación",
+          "contador — el valor del contador"
+        ]
+      },
+      "notes": [
+        "El lado CLT usa las tablas de INSS y de impuesto de renta de 2026.",
+        "El lado PJ no tiene 13º sueldo, vacaciones pagas ni FGTS. El último número muestra cuánto vale eso en un mes de CLT.",
+        "La alícuota del Simples Nacional cambia con la actividad y con la facturación del año. Confirme la suya con el contador."
+      ],
+      "examples": [
+        "Salario CLT de R$ 8.000: el INSS es R$ 921,51, el impuesto es R$ 1.037,85 y el neto es R$ 6.040,63.",
+        "Facturación PJ de R$ 8.000 con 6% de impuesto y R$ 300 de contador: 8.000 − 480 − 300 = R$ 7.220,00.",
+        "La diferencia es 7.220,00 − 6.040,63 = R$ 1.179,37. En este caso el PJ paga más."
+      ]
+    },
+    "overtime": {
+      "title": "Horas extra",
+      "description": "Ingrese el salario y las horas extra. Vea el valor de la hora y el extra con 50% y con 100%.",
+      "summary": "Extra de las horas por encima del día.",
+      "fields": {
+        "monthlySalary": "Salario mensual",
+        "monthlyHours": "Horas por mes",
+        "hours50": "Horas extra con 50%",
+        "hours100": "Horas extra con 100%"
+      },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "hourlyRate": "Valor de una hora",
+        "pay50": "Extra con 50%",
+        "pay100": "Extra con 100%",
+        "total": "Total de las extras"
+      },
+      "hints": {
+        "monthlySalary": "El salario antes de los descuentos.",
+        "monthlyHours": "Las horas de un mes. El contrato común tiene 220 horas.",
+        "hours50": "Las horas en día hábil, pagas con 50% más.",
+        "hours100": "Las horas en domingo o feriado, pagas con 100% más.",
+        "hourlyRate": "El salario dividido por las horas del mes.",
+        "pay50": "La hora con 50% más, por las horas.",
+        "pay100": "La hora con 100% más, por las horas.",
+        "total": "Los dos extras juntos, antes de los descuentos."
+      },
+      "formula": {
+        "terms": [
+          "salário — el salario mensual",
+          "horas — las horas del mes en el contrato",
+          "hora — el valor de una hora",
+          "h50 — las horas con 50%",
+          "h100 — las horas con 100%"
+        ]
+      },
+      "notes": [
+        "La ley garantiza al menos 50% más en la hora extra en día hábil. La empresa puede pagar más.",
+        "El extra entra en la base del INSS y del impuesto de renta del mes, con el salario.",
+        "El mes común tiene 220 horas. Un contrato de 44 horas por semana da 220 horas en el mes."
+      ],
+      "examples": [
+        "Salario de R$ 3.000 y 220 horas: una hora es 3.000 / 220 = R$ 13,64.",
+        "10 horas con 50%: 13,64 × 1,5 × 10 = R$ 204,55.",
+        "4 horas con 100%: 13,64 × 2 × 4 = R$ 109,09. El total es R$ 313,64."
+      ]
+    },
+    "vacation-pay": {
+      "title": "Vacaciones",
+      "description": "Ingrese el salario y los días de vacaciones. Vea el valor de los días y el tercio de la Constitución.",
+      "summary": "Días de vacaciones más un tercio.",
+      "fields": { "monthlySalary": "Salario mensual", "days": "Días de vacaciones" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "vacationPay": "Días de vacaciones",
+        "third": "Un tercio",
+        "total": "Total"
+      },
+      "hints": {
+        "monthlySalary": "El salario antes de los descuentos.",
+        "days": "Los días de descanso, de 1 a 30.",
+        "vacationPay": "El salario dividido por 30 y multiplicado por los días.",
+        "third": "Un tercio de los días de vacaciones, que la Constitución agrega.",
+        "total": "Los días de vacaciones más el tercio, antes del INSS y del impuesto de renta."
+      },
+      "formula": {
+        "terms": [
+          "salário — el salario mensual",
+          "dias — los días de vacaciones",
+          "férias — el valor de los días",
+          "terço — un tercio de los días"
+        ]
+      },
+      "notes": [
+        "La empresa paga las vacaciones y el tercio antes de los días de descanso.",
+        "El INSS y el impuesto de renta vienen solo después de este total, en el mes del pago.",
+        "Quien vende 10 días de vacaciones recibe los 20 días aquí más el dinero de los 10 días."
+      ],
+      "examples": [
+        "Salario de R$ 3.000 y 30 días: 3.000 / 30 × 30 = R$ 3.000,00.",
+        "El tercio es 3.000 / 3 = R$ 1.000,00.",
+        "El total es R$ 4.000,00. Con 15 días el total es R$ 2.000,00."
+      ]
+    },
+    "data": {
+      "title": "Tamaño de datos",
+      "description": "Ingrese un tamaño y la unidad. Vea el mismo tamaño en bytes, kilobytes, megabytes, gigabytes, terabytes y bits.",
+      "summary": "Un tamaño de datos en seis unidades.",
+      "fields": { "value": "Tamaño", "fromUnit": "Unidad" },
+      "units": {
+        "byte": "B",
+        "kilobyte": "KB",
+        "megabyte": "MB",
+        "gigabyte": "GB",
+        "terabyte": "TB",
+        "bit": "bit",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "bit": "bit",
+          "byte": "byte",
+          "kilobyte": "kilobyte",
+          "megabyte": "megabyte",
+          "gigabyte": "gigabyte",
+          "terabyte": "terabyte"
+        }
+      },
+      "outputs": {
+        "bytes": "Bytes",
+        "kilobytes": "Kilobytes",
+        "megabytes": "Megabytes",
+        "gigabytes": "Gigabytes",
+        "terabytes": "Terabytes",
+        "bits": "Bits"
+      },
+      "hints": {
+        "value": "El tamaño que quiere cambiar a otras unidades.",
+        "fromUnit": "La unidad del tamaño que usted escribió.",
+        "bytes": "La unidad base de los datos digitales. Un byte tiene 8 bits.",
+        "kilobytes": "Un kilobyte es 1.024 bytes en esta escala.",
+        "megabytes": "Un megabyte es 1.024 kilobytes.",
+        "gigabytes": "Un gigabyte es 1.024 megabytes.",
+        "terabytes": "Un terabyte es 1.024 gigabytes.",
+        "bits": "Un byte tiene 8 bits. La velocidad de internet viene en bits."
+      },
+      "formula": {
+        "terms": [
+          "valor — el tamaño que usted ingresa",
+          "fator — cuántos bytes tiene una unidad",
+          "bytes — el tamaño en bytes",
+          "KB, MB, GB — el mismo tamaño en cada unidad"
+        ]
+      },
+      "notes": [
+        "Esta página usa la escala binaria, en la que 1 KB es 1.024 bytes. Los fabricantes de discos usan 1.000, por eso un disco de 1 TB aparece más pequeño en la computadora.",
+        "Los bits son la unidad de la velocidad de internet. Un plan de 300 Mbps baja 300 megabits en un segundo, que son 37,5 megabytes.",
+        "Una foto de celular tiene unos 4 MB y una película tiene unos 4 GB."
+      ],
+      "examples": [
+        "1 GB es 1.024 MB, que son 1.048.576 KB o 1.073.741.824 bytes.",
+        "500 MB es 500 × 1.048.576 = 524.288.000 bytes.",
+        "1 GB también es 8.589.934.592 bits."
+      ]
+    },
+    "rule-of-three": {
+      "title": "Regla de tres",
+      "description": "Ingrese los tres números de la proporción. Vea el cuarto, que cierra la cuenta.",
+      "summary": "El cuarto número de una proporción.",
+      "fields": { "a": "Primer número", "b": "Segundo número", "c": "Tercer número" },
+      "units": { "none": "" },
+      "outputs": { "x": "Cuarto número" },
+      "hints": {
+        "a": "El número del primer par que viene antes del desconocido.",
+        "b": "El número del primer par que acompaña al a.",
+        "c": "El número del segundo par.",
+        "x": "El número que mantiene los dos pares en la misma proporción."
+      },
+      "formula": {
+        "terms": [
+          "a y b — el primer par",
+          "c — el número conocido del segundo par",
+          "x — el número desconocido"
+        ]
+      },
+      "notes": [
+        "Los dos pares deben crecer o caer juntos. Cuando uno crece y el otro cae, la cuenta es inversa y la página de la regla de tres compuesta ayuda.",
+        "Con a = 0 no hay proporción, porque el primer par queda en cero."
+      ],
+      "examples": [
+        "4 libros cuestan R$ 10. ¿Cuánto cuestan 6 libros? 10 × 6 / 4 = 15.",
+        "Un carro anda 15 km con 1 litro. Con 7 litros anda 15 × 7 / 1 = 105 km.",
+        "El cuarto número mantiene la proporción: 4 / 10 = 6 / 15."
+      ]
+    },
+    "compound-rule-of-three": {
+      "title": "Regla de tres compuesta",
+      "description": "Ingrese dos casos con dos magnitudes cada uno. Vea el resultado del segundo caso y cuánto cambió.",
+      "summary": "Dos magnitudes cambian de un caso al otro.",
+      "fields": {
+        "a1": "Magnitud A, primer caso",
+        "b1": "Magnitud B, primer caso",
+        "r1": "Resultado del primer caso",
+        "a2": "Magnitud A, segundo caso",
+        "b2": "Magnitud B, segundo caso",
+        "relationA": "Relación de la magnitud A",
+        "relationB": "Relación de la magnitud B"
+      },
+      "units": { "percent": "%", "none": "" },
+      "selects": {
+        "relationA": { "direct": "crece con el resultado", "inverse": "cae cuando el resultado crece" },
+        "relationB": { "direct": "crece con el resultado", "inverse": "cae cuando el resultado crece" }
+      },
+      "outputs": { "x": "Resultado del segundo caso", "change": "Variación" },
+      "hints": {
+        "a1": "La primera magnitud del primer caso.",
+        "b1": "La segunda magnitud del primer caso.",
+        "r1": "El resultado del primer caso, que usted ya sabe.",
+        "a2": "La primera magnitud del segundo caso.",
+        "b2": "La segunda magnitud del segundo caso.",
+        "relationA": "Elija directa si más A da más resultado.",
+        "relationB": "Elija directa si más B da más resultado.",
+        "x": "El resultado del segundo caso.",
+        "change": "Cuánto creció o cayó el resultado, en porcentaje."
+      },
+      "formula": {
+        "terms": [
+          "a1, b1 — las magnitudes del primer caso",
+          "r1 — el resultado del primer caso",
+          "a2, b2 — las magnitudes del segundo caso",
+          "x — el resultado del segundo caso"
+        ]
+      },
+      "notes": [
+        "Una magnitud directa crece con el resultado. Una magnitud inversa cae cuando el resultado crece, como los obreros y los días para el mismo trabajo.",
+        "Con una magnitud inversa la cuenta divide en el otro sentido: a1 / a2 en lugar de a2 / a1.",
+        "Dos magnitudes bastan para casi toda cuenta. La misma lógica vale con tres o más."
+      ],
+      "examples": [
+        "2 máquinas hacen 12 piezas en 3 horas. Con 4 máquinas en 5 horas: 12 × (4 / 2) × (5 / 3) = 40 piezas.",
+        "El resultado creció 40 / 12 − 1 = 233,33%.",
+        "Si la magnitud A es inversa, 12 × (2 / 4) × (5 / 3) = 10 piezas, una caída de 16,67%."
+      ]
+    },
+    "quadratic-equation": {
+      "title": "Ecuación de 2º grado",
+      "description": "Ingrese a, b y c de a x² + b x + c = 0. Vea las dos raíces y el delta.",
+      "summary": "Las dos raíces de una ecuación de 2º grado.",
+      "fields": { "a": "a", "b": "b", "c": "c" },
+      "units": { "none": "" },
+      "outputs": { "x1": "Primera raíz", "x2": "Segunda raíz", "delta": "Delta" },
+      "hints": {
+        "a": "El número que multiplica a x². No puede ser cero.",
+        "b": "El número que multiplica a x. Puede ser negativo.",
+        "c": "El número solo. Puede ser negativo.",
+        "x1": "La raíz con el signo de más antes de la raíz cuadrada.",
+        "x2": "La raíz con el signo de menos antes de la raíz cuadrada.",
+        "delta": "b² − 4ac. Un delta negativo no tiene raíz real."
+      },
+      "formula": {
+        "terms": [
+          "a, b, c — los números de la ecuación",
+          "Δ — el delta",
+          "x1, x2 — las dos raíces"
+        ]
+      },
+      "notes": [
+        "Un delta negativo no tiene raíz real, así que la página muestra un guion. Las raíces son números complejos.",
+        "Con a = 0 la ecuación es una recta, no una parábola, y tiene una sola raíz.",
+        "Las dos raíces son iguales cuando el delta es cero."
+      ],
+      "examples": [
+        "x² − 5x + 6 = 0: Δ = 25 − 24 = 1, con x1 = 3 y x2 = 2.",
+        "2x² + 4x − 6 = 0: Δ = 16 + 48 = 64, con x1 = 1 y x2 = −3.",
+        "x² + 2x + 5 = 0: Δ = 4 − 20 = −16, sin raíz real."
+      ]
+    },
+    "paint": {
+      "title": "Pintura",
+      "description": "Ingrese la pared y la pintura. Vea el área, los litros y las latas para comprar.",
+      "summary": "Litros y latas para una pared.",
+      "fields": {
+        "wallWidth": "Ancho de la pared",
+        "wallHeight": "Alto de la pared",
+        "coats": "Manos de pintura",
+        "coverage": "Rendimiento de un litro"
+      },
+      "units": { "meter": "m", "squareMeter": "m²", "liter": "l", "none": "" },
+      "outputs": { "area": "Área de la pared", "liters": "Pintura", "cans": "Latas de 18 l" },
+      "hints": {
+        "wallWidth": "El ancho de la pared, en metros.",
+        "wallHeight": "El alto de la pared, en metros.",
+        "coats": "Cuántas manos de pintura necesita la pared. Dos es lo común.",
+        "coverage": "Cuántos metros cuadrados cubre un litro en una mano. Está escrito en la lata.",
+        "area": "El ancho por el alto.",
+        "liters": "El área por las manos, dividida por el rendimiento de un litro.",
+        "cans": "Los litros divididos por 18, redondeados hacia arriba."
+      },
+      "formula": {
+        "terms": [
+          "largura — el ancho de la pared",
+          "altura — el alto de la pared",
+          "demãos — las manos de pintura",
+          "rendimento — los metros cuadrados de un litro en una mano"
+        ]
+      },
+      "notes": [
+        "El rendimiento está escrito en la lata. Una pintura de buena calidad cubre unos 10 metros cuadrados por litro en una mano.",
+        "Las puertas y ventanas no se descuentan. Si la pared tiene aberturas grandes, calcule el área de ellas y reste.",
+        "El último número redondea las latas hacia arriba, porque la tienda vende latas enteras."
+      ],
+      "examples": [
+        "Una pared de 4 m por 2,8 m tiene 11,2 m².",
+        "Con 2 manos y 10 m² por litro: 11,2 × 2 / 10 = 2,24 litros.",
+        "2,24 litros piden 1 lata de 18 litros."
+      ]
+    },
+    "flooring": {
+      "title": "Piso",
+      "description": "Ingrese la habitación y la caja del piso. Vea el área con la pérdida de los cortes y las cajas para comprar.",
+      "summary": "Cajas de piso para una habitación.",
+      "fields": {
+        "roomWidth": "Ancho de la habitación",
+        "roomLength": "Largo de la habitación",
+        "lossPercent": "Pérdida de los cortes",
+        "boxArea": "Área de una caja"
+      },
+      "units": { "meter": "m", "squareMeter": "m²", "percent": "%", "none": "" },
+      "outputs": { "area": "Área de la habitación", "areaWithLoss": "Área con pérdida", "boxes": "Cajas" },
+      "hints": {
+        "roomWidth": "El ancho de la habitación, en metros.",
+        "roomLength": "El largo de la habitación, en metros.",
+        "lossPercent": "El extra para los cortes y para las piezas que se rompen. 10% es lo común.",
+        "boxArea": "Cuántos metros cuadrados cubre una caja. Está escrito en la caja.",
+        "area": "El ancho por el largo.",
+        "areaWithLoss": "El área más la pérdida de los cortes.",
+        "boxes": "El área con pérdida dividida por el área de una caja, redondeada hacia arriba."
+      },
+      "formula": {
+        "terms": [
+          "largura — el ancho de la habitación",
+          "comprimento — el largo de la habitación",
+          "perda — el extra para los cortes, en porcentaje",
+          "área da caixa — los metros cuadrados de una caja"
+        ]
+      },
+      "notes": [
+        "La pérdida cubre los cortes en las paredes y las piezas que se rompen. Una habitación con muchos rincones necesita más.",
+        "Compre una caja más cuando la cuenta queda cerca de un número redondo, para que una reparación tenga el mismo piso.",
+        "Las cajas se redondean hacia arriba, porque la tienda vende cajas enteras."
+      ],
+      "examples": [
+        "Una habitación de 4 m por 5 m tiene 20 m².",
+        "Con 10% de pérdida: 20 × 1,1 = 22 m².",
+        "Con cajas de 2,5 m²: 22 / 2,5 = 8,8, así que 9 cajas."
+      ]
+    },
+    "appliance-energy": {
+      "title": "Consumo de aparato",
+      "description": "Ingrese la potencia del aparato, las horas de uso y el precio del kWh. Vea la energía y el costo.",
+      "summary": "Energía y costo de un aparato.",
+      "fields": {
+        "power": "Potencia",
+        "hoursPerDay": "Horas por día",
+        "days": "Días",
+        "price": "Precio del kWh"
+      },
+      "units": { "watt": "W", "hour": "h", "kilowattHour": "kWh", "currency": "R$", "none": "" },
+      "outputs": {
+        "periodKwh": "Energía en el período",
+        "cost": "Costo en el período",
+        "yearlyCost": "Costo en un año"
+      },
+      "hints": {
+        "power": "La potencia en watts, escrita en la etiqueta del aparato.",
+        "hoursPerDay": "Cuántas horas funciona el aparato en un día.",
+        "days": "Los días del período, casi siempre los 30 días del mes.",
+        "price": "El precio de un kilovatio-hora en su factura de luz.",
+        "periodKwh": "La potencia por las horas y los días, dividida por 1000.",
+        "cost": "La energía del período por el precio del kWh.",
+        "yearlyCost": "El mismo uso en los 365 días del año."
+      },
+      "formula": {
+        "terms": [
+          "potência — la potencia en watts",
+          "horas — las horas de uso en un día",
+          "dias — los días del período",
+          "preço — el precio de un kilovatio-hora"
+        ]
+      },
+      "notes": [
+        "1000 watts por una hora es un kilovatio-hora, la unidad de la factura de luz.",
+        "La etiqueta muestra la potencia del uso máximo. Un aparato que calienta agua queda en el máximo durante todo el uso.",
+        "El precio del kWh cambia con el estado y con las banderas de la factura."
+      ],
+      "examples": [
+        "Una ducha de 2.000 W por 2 horas en 30 días: 2.000 × 2 × 30 / 1000 = 120 kWh.",
+        "Con el kWh a R$ 0,95: 120 × 0,95 = R$ 114,00.",
+        "Las mismas 2 horas por día en los 365 días del año cuestan R$ 1.387,00."
+      ]
     }
   }
 }

@@ -850,6 +850,240 @@
         { "key": "basal", "unit": "kilocalorie", "emphasis": true },
         { "key": "dailyCalories", "unit": "kilocalorie" }
       ]
+    },
+    {
+      "slug": "pj-vs-clt",
+      "group": "work",
+      "order": 6,
+      "icon": "work/pj-vs-clt.svg",
+      "country": "br",
+      "tablesYear": 2026,
+      "fields": [
+        { "key": "cltSalary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 8000, "required": true },
+        { "key": "pjRevenue", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 8000, "required": true },
+        { "key": "taxRate", "type": "number", "unit": "percent", "min": 0, "max": 100, "step": 0.5, "default": 6, "required": true },
+        { "key": "accountingFee", "type": "number", "unit": "currency", "min": 0, "step": 50, "default": 300, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var>",
+          "<var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var> − <var>contador</var>"
+        ]
+      },
+      "outputs": [
+        { "key": "cltNet", "unit": "currency" },
+        { "key": "pjNet", "unit": "currency" },
+        { "key": "difference", "unit": "currency", "emphasis": true },
+        { "key": "cltBenefits", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "overtime",
+      "group": "work",
+      "order": 7,
+      "icon": "work/overtime.svg",
+      "country": "br",
+      "tablesYear": 2026,
+      "fields": [
+        { "key": "monthlySalary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true },
+        { "key": "monthlyHours", "type": "number", "unit": "none", "min": 1, "max": 744, "step": 10, "default": 220, "required": true },
+        { "key": "hours50", "type": "number", "unit": "none", "min": 0, "max": 300, "step": 1, "default": 10, "required": true },
+        { "key": "hours100", "type": "number", "unit": "none", "min": 0, "max": 300, "step": 1, "default": 0, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>hora</var> = <var>salário</var> / <var>horas</var>",
+          "<var>extra</var> = 1,5 × <var>hora</var> × <var>h</var><sub>50</sub> + 2 × <var>hora</var> × <var>h</var><sub>100</sub>"
+        ]
+      },
+      "outputs": [
+        { "key": "hourlyRate", "unit": "currency" },
+        { "key": "pay50", "unit": "currency" },
+        { "key": "pay100", "unit": "currency" },
+        { "key": "total", "unit": "currency", "emphasis": true }
+      ]
+    },
+    {
+      "slug": "vacation-pay",
+      "group": "work",
+      "order": 8,
+      "icon": "work/vacation-pay.svg",
+      "country": "br",
+      "fields": [
+        { "key": "monthlySalary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true },
+        { "key": "days", "type": "number", "unit": "none", "min": 1, "max": 30, "step": 1, "default": 30, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>férias</var> = <var>salário</var> × <var>dias</var> / 30",
+          "<var>terço</var> = <var>férias</var> / 3",
+          "<var>total</var> = <var>férias</var> + <var>terço</var>"
+        ]
+      },
+      "outputs": [
+        { "key": "vacationPay", "unit": "currency" },
+        { "key": "third", "unit": "currency" },
+        { "key": "total", "unit": "currency", "emphasis": true }
+      ]
+    },
+    {
+      "slug": "data",
+      "group": "units",
+      "order": 12,
+      "icon": "units/data.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "gigabyte", "options": ["bit", "byte", "kilobyte", "megabyte", "gigabyte", "terabyte"] } }
+      ],
+      "formula": {
+        "lines": [
+          "<var>bytes</var> = <var>valor</var> × <var>fator</var>",
+          "1 KB = 1.024 bytes, 1 MB = 1.024 KB"
+        ]
+      },
+      "outputs": [
+        { "key": "bytes", "unit": "byte", "emphasis": true },
+        { "key": "kilobytes", "unit": "kilobyte" },
+        { "key": "megabytes", "unit": "megabyte" },
+        { "key": "gigabytes", "unit": "gigabyte" },
+        { "key": "terabytes", "unit": "terabyte" },
+        { "key": "bits", "unit": "bit" }
+      ]
+    },
+    {
+      "slug": "rule-of-three",
+      "group": "math",
+      "order": 4,
+      "icon": "math/rule-of-three.svg",
+      "fields": [
+        { "key": "a", "type": "number", "unit": "none", "step": 1, "default": 4, "required": true },
+        { "key": "b", "type": "number", "unit": "none", "step": 1, "default": 10, "required": true },
+        { "key": "c", "type": "number", "unit": "none", "step": 1, "default": 6, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>a</var> / <var>b</var> = <var>c</var> / <var>x</var>",
+          "<var>x</var> = <var>b</var> × <var>c</var> / <var>a</var>"
+        ]
+      },
+      "outputs": [{ "key": "x", "unit": "none", "emphasis": true }]
+    },
+    {
+      "slug": "compound-rule-of-three",
+      "group": "math",
+      "order": 5,
+      "icon": "math/compound-rule-of-three.svg",
+      "fields": [
+        { "key": "a1", "type": "number", "unit": "none", "step": 1, "default": 2, "required": true },
+        { "key": "b1", "type": "number", "unit": "none", "step": 1, "default": 3, "required": true },
+        { "key": "r1", "type": "number", "unit": "none", "step": 1, "default": 12, "required": true },
+        { "key": "a2", "type": "number", "unit": "none", "step": 1, "default": 4, "required": true },
+        { "key": "b2", "type": "number", "unit": "none", "step": 1, "default": 5, "required": true },
+        { "key": "relationA", "type": "select", "select": { "key": "relationA", "default": "direct", "options": ["direct", "inverse"] } },
+        { "key": "relationB", "type": "select", "select": { "key": "relationB", "default": "direct", "options": ["direct", "inverse"] } }
+      ],
+      "formula": {
+        "lines": [
+          "<var>x</var> = <var>r</var><sub>1</sub> × (<var>a</var><sub>2</sub> / <var>a</var><sub>1</sub>) × (<var>b</var><sub>2</sub> / <var>b</var><sub>1</sub>)",
+          "ligação inversa: troca a divisão, <var>a</var><sub>1</sub> / <var>a</var><sub>2</sub>"
+        ]
+      },
+      "outputs": [
+        { "key": "x", "unit": "none", "emphasis": true },
+        { "key": "change", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "quadratic-equation",
+      "group": "math",
+      "order": 6,
+      "icon": "math/quadratic-equation.svg",
+      "fields": [
+        { "key": "a", "type": "number", "unit": "none", "min": -100, "max": 100, "step": 1, "default": 1, "required": true },
+        { "key": "b", "type": "number", "unit": "none", "min": -100, "max": 100, "step": 1, "default": -5, "required": true },
+        { "key": "c", "type": "number", "unit": "none", "min": -100, "max": 100, "step": 1, "default": 6, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "Δ = <var>b</var><sup>2</sup> − 4<var>a</var><var>c</var>",
+          "<var>x</var> = (−<var>b</var> ± √Δ) / 2<var>a</var>"
+        ]
+      },
+      "outputs": [
+        { "key": "x1", "unit": "none", "emphasis": true },
+        { "key": "x2", "unit": "none" },
+        { "key": "delta", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "paint",
+      "group": "utilities",
+      "order": 4,
+      "icon": "utilities/paint.svg",
+      "fields": [
+        { "key": "wallWidth", "type": "number", "unit": "meter", "min": 0.1, "max": 100, "step": 0.5, "default": 4, "required": true },
+        { "key": "wallHeight", "type": "number", "unit": "meter", "min": 0.1, "max": 20, "step": 0.1, "default": 2.8, "required": true },
+        { "key": "coats", "type": "number", "unit": "none", "min": 1, "max": 5, "step": 1, "default": 2, "required": true },
+        { "key": "coverage", "type": "number", "unit": "squareMeter", "min": 1, "max": 30, "step": 1, "default": 10, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>área</var> = <var>largura</var> × <var>altura</var>",
+          "<var>litros</var> = <var>área</var> × <var>demãos</var> / <var>rendimento</var>"
+        ]
+      },
+      "outputs": [
+        { "key": "area", "unit": "squareMeter" },
+        { "key": "liters", "unit": "liter", "emphasis": true },
+        { "key": "cans", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "flooring",
+      "group": "utilities",
+      "order": 5,
+      "icon": "utilities/flooring.svg",
+      "fields": [
+        { "key": "roomWidth", "type": "number", "unit": "meter", "min": 0.1, "max": 100, "step": 0.1, "default": 4, "required": true },
+        { "key": "roomLength", "type": "number", "unit": "meter", "min": 0.1, "max": 100, "step": 0.1, "default": 5, "required": true },
+        { "key": "lossPercent", "type": "number", "unit": "percent", "min": 0, "max": 50, "step": 1, "default": 10, "required": true },
+        { "key": "boxArea", "type": "number", "unit": "squareMeter", "min": 0.1, "max": 20, "step": 0.1, "default": 2.5, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>área</var> = <var>largura</var> × <var>comprimento</var>",
+          "<var>área</var><sub>perda</sub> = <var>área</var> × (1 + <var>perda</var> / 100)",
+          "<var>caixas</var> = <var>área</var><sub>perda</sub> / <var>área da caixa</var>"
+        ]
+      },
+      "outputs": [
+        { "key": "area", "unit": "squareMeter" },
+        { "key": "areaWithLoss", "unit": "squareMeter", "emphasis": true },
+        { "key": "boxes", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "appliance-energy",
+      "group": "utilities",
+      "order": 6,
+      "icon": "utilities/appliance-energy.svg",
+      "fields": [
+        { "key": "power", "type": "number", "unit": "watt", "min": 1, "max": 20000, "step": 100, "default": 2000, "required": true },
+        { "key": "hoursPerDay", "type": "number", "unit": "hour", "min": 0, "max": 24, "step": 1, "default": 2, "required": true },
+        { "key": "days", "type": "number", "unit": "none", "min": 1, "max": 31, "step": 1, "default": 30, "required": true },
+        { "key": "price", "type": "number", "unit": "currency", "min": 0, "step": 0.05, "default": 0.95, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>kWh</var> = <var>potência</var> × <var>horas</var> × <var>dias</var> / 1000",
+          "<var>custo</var> = <var>kWh</var> × <var>preço</var>"
+        ]
+      },
+      "outputs": [
+        { "key": "periodKwh", "unit": "kilowattHour" },
+        { "key": "cost", "unit": "currency", "emphasis": true },
+        { "key": "yearlyCost", "unit": "currency" }
+      ]
     }
   ]
 }

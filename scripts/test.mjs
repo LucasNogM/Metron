@@ -32,6 +32,16 @@ const { compute: length } = await import("../assets/calc/units/length.js");
 const { compute: mass } = await import("../assets/calc/units/mass.js");
 const { compute: temperature } = await import("../assets/calc/units/temperature.js");
 const { compute: factorial } = await import("../assets/calc/math/factorial.js");
+const { compute: dataSize } = await import("../assets/calc/units/data.js");
+const { compute: ruleOfThree } = await import("../assets/calc/math/rule-of-three.js");
+const { compute: compoundRuleOfThree } = await import("../assets/calc/math/compound-rule-of-three.js");
+const { compute: quadratic } = await import("../assets/calc/math/quadratic-equation.js");
+const { compute: overtime } = await import("../assets/calc/work/overtime.js");
+const { compute: vacation } = await import("../assets/calc/work/vacation-pay.js");
+const { compute: pjVsClt } = await import("../assets/calc/work/pj-vs-clt.js");
+const { compute: paint } = await import("../assets/calc/utilities/paint.js");
+const { compute: flooring } = await import("../assets/calc/utilities/flooring.js");
+const { compute: applianceEnergy } = await import("../assets/calc/utilities/appliance-energy.js");
 
 let checks = 0;
 
@@ -125,5 +135,49 @@ near(temperature({ value: 100, fromUnit: "celsius" }).fahrenheit, 212, 1e-9, "10
 near(temperature({ value: 32, fromUnit: "fahrenheit" }).celsius, 0, 1e-9, "32 F in C");
 near(factorial({ number: 10 }).factorial, 3628800, 0, "10 factorial");
 near(factorial({ number: 10 }).digits, 7, 0, "digits of 10 factorial");
+
+/* ---------- New calculators ---------- */
+
+near(dataSize({ value: 1, fromUnit: "gigabyte" }).megabytes, 1024, 0, "one gigabyte in megabytes");
+near(dataSize({ value: 1, fromUnit: "byte" }).bits, 8, 0, "one byte in bits");
+near(dataSize({ value: 500, fromUnit: "megabyte" }).bytes, 524288000, 0, "500 megabytes in bytes");
+
+near(ruleOfThree({ a: 4, b: 10, c: 6 }).x, 15, 0, "rule of three 4, 10, 6");
+assert.ok(Number.isNaN(ruleOfThree({ a: 0, b: 10, c: 6 }).x), "rule of three with a = 0");
+checks += 1;
+near(
+  compoundRuleOfThree({ a1: 2, b1: 3, r1: 12, a2: 4, b2: 5, relationA: "direct", relationB: "direct" }).x,
+  40,
+  1e-9,
+  "compound rule of three, direct"
+);
+near(
+  compoundRuleOfThree({ a1: 2, b1: 3, r1: 12, a2: 4, b2: 5, relationA: "inverse", relationB: "direct" }).x,
+  10,
+  1e-9,
+  "compound rule of three, inverse"
+);
+
+near(quadratic({ a: 1, b: -5, c: 6 }).x1, 3, 0, "quadratic root 3");
+near(quadratic({ a: 1, b: -5, c: 6 }).x2, 2, 0, "quadratic root 2");
+near(quadratic({ a: 1, b: 2, c: 5 }).delta, -16, 0, "quadratic negative delta");
+assert.ok(Number.isNaN(quadratic({ a: 1, b: 2, c: 5 }).x1), "no real root");
+checks += 1;
+
+near(overtime({ monthlySalary: 2200, monthlyHours: 220, hours50: 10, hours100: 4 }).hourlyRate, 10, 1e-9, "hour of 2200");
+near(overtime({ monthlySalary: 2200, monthlyHours: 220, hours50: 10, hours100: 4 }).total, 230, 1e-9, "overtime total");
+near(vacation({ monthlySalary: 3000, days: 30 }).total, 4000, 1e-9, "vacation of 30 days");
+near(vacation({ monthlySalary: 3000, days: 15 }).third, 500, 1e-9, "vacation third of 15 days");
+
+// CLT of 5,000 has no income tax in 2026, so the net is 5,000 minus the INSS.
+near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, accountingFee: 300 }).cltNet, 5000 - inssOn(5000), 0.001, "PJ vs CLT net of 5000");
+near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, accountingFee: 300 }).pjNet, 4400, 1e-9, "PJ net of 5000");
+
+near(paint({ wallWidth: 4, wallHeight: 2.8, coats: 2, coverage: 10 }).area, 11.2, 1e-9, "paint area");
+near(paint({ wallWidth: 4, wallHeight: 2.8, coats: 2, coverage: 10 }).cans, 1, 0, "paint cans");
+near(flooring({ roomWidth: 4, roomLength: 5, lossPercent: 10, boxArea: 2.5 }).areaWithLoss, 22, 1e-9, "floor with loss");
+near(flooring({ roomWidth: 4, roomLength: 5, lossPercent: 10, boxArea: 2.5 }).boxes, 9, 0, "floor boxes");
+near(applianceEnergy({ power: 2000, hoursPerDay: 2, days: 30, price: 0.95 }).periodKwh, 120, 1e-9, "energy of 2000 W");
+near(applianceEnergy({ power: 2000, hoursPerDay: 2, days: 30, price: 0.95 }).cost, 114, 1e-9, "energy cost");
 
 console.log(`ok — ${checks} checks`);

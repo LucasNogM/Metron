@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.pressure.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.pressure.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pressure — Metron</title>
+  <meta name="description" content="Enter a pressure and its unit. See the same pressure in pascals, bars, atmospheres, psi and torr.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/pressure.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.pressure.title">Pressure</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8v8.4"/>
+  <path d="M9.2 9 12 11.8 14.8 9"/>
+  <path d="M4.2 14.6h15.6"/>
+  <path d="M6.2 14.6v5.4h11.6v-5.4"/>
+  <path d="M2.8 20.4h18.4"/>
+</svg><span data-i18n="calculators.pressure.title">Pressure</span></h1>
+    <p data-i18n="calculators.pressure.description">Enter a pressure and its unit. See the same pressure in pascals, bars, atmospheres, psi and torr.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="pressure" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.pressure.fields.value">Pressure</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-value" data-i18n="calculators.pressure.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.pressure.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-fromUnit" data-i18n="calculators.pressure.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.pressure.fields.fromUnit">
+              <option value="pascal" data-i18n="calculators.pressure.selects.fromUnit.pascal">pascal</option>
+              <option value="bar" data-i18n="calculators.pressure.selects.fromUnit.bar">bar</option>
+              <option value="atmosphere" selected data-i18n="calculators.pressure.selects.fromUnit.atmosphere">atmosphere</option>
+              <option value="psi" data-i18n="calculators.pressure.selects.fromUnit.psi">psi</option>
+              <option value="torr" data-i18n="calculators.pressure.selects.fromUnit.torr">torr</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.pressure.outputs.pascals">Pascals</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-pascals" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-pascals" data-i18n="calculators.pressure.hints.pascals">The base unit of pressure.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="pascals">—</span><span class="out-unit" data-i18n="calculators.pressure.units.pascal">Pa</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pressure.outputs.bars">Bars</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-bars" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-bars" data-i18n="calculators.pressure.hints.bars">One bar is 100,000 pascals.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="bars">—</span><span class="out-unit" data-i18n="calculators.pressure.units.bar">bar</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pressure.outputs.atmospheres">Atmospheres</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-atmospheres" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-atmospheres" data-i18n="calculators.pressure.hints.atmospheres">One atmosphere is 101,325 pascals.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="atmospheres">—</span><span class="out-unit" data-i18n="calculators.pressure.units.atmosphere">atm</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pressure.outputs.psi">Psi</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-psi" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-psi" data-i18n="calculators.pressure.hints.psi">One psi is 6,894.76 pascals, a pound per square inch.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="psi">—</span><span class="out-unit" data-i18n="calculators.pressure.units.psi">psi</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.pressure.outputs.torr">Torr</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-pressure-torr" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-pressure-torr" data-i18n="calculators.pressure.hints.torr">One torr is 133.32 pascals.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="torr">—</span><span class="out-unit" data-i18n="calculators.pressure.units.torr">Torr</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>Pa</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>atm</var> = <var>Pa</var> / 101.325</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.pressure.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.pressure.formula.terms.1">fator — how many pascals one unit has</li>
+          <li data-i18n="calculators.pressure.formula.terms.2">Pa — the pressure in pascals</li>
+          <li data-i18n="calculators.pressure.formula.terms.3">atm — the pressure in atmospheres</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.pressure.notes.0">One atmosphere is 101,325 pascals, 1.01325 bar or 14.696 psi.</p>
+        <p data-i18n="calculators.pressure.notes.1">One bar is 100,000 pascals.</p>
+        <p data-i18n="calculators.pressure.notes.2">The pressure of the tyres of a car is about 30 psi, or 2 bar.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.pressure.examples.0">1 atmosphere is 101,325 pascals.</li>
+          <li data-i18n="calculators.pressure.examples.1">1 atmosphere is 14.696 psi, because 101,325 / 6,894.76 = 14.696.</li>
+          <li data-i18n="calculators.pressure.examples.2">2 bar are 200,000 pascals.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/pressure.js"></script>
+</body>
+</html>

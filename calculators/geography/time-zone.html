@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.time-zone.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.time-zone.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time zone — Metron</title>
+  <meta name="description" content="Enter a time and the UTC offset of two places. See the time in the second place.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/geography/time-zone.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="geography">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a> /
+    <span data-i18n="calculators.time-zone.title">Time zone</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="10.2" cy="11.4" r="7.2"/>
+  <path d="M3 11.4h14.4"/>
+  <path d="M10.2 4.2c2 2 3.1 4.5 3.1 7.2s-1.1 5.2-3.1 7.2c-2-2-3.1-4.5-3.1-7.2s1.1-5.2 3.1-7.2Z"/>
+  <circle cx="17.4" cy="17.6" r="4"/>
+  <path d="M17.4 15.4v2.4l1.6 1"/>
+</svg><span data-i18n="calculators.time-zone.title">Time zone</span></h1>
+    <p data-i18n="calculators.time-zone.description">Enter a time and the UTC offset of two places. See the time in the second place.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="time-zone" novalidate>
+      <div class="field">
+        <label for="f-hours"><span data-i18n="calculators.time-zone.fields.hours">Hour</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-zone-hours" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-zone-hours" data-i18n="calculators.time-zone.hints.hours">The hour of the day, from 0 to 23.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-hours" name="hours" type="text" inputmode="decimal"
+                   data-key="hours" data-unit="hour" data-required="true" data-min="0" data-max="23" value="14"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.time-zone.units.hour">h</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="hours" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-minutes"><span data-i18n="calculators.time-zone.fields.minutes">Minutes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-zone-minutes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-zone-minutes" data-i18n="calculators.time-zone.hints.minutes">The minutes, from 0 to 59.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-minutes" name="minutes" type="text" inputmode="decimal"
+                   data-key="minutes" data-unit="minute" data-required="true" data-min="0" data-max="59" value="30"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.time-zone.units.minute">min</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="minutes" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-fromOffset"><span data-i18n="calculators.time-zone.fields.fromOffset">UTC offset of the first place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-zone-fromOffset" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-zone-fromOffset" data-i18n="calculators.time-zone.hints.fromOffset">How many hours the first place is from UTC. São Paulo is −3.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-fromOffset" name="fromOffset" type="text" inputmode="decimal"
+                   data-key="fromOffset" data-unit="hour" data-required="true" data-min="-12" data-max="14" value="-3"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.time-zone.units.hour">h</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="fromOffset" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-toOffset"><span data-i18n="calculators.time-zone.fields.toOffset">UTC offset of the second place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-zone-toOffset" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-zone-toOffset" data-i18n="calculators.time-zone.hints.toOffset">How many hours the second place is from UTC. London is 0 and Tokyo is +9.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-toOffset" name="toOffset" type="text" inputmode="decimal"
+                   data-key="toOffset" data-unit="hour" data-required="true" data-min="-12" data-max="14" value="3"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.time-zone.units.hour">h</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="toOffset" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.time-zone.outputs.convertedTime">Time in the second place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-zone-convertedTime" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-zone-convertedTime" data-i18n="calculators.time-zone.hints.convertedTime">The same instant, in the clock of the second place.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="convertedTime">—</span><span class="out-unit" data-i18n="calculators.time-zone.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.time-zone.outputs.dayOffset">Days added</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-zone-dayOffset" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-zone-dayOffset" data-i18n="calculators.time-zone.hints.dayOffset">1 means the next day and −1 means the day before.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="dayOffset">—</span><span class="out-unit" data-i18n="calculators.time-zone.units.none"></span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>t</var><sub>2</sub> = <var>t</var><sub>1</sub> + (<var>UTC</var><sub>2</sub> − <var>UTC</var><sub>1</sub>)</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.time-zone.formula.terms.0">t2 — the time in the second place</li>
+          <li data-i18n="calculators.time-zone.formula.terms.1">t1 — the time in the first place</li>
+          <li data-i18n="calculators.time-zone.formula.terms.2">UTC — the offset of each place from Greenwich</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.time-zone.notes.0">The offsets are fixed numbers, so the daylight saving time is not inside the count.</p>
+        <p data-i18n="calculators.time-zone.notes.1">The result uses the 24-hour clock.</p>
+        <p data-i18n="calculators.time-zone.notes.2">When the hour passes midnight, the day changes and the result shows it.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.time-zone.examples.0">14:30 in São Paulo (UTC−3) is 20:30 in London (UTC 0).</li>
+          <li data-i18n="calculators.time-zone.examples.1">23:30 in São Paulo is 08:30 of the next day in Tokyo (UTC+9), so the days added is 1.</li>
+          <li data-i18n="calculators.time-zone.examples.2">08:00 in Tokyo is 23:00 of the day before in São Paulo, so the days added is −1.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/time-zone.js"></script>
+</body>
+</html>

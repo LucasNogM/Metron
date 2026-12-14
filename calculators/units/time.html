@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.time.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.time.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time — Metron</title>
+  <meta name="description" content="Enter a time span and its unit. See the same span in seconds, minutes, hours, days and weeks.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/time.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.time.title">Time</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M6.4 2.8h11.2"/>
+  <path d="M6.4 21.2h11.2"/>
+  <path d="M6.4 2.8v2.4c0 2.6 5.6 4.4 5.6 6.8s-5.6 4.2-5.6 6.8v2.4"/>
+  <path d="M17.6 2.8v2.4c0 2.6-5.6 4.4-5.6 6.8s5.6 4.2 5.6 6.8v2.4"/>
+</svg><span data-i18n="calculators.time.title">Time</span></h1>
+    <p data-i18n="calculators.time.description">Enter a time span and its unit. See the same span in seconds, minutes, hours, days and weeks.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="time" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.time.fields.value">Time</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-value" data-i18n="calculators.time.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.time.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-fromUnit" data-i18n="calculators.time.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.time.fields.fromUnit">
+              <option value="second" data-i18n="calculators.time.selects.fromUnit.second">second</option>
+              <option value="minute" data-i18n="calculators.time.selects.fromUnit.minute">minute</option>
+              <option value="hour" selected data-i18n="calculators.time.selects.fromUnit.hour">hour</option>
+              <option value="day" data-i18n="calculators.time.selects.fromUnit.day">day</option>
+              <option value="week" data-i18n="calculators.time.selects.fromUnit.week">week</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.time.outputs.seconds">Seconds</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-seconds" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-seconds" data-i18n="calculators.time.hints.seconds">The base unit of time.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="seconds">—</span><span class="out-unit" data-i18n="calculators.time.units.second">s</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.time.outputs.minutes">Minutes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-minutes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-minutes" data-i18n="calculators.time.hints.minutes">One minute is 60 seconds.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="minutes">—</span><span class="out-unit" data-i18n="calculators.time.units.minute">min</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.time.outputs.hours">Hours</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-hours" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-hours" data-i18n="calculators.time.hints.hours">One hour is 3,600 seconds.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="hours">—</span><span class="out-unit" data-i18n="calculators.time.units.hour">h</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.time.outputs.days">Days</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-days" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-days" data-i18n="calculators.time.hints.days">One day is 86,400 seconds.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="days">—</span><span class="out-unit" data-i18n="calculators.time.units.day">d</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.time.outputs.weeks">Weeks</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-time-weeks" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-time-weeks" data-i18n="calculators.time.hints.weeks">One week is 7 days.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="weeks">—</span><span class="out-unit" data-i18n="calculators.time.units.week">wk</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>s</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>h</var> = <var>s</var> / 3.600</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.time.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.time.formula.terms.1">fator — how many seconds one unit has</li>
+          <li data-i18n="calculators.time.formula.terms.2">s — the time in seconds</li>
+          <li data-i18n="calculators.time.formula.terms.3">h — the time in hours</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.time.notes.0">One day has 24 hours, 1,440 minutes and 86,400 seconds.</p>
+        <p data-i18n="calculators.time.notes.1">One week has 7 days and 168 hours.</p>
+        <p data-i18n="calculators.time.notes.2">The year is not in the list, because it has 365 or 366 days.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.time.examples.0">1 hour is 60 minutes and 3,600 seconds.</li>
+          <li data-i18n="calculators.time.examples.1">1 day is 24 hours.</li>
+          <li data-i18n="calculators.time.examples.2">1 week is 168 hours, because 7 × 24 = 168.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/time.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.coordinates-conversion.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.coordinates-conversion.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinates in degrees, minutes and seconds — Metron</title>
+  <meta name="description" content="Enter a latitude and a longitude in decimal degrees. See them in degrees, minutes and seconds.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/geography/coordinates-conversion.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="geography">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a> /
+    <span data-i18n="calculators.coordinates-conversion.title">Coordinates in degrees, minutes and seconds</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M9.6 4.2a5 5 0 0 1 5 5c0 3.2-5 9.2-5 9.2s-5-6-5-9.2a5 5 0 0 1 5-5Z"/>
+  <circle cx="9.6" cy="9" r="1.7"/>
+  <circle cx="19" cy="5" r="1.5"/>
+  <path d="M15.4 14.6h4.4"/>
+  <path d="M17.6 12.6l2 2-2 2"/>
+</svg><span data-i18n="calculators.coordinates-conversion.title">Coordinates in degrees, minutes and seconds</span></h1>
+    <p data-i18n="calculators.coordinates-conversion.description">Enter a latitude and a longitude in decimal degrees. See them in degrees, minutes and seconds.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="coordinates-conversion" novalidate>
+      <div class="field">
+        <label for="f-latitude"><span data-i18n="calculators.coordinates-conversion.fields.latitude">Latitude</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-coordinates-conversion-latitude" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-coordinates-conversion-latitude" data-i18n="calculators.coordinates-conversion.hints.latitude">From −90 at the South Pole to 90 at the North Pole. A negative value is south.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-latitude" name="latitude" type="text" inputmode="decimal"
+                   data-key="latitude" data-unit="degree" data-required="true" data-min="-90" data-max="90" value="-23.55"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.coordinates-conversion.units.degree">°</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="latitude" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-longitude"><span data-i18n="calculators.coordinates-conversion.fields.longitude">Longitude</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-coordinates-conversion-longitude" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-coordinates-conversion-longitude" data-i18n="calculators.coordinates-conversion.hints.longitude">From −180 to 180. A negative value is west of Greenwich.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-longitude" name="longitude" type="text" inputmode="decimal"
+                   data-key="longitude" data-unit="degree" data-required="true" data-min="-180" data-max="180" value="-46.63"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.coordinates-conversion.units.degree">°</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="longitude" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.coordinates-conversion.outputs.latitudeDms">Latitude</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-coordinates-conversion-latitudeDms" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-coordinates-conversion-latitudeDms" data-i18n="calculators.coordinates-conversion.hints.latitudeDms">The same latitude, with degrees, minutes and seconds.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="latitudeDms">—</span><span class="out-unit" data-i18n="calculators.coordinates-conversion.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.coordinates-conversion.outputs.longitudeDms">Longitude</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-coordinates-conversion-longitudeDms" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-coordinates-conversion-longitudeDms" data-i18n="calculators.coordinates-conversion.hints.longitudeDms">The same longitude, with degrees, minutes and seconds.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="longitudeDms">—</span><span class="out-unit" data-i18n="calculators.coordinates-conversion.units.none"></span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>graus</var> = ⌊|<var>x</var>|⌋</p>
+          <p class="formula-line"><var>minutos</var> = ⌊(|<var>x</var>| − <var>graus</var>) × 60⌋</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.coordinates-conversion.formula.terms.0">x — the value in decimal degrees</li>
+          <li data-i18n="calculators.coordinates-conversion.formula.terms.1">graus — the whole degrees</li>
+          <li data-i18n="calculators.coordinates-conversion.formula.terms.2">minutos — the minutes of the degree</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.coordinates-conversion.notes.0">One degree has 60 minutes and one minute has 60 seconds.</p>
+        <p data-i18n="calculators.coordinates-conversion.notes.1">The sign of the number becomes a letter: N or S for the latitude, E or W for the longitude.</p>
+        <p data-i18n="calculators.coordinates-conversion.notes.2">To go back, divide the minutes by 60 and the seconds by 3,600, then add them to the degrees.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.coordinates-conversion.examples.0">−23.55° is 23° 33′ 0.0″ S, because 0.55 × 60 = 33.</li>
+          <li data-i18n="calculators.coordinates-conversion.examples.1">−46.63° is 46° 37′ 48.0″ W, because 0.63 × 60 = 37.8 and 0.8 × 60 = 48.</li>
+          <li data-i18n="calculators.coordinates-conversion.examples.2">0° stays 0° 0′ 0.0″.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/coordinates-conversion.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.energy.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.energy.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy — Metron</title>
+  <meta name="description" content="Enter an amount of energy and its unit. See the same amount in joules, kilojoules, kilocalories, kilowatt hours and BTU.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/energy.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.energy.title">Energy</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M13.4 2.6 5.8 13.4h5.6l-1.4 8 7.8-11.4h-5.6Z"/>
+</svg><span data-i18n="calculators.energy.title">Energy</span></h1>
+    <p data-i18n="calculators.energy.description">Enter an amount of energy and its unit. See the same amount in joules, kilojoules, kilocalories, kilowatt hours and BTU.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="energy" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.energy.fields.value">Energy</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-value" data-i18n="calculators.energy.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.energy.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-fromUnit" data-i18n="calculators.energy.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.energy.fields.fromUnit">
+              <option value="joule" data-i18n="calculators.energy.selects.fromUnit.joule">joule</option>
+              <option value="kilojoule" data-i18n="calculators.energy.selects.fromUnit.kilojoule">kilojoule</option>
+              <option value="calorie" data-i18n="calculators.energy.selects.fromUnit.calorie">calorie</option>
+              <option value="kilocalorie" selected data-i18n="calculators.energy.selects.fromUnit.kilocalorie">kilocalorie</option>
+              <option value="wattHour" data-i18n="calculators.energy.selects.fromUnit.wattHour">watt hour</option>
+              <option value="kilowattHour" data-i18n="calculators.energy.selects.fromUnit.kilowattHour">kilowatt hour</option>
+              <option value="btu" data-i18n="calculators.energy.selects.fromUnit.btu">BTU</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.energy.outputs.joules">Joules</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-joules" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-joules" data-i18n="calculators.energy.hints.joules">The base unit of energy.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="joules">—</span><span class="out-unit" data-i18n="calculators.energy.units.joule">J</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.energy.outputs.kilojoules">Kilojoules</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-kilojoules" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-kilojoules" data-i18n="calculators.energy.hints.kilojoules">One kilojoule is 1,000 joules.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="kilojoules">—</span><span class="out-unit" data-i18n="calculators.energy.units.kilojoule">kJ</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.energy.outputs.kilocalories">Kilocalories</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-kilocalories" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-kilocalories" data-i18n="calculators.energy.hints.kilocalories">One kilocalorie is 4,184 joules. It is the calorie of the food labels.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="kilocalories">—</span><span class="out-unit" data-i18n="calculators.energy.units.kilocalorie">kcal</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.energy.outputs.kilowattHours">Kilowatt hours</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-kilowattHours" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-kilowattHours" data-i18n="calculators.energy.hints.kilowattHours">One kilowatt hour is 3,600,000 joules, the unit of the electricity bill.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="kilowattHours">—</span><span class="out-unit" data-i18n="calculators.energy.units.kilowattHour">kWh</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.energy.outputs.btu">BTU</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-energy-btu" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-energy-btu" data-i18n="calculators.energy.hints.btu">One BTU is 1,055.06 joules.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="btu">—</span><span class="out-unit" data-i18n="calculators.energy.units.btu">BTU</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>J</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>kWh</var> = <var>J</var> / 3.600.000</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.energy.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.energy.formula.terms.1">fator — how many joules one unit has</li>
+          <li data-i18n="calculators.energy.formula.terms.2">J — the energy in joules</li>
+          <li data-i18n="calculators.energy.formula.terms.3">kWh — the energy in kilowatt hours</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.energy.notes.0">One kilocalorie is 4,184 joules. It is the calorie of the food labels.</p>
+        <p data-i18n="calculators.energy.notes.1">One kilowatt hour is 3,600,000 joules, the unit of the electricity bill.</p>
+        <p data-i18n="calculators.energy.notes.2">One BTU is 1,055.06 joules, a unit of air conditioners.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.energy.examples.0">1 kilocalorie is 4,184 joules.</li>
+          <li data-i18n="calculators.energy.examples.1">1 kilocalorie is 4.184 kilojoules.</li>
+          <li data-i18n="calculators.energy.examples.2">1 kilowatt hour is 860.42 kilocalories, because 3,600,000 / 4,184 = 860.42.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/energy.js"></script>
+</body>
+</html>

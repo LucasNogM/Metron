@@ -343,6 +343,72 @@
       ]
     },
     {
+      "slug": "age",
+      "group": "calendar",
+      "order": 2,
+      "icon": "age.svg",
+      "fields": [
+        { "key": "birthDate", "type": "date", "unit": "none", "default": "1990-06-15", "required": true }
+      ],
+      "formula": { "lines": ["<var>D</var> = <var>hoje</var> − <var>nascimento</var>", "<var>anos</var> = <var>D</var> / 365,25"] },
+      "outputs": [
+        { "key": "years", "unit": "none", "emphasis": true },
+        { "key": "months", "unit": "none" },
+        { "key": "days", "unit": "none" },
+        { "key": "totalDays", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "weekday",
+      "group": "calendar",
+      "order": 3,
+      "icon": "weekday.svg",
+      "fields": [
+        { "key": "date", "type": "date", "unit": "none", "default": "2026-12-25", "required": true }
+      ],
+      "formula": { "lines": ["<var>dia</var> = <var>dias</var> mod 7"] },
+      "outputs": [{ "key": "weekday", "unit": "none", "emphasis": true }]
+    },
+    {
+      "slug": "moon-phase",
+      "group": "calendar",
+      "order": 4,
+      "icon": "moon-phase.svg",
+      "fields": [
+        { "key": "date", "type": "date", "unit": "none", "default": "2026-12-24", "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>idade</var> = <var>dias</var> mod 29,53",
+          "<var>luz</var> = (1 − cos(2π × <var>idade</var> / 29,53)) / 2"
+        ]
+      },
+      "outputs": [
+        { "key": "phase", "unit": "none", "emphasis": true },
+        { "key": "moonAge", "unit": "day" },
+        { "key": "illumination", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "calendar-conversion",
+      "group": "calendar",
+      "order": 5,
+      "icon": "calendar-conversion.svg",
+      "fields": [
+        { "key": "date", "type": "date", "unit": "none", "default": "2026-12-14", "required": true },
+        { "key": "fromCalendar", "type": "select", "select": { "key": "fromCalendar", "default": "gregorian", "options": ["gregorian", "julian"] } }
+      ],
+      "formula": {
+        "lines": [
+          "<var>DJC</var> = <var>d</var> + ⌊(153<var>m</var> + 2) / 5⌋ + 365<var>a</var> + ⌊<var>a</var> / 4⌋ − ⌊<var>a</var> / 100⌋ + ⌊<var>a</var> / 400⌋ − 32045"
+        ]
+      },
+      "outputs": [
+        { "key": "convertedDate", "unit": "none", "emphasis": true },
+        { "key": "julianDay", "unit": "none" }
+      ]
+    },
+    {
       "slug": "distance-coordinates",
       "group": "geography",
       "order": 1,
@@ -360,6 +426,43 @@
       ]
     },
     {
+      "slug": "coordinates-conversion",
+      "group": "geography",
+      "order": 2,
+      "icon": "coordinates-conversion.svg",
+      "fields": [
+        { "key": "latitude", "type": "number", "unit": "degree", "min": -90, "max": 90, "step": 0.5, "default": -23.55, "required": true },
+        { "key": "longitude", "type": "number", "unit": "degree", "min": -180, "max": 180, "step": 0.5, "default": -46.63, "required": true }
+      ],
+      "formula": {
+        "lines": [
+          "<var>graus</var> = ⌊|<var>x</var>|⌋",
+          "<var>minutos</var> = ⌊(|<var>x</var>| − <var>graus</var>) × 60⌋"
+        ]
+      },
+      "outputs": [
+        { "key": "latitudeDms", "unit": "none", "emphasis": true },
+        { "key": "longitudeDms", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "time-zone",
+      "group": "geography",
+      "order": 3,
+      "icon": "time-zone.svg",
+      "fields": [
+        { "key": "hours", "type": "number", "unit": "hour", "min": 0, "max": 23, "step": 1, "default": 14, "required": true },
+        { "key": "minutes", "type": "number", "unit": "minute", "min": 0, "max": 59, "step": 5, "default": 30, "required": true },
+        { "key": "fromOffset", "type": "number", "unit": "hour", "min": -12, "max": 14, "step": 1, "default": -3, "required": true },
+        { "key": "toOffset", "type": "number", "unit": "hour", "min": -12, "max": 14, "step": 1, "default": 3, "required": true }
+      ],
+      "formula": { "lines": ["<var>t</var><sub>2</sub> = <var>t</var><sub>1</sub> + (<var>UTC</var><sub>2</sub> − <var>UTC</var><sub>1</sub>)"] },
+      "outputs": [
+        { "key": "convertedTime", "unit": "none", "emphasis": true },
+        { "key": "dayOffset", "unit": "none" }
+      ]
+    },
+    {
       "slug": "factorial",
       "group": "math",
       "order": 1,
@@ -372,6 +475,33 @@
         { "key": "factorial", "unit": "none", "emphasis": true },
         { "key": "digits", "unit": "none" }
       ]
+    },
+    {
+      "slug": "combinations",
+      "group": "math",
+      "order": 2,
+      "icon": "combinations.svg",
+      "fields": [
+        { "key": "total", "type": "number", "unit": "none", "min": 0, "max": 100, "step": 1, "default": 10, "required": true },
+        { "key": "choose", "type": "number", "unit": "none", "min": 0, "max": 100, "step": 1, "default": 3, "required": true },
+        { "key": "comboType", "type": "select", "select": { "key": "comboType", "default": "simple", "options": ["simple", "cumulative"] } }
+      ],
+      "formula": { "lines": ["<var>C</var>(<var>n</var>, <var>k</var>) = <var>n</var>! / (<var>k</var>! × (<var>n</var> − <var>k</var>)!)"] },
+      "outputs": [{ "key": "combinations", "unit": "none", "emphasis": true }]
+    },
+    {
+      "slug": "permutations",
+      "group": "math",
+      "order": 3,
+      "icon": "permutations.svg",
+      "fields": [
+        { "key": "total", "type": "number", "unit": "none", "min": 0, "max": 20, "step": 1, "default": 5, "required": true },
+        { "key": "choose", "type": "number", "unit": "none", "min": 0, "max": 20, "step": 1, "default": 2, "required": true },
+        { "key": "arrangementType", "type": "select", "select": { "key": "arrangementType", "default": "partial", "options": ["partial", "complete"] } },
+        { "key": "repetitionType", "type": "select", "select": { "key": "repetitionType", "default": "withoutRepetition", "options": ["withoutRepetition", "withRepetition"] } }
+      ],
+      "formula": { "lines": ["<var>A</var>(<var>n</var>, <var>k</var>) = <var>n</var>! / (<var>n</var> − <var>k</var>)!"] },
+      "outputs": [{ "key": "permutations", "unit": "none", "emphasis": true }]
     },
     {
       "slug": "thirteenth-salary",
@@ -388,6 +518,75 @@
         { "key": "grossAmount", "unit": "currency", "emphasis": true },
         { "key": "firstInstallment", "unit": "currency" },
         { "key": "secondInstallment", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "fgts",
+      "group": "work",
+      "order": 2,
+      "icon": "fgts.svg",
+      "country": "br",
+      "fields": [
+        { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true },
+        { "key": "years", "type": "number", "unit": "none", "min": 0, "max": 50, "step": 1, "default": 5, "required": true },
+        { "key": "initialBalance", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 0, "required": false }
+      ],
+      "formula": {
+        "lines": [
+          "<var>depósito</var> = <var>salário</var> × 8%",
+          "<var>S</var><sub>n</sub> = (<var>S</var><sub>n−1</sub> + 12 × <var>depósito</var>) × 1,03"
+        ]
+      },
+      "outputs": [
+        { "key": "monthlyDeposit", "unit": "currency" },
+        { "key": "totalDeposits", "unit": "currency" },
+        { "key": "balance", "unit": "currency", "emphasis": true }
+      ]
+    },
+    {
+      "slug": "inss",
+      "group": "work",
+      "order": 3,
+      "icon": "inss.svg",
+      "country": "br",
+      "fields": [
+        { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true }
+      ],
+      "formula": { "lines": ["<var>INSS</var> = 7,5% × <var>f</var><sub>1</sub> + 9% × <var>f</var><sub>2</sub> + 12% × <var>f</var><sub>3</sub> + 14% × <var>f</var><sub>4</sub>"] },
+      "outputs": [
+        { "key": "contribution", "unit": "currency", "emphasis": true },
+        { "key": "effectiveRate", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "income-tax",
+      "group": "work",
+      "order": 4,
+      "icon": "income-tax.svg",
+      "country": "br",
+      "fields": [
+        { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true }
+      ],
+      "formula": { "lines": ["<var>IR</var> = <var>base</var> × <var>alíquota</var> − <var>parcela</var> − <var>redução</var>"] },
+      "outputs": [
+        { "key": "incomeTax", "unit": "currency", "emphasis": true },
+        { "key": "effectiveRate", "unit": "percent" }
+      ]
+    },
+    {
+      "slug": "net-salary",
+      "group": "work",
+      "order": 5,
+      "icon": "net-salary.svg",
+      "country": "br",
+      "fields": [
+        { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true }
+      ],
+      "formula": { "lines": ["<var>líquido</var> = <var>bruto</var> − <var>INSS</var> − <var>IR</var>"] },
+      "outputs": [
+        { "key": "inss", "unit": "currency" },
+        { "key": "incomeTax", "unit": "currency" },
+        { "key": "netSalary", "unit": "currency", "emphasis": true }
       ]
     },
     {
@@ -409,6 +608,188 @@
       ]
     },
     {
+      "slug": "angle",
+      "group": "units",
+      "order": 2,
+      "icon": "angle.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 15, "default": 90, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "degree", "options": ["degree", "radian", "gradian", "arcMinute", "arcSecond"] } }
+      ],
+      "formula": { "lines": ["<var>graus</var> = <var>valor</var> × <var>fator</var>", "<var>rad</var> = <var>graus</var> × π / 180"] },
+      "outputs": [
+        { "key": "degrees", "unit": "degree", "emphasis": true },
+        { "key": "radians", "unit": "radian" },
+        { "key": "gradians", "unit": "gradian" },
+        { "key": "arcMinutes", "unit": "arcMinute" },
+        { "key": "arcSeconds", "unit": "arcSecond" }
+      ]
+    },
+    {
+      "slug": "area",
+      "group": "units",
+      "order": 3,
+      "icon": "area.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "hectare", "options": ["squareMeter", "squareKilometer", "hectare", "squareFoot", "acre"] } }
+      ],
+      "formula": { "lines": ["<var>m</var><sup>2</sup> = <var>valor</var> × <var>fator</var>", "<var>ha</var> = <var>m</var><sup>2</sup> / 10.000"] },
+      "outputs": [
+        { "key": "squareMeters", "unit": "squareMeter", "emphasis": true },
+        { "key": "squareKilometers", "unit": "squareKilometer" },
+        { "key": "hectares", "unit": "hectare" },
+        { "key": "squareFeet", "unit": "squareFoot" },
+        { "key": "acres", "unit": "acre" }
+      ]
+    },
+    {
+      "slug": "cooking",
+      "group": "units",
+      "order": 4,
+      "icon": "cooking.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 10, "default": 200, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "milliliter", "options": ["milliliter", "liter", "tablespoon", "teaspoon", "cup"] } }
+      ],
+      "formula": { "lines": ["<var>ml</var> = <var>valor</var> × <var>fator</var>", "<var>colher</var> = <var>ml</var> / 15"] },
+      "outputs": [
+        { "key": "milliliters", "unit": "milliliter", "emphasis": true },
+        { "key": "liters", "unit": "liter" },
+        { "key": "tablespoons", "unit": "tablespoon" },
+        { "key": "teaspoons", "unit": "teaspoon" },
+        { "key": "cups", "unit": "cup" }
+      ]
+    },
+    {
+      "slug": "energy",
+      "group": "units",
+      "order": 5,
+      "icon": "energy.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "kilocalorie", "options": ["joule", "kilojoule", "calorie", "kilocalorie", "wattHour", "kilowattHour", "btu"] } }
+      ],
+      "formula": { "lines": ["<var>J</var> = <var>valor</var> × <var>fator</var>", "<var>kWh</var> = <var>J</var> / 3.600.000"] },
+      "outputs": [
+        { "key": "joules", "unit": "joule", "emphasis": true },
+        { "key": "kilojoules", "unit": "kilojoule" },
+        { "key": "kilocalories", "unit": "kilocalorie" },
+        { "key": "kilowattHours", "unit": "kilowattHour" },
+        { "key": "btu", "unit": "btu" }
+      ]
+    },
+    {
+      "slug": "mass",
+      "group": "units",
+      "order": 6,
+      "icon": "mass.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "kilogram", "options": ["kilogram", "gram", "milligram", "tonne", "pound", "ounce"] } }
+      ],
+      "formula": { "lines": ["<var>kg</var> = <var>valor</var> × <var>fator</var>", "<var>lb</var> = <var>kg</var> / 0,45359237"] },
+      "outputs": [
+        { "key": "kilograms", "unit": "kilogram", "emphasis": true },
+        { "key": "grams", "unit": "gram" },
+        { "key": "milligrams", "unit": "milligram" },
+        { "key": "pounds", "unit": "pound" },
+        { "key": "ounces", "unit": "ounce" }
+      ]
+    },
+    {
+      "slug": "pressure",
+      "group": "units",
+      "order": 7,
+      "icon": "pressure.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "atmosphere", "options": ["pascal", "bar", "atmosphere", "psi", "torr"] } }
+      ],
+      "formula": { "lines": ["<var>Pa</var> = <var>valor</var> × <var>fator</var>", "<var>atm</var> = <var>Pa</var> / 101.325"] },
+      "outputs": [
+        { "key": "pascals", "unit": "pascal", "emphasis": true },
+        { "key": "bars", "unit": "bar" },
+        { "key": "atmospheres", "unit": "atmosphere" },
+        { "key": "psi", "unit": "psi" },
+        { "key": "torr", "unit": "torr" }
+      ]
+    },
+    {
+      "slug": "temperature",
+      "group": "units",
+      "order": 8,
+      "icon": "temperature.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": -500, "step": 1, "default": 25, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "celsius", "options": ["celsius", "fahrenheit", "kelvin"] } }
+      ],
+      "formula": {
+        "lines": [
+          "<var>°F</var> = <var>°C</var> × 9 / 5 + 32",
+          "<var>K</var> = <var>°C</var> + 273,15"
+        ]
+      },
+      "outputs": [
+        { "key": "celsius", "unit": "celsius", "emphasis": true },
+        { "key": "fahrenheit", "unit": "fahrenheit" },
+        { "key": "kelvin", "unit": "kelvin" }
+      ]
+    },
+    {
+      "slug": "time",
+      "group": "units",
+      "order": 9,
+      "icon": "time.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "hour", "options": ["second", "minute", "hour", "day", "week"] } }
+      ],
+      "formula": { "lines": ["<var>s</var> = <var>valor</var> × <var>fator</var>", "<var>h</var> = <var>s</var> / 3.600"] },
+      "outputs": [
+        { "key": "seconds", "unit": "second", "emphasis": true },
+        { "key": "minutes", "unit": "minute" },
+        { "key": "hours", "unit": "hour" },
+        { "key": "days", "unit": "day" },
+        { "key": "weeks", "unit": "week" }
+      ]
+    },
+    {
+      "slug": "speed",
+      "group": "units",
+      "order": 10,
+      "icon": "speed.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 10, "default": 100, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "kilometerPerHour", "options": ["kilometerPerHour", "meterPerSecond", "milePerHour", "knot"] } }
+      ],
+      "formula": { "lines": ["<var>m/s</var> = <var>valor</var> × <var>fator</var>", "<var>km/h</var> = <var>m/s</var> × 3,6"] },
+      "outputs": [
+        { "key": "kilometersPerHour", "unit": "kilometerPerHour", "emphasis": true },
+        { "key": "metersPerSecond", "unit": "meterPerSecond" },
+        { "key": "milesPerHour", "unit": "milePerHour" },
+        { "key": "knots", "unit": "knot" }
+      ]
+    },
+    {
+      "slug": "volume",
+      "group": "units",
+      "order": 11,
+      "icon": "volume.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 1, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "liter", "options": ["liter", "milliliter", "cubicMeter", "usGallon", "imperialGallon"] } }
+      ],
+      "formula": { "lines": ["<var>L</var> = <var>valor</var> × <var>fator</var>", "<var>gal</var> = <var>L</var> / 3,785411784"] },
+      "outputs": [
+        { "key": "liters", "unit": "liter", "emphasis": true },
+        { "key": "milliliters", "unit": "milliliter" },
+        { "key": "cubicMeters", "unit": "cubicMeter" },
+        { "key": "usGallons", "unit": "usGallon" },
+        { "key": "imperialGallons", "unit": "imperialGallon" }
+      ]
+    },
+    {
       "slug": "body-mass-index",
       "group": "utilities",
       "order": 1,
@@ -422,6 +803,45 @@
         { "key": "bmi", "unit": "bmi", "emphasis": true },
         { "key": "healthyMin", "unit": "kilogram" },
         { "key": "healthyMax", "unit": "kilogram" }
+      ]
+    },
+    {
+      "slug": "alcohol-or-gasoline",
+      "group": "utilities",
+      "order": 2,
+      "icon": "alcohol-or-gasoline.svg",
+      "country": "br",
+      "fields": [
+        { "key": "alcoholPrice", "type": "number", "unit": "currency", "min": 0, "step": 0.1, "default": 4.29, "required": true },
+        { "key": "gasolinePrice", "type": "number", "unit": "currency", "min": 0.01, "step": 0.1, "default": 6.19, "required": true }
+      ],
+      "formula": { "lines": ["<var>razão</var> = <var>álcool</var> / <var>gasolina</var>"] },
+      "outputs": [
+        { "key": "recommendation", "unit": "none", "emphasis": true },
+        { "key": "ratio", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "basal-metabolic-rate",
+      "group": "utilities",
+      "order": 3,
+      "icon": "basal-metabolic-rate.svg",
+      "fields": [
+        { "key": "weight", "type": "number", "unit": "kilogram", "min": 1, "step": 1, "default": 70, "required": true },
+        { "key": "height", "type": "number", "unit": "centimeter", "min": 30, "step": 1, "default": 175, "required": true },
+        { "key": "age", "type": "number", "unit": "none", "min": 1, "max": 120, "step": 1, "default": 30, "required": true },
+        { "key": "sex", "type": "select", "select": { "key": "sex", "default": "male", "options": ["male", "female"] } },
+        { "key": "activity", "type": "select", "select": { "key": "activity", "default": "moderate", "options": ["sedentary", "light", "moderate", "high", "veryHigh"] } }
+      ],
+      "formula": {
+        "lines": [
+          "<var>TMB</var> = 10 × <var>peso</var> + 6,25 × <var>altura</var> − 5 × <var>idade</var> + <var>s</var>",
+          "<var>s</var> = +5 (homem) ou −161 (mulher)"
+        ]
+      },
+      "outputs": [
+        { "key": "basal", "unit": "kilocalorie", "emphasis": true },
+        { "key": "dailyCalories", "unit": "kilocalorie" }
       ]
     }
   ]

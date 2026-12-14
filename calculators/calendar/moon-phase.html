@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.moon-phase.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.moon-phase.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moon phase — Metron</title>
+  <meta name="description" content="Pick a date. See the phase of the moon, its age in the cycle and the part of it that is lit.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/calendar/moon-phase.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="calendar">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a> /
+    <span data-i18n="calculators.moon-phase.title">Moon phase</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 3.4a8.6 8.6 0 0 1 0 17.2 5.6 5.6 0 0 0 0-17.2Z"/>
+  <circle cx="15.4" cy="8.6" r="1.1"/>
+  <circle cx="14.2" cy="15.2" r="1.6"/>
+</svg><span data-i18n="calculators.moon-phase.title">Moon phase</span></h1>
+    <p data-i18n="calculators.moon-phase.description">Pick a date. See the phase of the moon, its age in the cycle and the part of it that is lit.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="moon-phase" novalidate>
+      <div class="field">
+        <label for="f-date"><span data-i18n="calculators.moon-phase.fields.date">Date</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-moon-phase-date" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-moon-phase-date" data-i18n="calculators.moon-phase.hints.date">The day you want to know.</span>
+          </span></label>
+        <div class="input-wrap">
+            <input id="f-date" name="date" type="date" data-key="date" data-type="date" data-required="true" value="2026-12-24">
+          </div>
+        <p class="error" data-error-for="date" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.moon-phase.outputs.phase">Moon phase</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-moon-phase-phase" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-moon-phase-phase" data-i18n="calculators.moon-phase.hints.phase">The name of the phase of the moon on that day.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="phase">—</span><span class="out-unit" data-i18n="calculators.moon-phase.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.moon-phase.outputs.moonAge">Days since the new moon</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-moon-phase-moonAge" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-moon-phase-moonAge" data-i18n="calculators.moon-phase.hints.moonAge">How many days have passed since the last new moon.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="moonAge">—</span><span class="out-unit" data-i18n="calculators.moon-phase.units.day">days</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.moon-phase.outputs.illumination">Lit part</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-moon-phase-illumination" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-moon-phase-illumination" data-i18n="calculators.moon-phase.hints.illumination">The part of the moon that the Sun lights, in percent.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="illumination">—</span><span class="out-unit" data-i18n="calculators.moon-phase.units.percent">%</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>idade</var> = <var>dias</var> mod 29,53</p>
+          <p class="formula-line"><var>luz</var> = (1 − cos(2π × <var>idade</var> / 29,53)) / 2</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.moon-phase.formula.terms.0">idade — the days since the last new moon</li>
+          <li data-i18n="calculators.moon-phase.formula.terms.1">dias — the days since 6 January 2000</li>
+          <li data-i18n="calculators.moon-phase.formula.terms.2">luz — the part of the moon that is lit</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.moon-phase.notes.0">The moon goes from one new moon to the next in 29.53 days.</p>
+        <p data-i18n="calculators.moon-phase.notes.1">The result is an average. The real phase can differ by some hours, because the orbit of the moon is not a circle.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.moon-phase.examples.0">A new moon has 0% of light.</li>
+          <li data-i18n="calculators.moon-phase.examples.1">A full moon has 100% of light, about 14.8 days after the new moon.</li>
+          <li data-i18n="calculators.moon-phase.examples.2">The first quarter comes about 7.4 days after the new moon, with 50% of light.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/moon-phase.js"></script>
+</body>
+</html>

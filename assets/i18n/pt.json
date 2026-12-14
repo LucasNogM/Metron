@@ -296,6 +296,824 @@
         "E vai até 24,9 × 3,0625 = 76,3 kg."
       ]
     },
+    "age": {
+      "title": "Idade",
+      "description": "Informe a data de nascimento. Veja a idade em anos, meses e dias e o total de dias.",
+      "summary": "Idade em anos, meses e dias.",
+      "fields": { "birthDate": "Data de nascimento" },
+      "units": { "none": "" },
+      "outputs": { "years": "Anos", "months": "Meses", "days": "Dias", "totalDays": "Total de dias" },
+      "hints": {
+        "birthDate": "O dia em que você nasceu.",
+        "years": "Os anos completos desde o nascimento.",
+        "months": "Os meses depois do último ano completo.",
+        "days": "Os dias depois do último mês completo.",
+        "totalDays": "Todos os dias desde o nascimento."
+      },
+      "formula": {
+        "terms": ["D — dias desde o nascimento", "hoje — a data de hoje", "nascimento — a data de nascimento", "anos — os anos completos"]
+      },
+      "notes": [
+        "A idade conta primeiro os anos completos, depois os meses e por último os dias.",
+        "Um ano tem 365 ou 366 dias, então o total de dias não é os anos vezes 365."
+      ],
+      "examples": [
+        "Quem nasceu em 1 de janeiro de 2000 tem 26 anos, 2 meses e 0 dias em 1 de março de 2026.",
+        "O total de dias de 1 de janeiro de 2000 a 1 de março de 2026 é 9.556.",
+        "Quem nasceu em 15 de junho de 1990 tem 36 anos depois de 15 de junho de 2026."
+      ]
+    },
+    "weekday": {
+      "title": "Dia da semana",
+      "description": "Informe uma data. Veja em que dia da semana ela cai.",
+      "summary": "O dia da semana de qualquer data.",
+      "fields": { "date": "Data" },
+      "units": { "none": "" },
+      "outputs": { "weekday": "Dia da semana" },
+      "hints": {
+        "date": "A data que você quer saber.",
+        "weekday": "O nome do dia, no idioma da página."
+      },
+      "formula": { "terms": ["dia — o número do dia na semana", "dias — os dias desde 1 de janeiro de 1970"] },
+      "notes": [
+        "A conta usa o calendário da página, então 1 de janeiro de 1970 foi uma quinta-feira.",
+        "O nome do dia segue o idioma da página."
+      ],
+      "examples": [
+        "1 de janeiro de 2026 é uma quinta-feira.",
+        "25 de dezembro de 2026 é uma sexta-feira.",
+        "29 de fevereiro de 2024 é uma quinta-feira."
+      ]
+    },
+    "moon-phase": {
+      "title": "Fase da lua",
+      "description": "Informe uma data. Veja a fase da lua, a idade dela no ciclo e a parte iluminada.",
+      "summary": "Fase da lua e parte iluminada.",
+      "fields": { "date": "Data" },
+      "units": { "none": "", "day": "dias", "percent": "%" },
+      "outputs": { "phase": "Fase da lua", "moonAge": "Dias desde a lua nova", "illumination": "Parte iluminada" },
+      "phases": {
+        "newMoon": "Lua nova",
+        "waxingCrescent": "Lua crescente",
+        "firstQuarter": "Quarto crescente",
+        "waxingGibbous": "Gibosa crescente",
+        "fullMoon": "Lua cheia",
+        "waningGibbous": "Gibosa minguante",
+        "lastQuarter": "Quarto minguante",
+        "waningCrescent": "Lua minguante"
+      },
+      "hints": {
+        "date": "O dia que você quer saber.",
+        "phase": "O nome da fase da lua nesse dia.",
+        "moonAge": "Quantos dias passaram desde a última lua nova.",
+        "illumination": "A parte da lua que o Sol ilumina, em porcentagem."
+      },
+      "formula": {
+        "terms": ["idade — os dias desde a última lua nova", "dias — os dias desde 6 de janeiro de 2000", "luz — a parte da lua que está iluminada"]
+      },
+      "notes": [
+        "A lua vai de uma lua nova até a próxima em 29,53 dias.",
+        "O resultado é uma média. A fase real pode variar algumas horas, porque a órbita da lua não é um círculo."
+      ],
+      "examples": [
+        "A lua nova tem 0% de luz.",
+        "A lua cheia tem 100% de luz, cerca de 14,8 dias depois da lua nova.",
+        "O quarto crescente vem cerca de 7,4 dias depois da lua nova, com 50% de luz."
+      ]
+    },
+    "calendar-conversion": {
+      "title": "Conversão de calendários",
+      "description": "Informe uma data e o calendário dela. Veja o mesmo dia no outro calendário e o número do dia juliano.",
+      "summary": "Uma data no calendário gregoriano e no juliano.",
+      "fields": { "date": "Data", "fromCalendar": "Calendário da data" },
+      "units": { "none": "" },
+      "selects": { "fromCalendar": { "gregorian": "Gregoriano", "julian": "Juliano" } },
+      "calendars": { "gregorian": "Gregoriano", "julian": "Juliano" },
+      "outputs": { "convertedDate": "Mesmo dia no outro calendário", "julianDay": "Número do dia juliano" },
+      "hints": {
+        "date": "A data que você quer converter.",
+        "fromCalendar": "O calendário a que a data pertence.",
+        "convertedDate": "O mesmo dia, escrito no outro calendário.",
+        "julianDay": "A contagem de dias desde 1 de janeiro de 4713 a.C. Os dois calendários usam esse número."
+      },
+      "formula": {
+        "terms": ["DJC — o número do dia juliano", "d — o dia do mês", "m — o mês, contado a partir de março", "a — o ano, ajustado pelo começo do ano"]
+      },
+      "notes": [
+        "O calendário juliano tem ano bissexto a cada 4 anos. O gregoriano pula 1700, 1800 e 1900, então hoje os dois estão 13 dias distantes.",
+        "O calendário gregoriano começou em 15 de outubro de 1582. Datas anteriores são apenas uma estimativa.",
+        "O número do dia juliano não depende do calendário, por isso ele é a ponte entre os dois."
+      ],
+      "examples": [
+        "14 de dezembro de 2026 no calendário gregoriano é 1 de dezembro de 2026 no calendário juliano.",
+        "O número do dia juliano de 1 de janeiro de 2000 é 2451545.",
+        "1 de dezembro de 2026 no calendário juliano é 14 de dezembro de 2026 no gregoriano."
+      ]
+    },
+    "coordinates-conversion": {
+      "title": "Coordenadas em graus, minutos e segundos",
+      "description": "Informe a latitude e a longitude em graus decimais. Veja as duas em graus, minutos e segundos.",
+      "summary": "Coordenadas decimais em graus, minutos e segundos.",
+      "fields": { "latitude": "Latitude", "longitude": "Longitude" },
+      "units": { "degree": "°", "none": "" },
+      "outputs": { "latitudeDms": "Latitude", "longitudeDms": "Longitude" },
+      "directions": { "north": "N", "south": "S", "east": "L", "west": "O" },
+      "hints": {
+        "latitude": "De −90 no Polo Sul a 90 no Polo Norte. Valor negativo é sul.",
+        "longitude": "De −180 a 180. Valor negativo é a oeste de Greenwich.",
+        "latitudeDms": "A mesma latitude, com graus, minutos e segundos.",
+        "longitudeDms": "A mesma longitude, com graus, minutos e segundos."
+      },
+      "formula": {
+        "terms": ["x — o valor em graus decimais", "graus — os graus inteiros", "minutos — os minutos do grau"]
+      },
+      "notes": [
+        "Um grau tem 60 minutos e um minuto tem 60 segundos.",
+        "O sinal do número vira uma letra: N ou S na latitude, L ou O na longitude.",
+        "Para voltar, divida os minutos por 60 e os segundos por 3.600 e some aos graus."
+      ],
+      "examples": [
+        "−23,55° é 23° 33′ 0,0″ S, porque 0,55 × 60 = 33.",
+        "−46,63° é 46° 37′ 48,0″ O, porque 0,63 × 60 = 37,8 e 0,8 × 60 = 48.",
+        "0° fica 0° 0′ 0,0″."
+      ]
+    },
+    "time-zone": {
+      "title": "Fuso horário",
+      "description": "Informe uma hora e a diferença de UTC de dois lugares. Veja a hora no segundo lugar.",
+      "summary": "Uma hora em outra diferença de UTC.",
+      "fields": {
+        "hours": "Hora",
+        "minutes": "Minutos",
+        "fromOffset": "Diferença do primeiro lugar em horas de UTC",
+        "toOffset": "Diferença do segundo lugar em horas de UTC"
+      },
+      "units": { "hour": "h", "minute": "min", "none": "" },
+      "outputs": { "convertedTime": "Hora no segundo lugar", "dayOffset": "Dias somados" },
+      "hints": {
+        "hours": "A hora do dia, de 0 a 23.",
+        "minutes": "Os minutos, de 0 a 59.",
+        "fromOffset": "Quantas horas o primeiro lugar está de UTC. São Paulo é −3.",
+        "toOffset": "Quantas horas o segundo lugar está de UTC. Londres é 0 e Tóquio é +9.",
+        "convertedTime": "O mesmo instante, no relógio do segundo lugar.",
+        "dayOffset": "1 é o dia seguinte e −1 é o dia anterior."
+      },
+      "formula": {
+        "terms": ["t2 — a hora no segundo lugar", "t1 — a hora no primeiro lugar", "UTC — a diferença de cada lugar com Greenwich"]
+      },
+      "notes": [
+        "As diferenças são números fixos, então o horário de verão de cada lugar não entra na conta.",
+        "O resultado usa o relógio de 24 horas.",
+        "Quando a hora passa da meia-noite, o dia muda e o resultado mostra isso."
+      ],
+      "examples": [
+        "14:30 em São Paulo (UTC−3) é 20:30 em Londres (UTC 0).",
+        "23:30 em São Paulo é 08:30 do dia seguinte em Tóquio (UTC+9), então os dias somados são 1.",
+        "08:00 em Tóquio é 23:00 do dia anterior em São Paulo, então os dias somados são −1."
+      ]
+    },
+    "combinations": {
+      "title": "Combinações",
+      "description": "Informe quantos itens você tem e quantos escolhe. Veja quantos grupos são possíveis quando a ordem não importa.",
+      "summary": "Grupos de itens, sem olhar a ordem.",
+      "fields": { "total": "Quantidade de itens", "choose": "Itens escolhidos", "comboType": "Tipo" },
+      "units": { "none": "" },
+      "selects": {
+        "comboType": { "simple": "Grupos de exatamente k itens", "cumulative": "Grupos de 1 até k itens" }
+      },
+      "outputs": { "combinations": "Combinações" },
+      "hints": {
+        "total": "De quantos itens você pode escolher.",
+        "choose": "Quantos itens cada grupo tem.",
+        "comboType": "Um grupo de k itens, ou todos os grupos de 1 até k itens.",
+        "combinations": "Quantos grupos diferentes existem. A ordem não importa."
+      },
+      "formula": {
+        "terms": ["C(n, k) — grupos de k itens entre n itens", "n — a quantidade de itens", "k — os itens de cada grupo", "! — o fatorial"]
+      },
+      "notes": [
+        "Na combinação a ordem não importa: o grupo a, b é o mesmo grupo que b, a.",
+        "Um grupo de 0 itens conta como 1.",
+        "A calculadora arredonda o resultado, porque as divisões podem deixar um erro pequeno."
+      ],
+      "examples": [
+        "C(10, 3) = 10! / (3! × 7!) = 120.",
+        "C(5, 2) = 120 / (2 × 6) = 10.",
+        "Com 10 itens e 3 escolhidos, os grupos de 1 a 3 somam 10 + 45 + 120 = 175."
+      ]
+    },
+    "permutations": {
+      "title": "Permutações",
+      "description": "Informe quantos itens você tem e quantas posições eles ocupam. Veja quantos arranjos são possíveis quando a ordem importa.",
+      "summary": "Arranjos em que a ordem importa.",
+      "fields": { "total": "Quantidade de itens", "choose": "Posições", "arrangementType": "Arranjo", "repetitionType": "Repetição" },
+      "units": { "none": "" },
+      "selects": {
+        "arrangementType": { "partial": "Parcial: alguns itens ocupam uma posição", "complete": "Completa: todos os itens ocupam uma posição" },
+        "repetitionType": { "withoutRepetition": "Sem repetição", "withRepetition": "Com repetição" }
+      },
+      "outputs": { "permutations": "Permutações" },
+      "hints": {
+        "total": "Quantos itens você pode arranjar.",
+        "choose": "Quantas posições cada arranjo tem.",
+        "arrangementType": "A completa usa todos os itens. A parcial usa só alguns.",
+        "repetitionType": "Com repetição um item pode ocupar mais de uma posição.",
+        "permutations": "Quantos arranjos diferentes existem."
+      },
+      "formula": {
+        "terms": ["A(n, k) — arranjos de n itens em k posições", "n — a quantidade de itens", "k — as posições", "! — o fatorial"]
+      },
+      "notes": [
+        "Na permutação a ordem importa: ab não é o mesmo arranjo que ba.",
+        "Com repetição a conta é n elevado a k, porque cada posição pode receber qualquer item.",
+        "No arranjo completo todos os itens ocupam uma posição, então o número de posições não muda o resultado."
+      ],
+      "examples": [
+        "A(5, 2) = 5! / 3! = 20.",
+        "5! = 120: cinco itens ocupam cinco posições de 120 maneiras.",
+        "Com repetição, 5 itens em 2 posições dão 5² = 25 arranjos."
+      ]
+    },
+    "fgts": {
+      "title": "Saldo do FGTS",
+      "description": "Informe o salário, os anos de trabalho e o saldo que já existe. Veja os depósitos e o saldo com os juros de 3% ao ano.",
+      "summary": "Depósitos e juros do FGTS ao longo dos anos.",
+      "fields": { "salary": "Salário mensal", "years": "Anos de trabalho", "initialBalance": "Saldo que já existe" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": { "monthlyDeposit": "Depósito por mês", "totalDeposits": "Depósitos no período", "balance": "Saldo com juros" },
+      "hints": {
+        "salary": "O salário de um mês. A empresa deposita 8% dele.",
+        "years": "Quantos anos a empresa faz os depósitos.",
+        "initialBalance": "O saldo da conta hoje. Deixe 0 se a conta é nova.",
+        "monthlyDeposit": "8% do salário, depositados na conta a cada mês.",
+        "totalDeposits": "Os depósitos de todos os meses, sem os juros.",
+        "balance": "Os depósitos mais os juros de 3% ao ano."
+      },
+      "formula": { "terms": ["depósito — 8% do salário", "S — o saldo no fim do ano", "n — o ano"] },
+      "notes": [
+        "A empresa deposita 8% do salário na conta do FGTS todos os meses.",
+        "A conta rende 3% de juros ao ano, mais uma parte do lucro do fundo, que a calculadora não soma.",
+        "A conta coloca primeiro os depósitos do ano e depois os juros, como o fundo faz."
+      ],
+      "examples": [
+        "Salário de R$ 3.000: o depósito é 3.000 × 8% = R$ 240,00 por mês.",
+        "Em um ano os depósitos são 240 × 12 = R$ 2.880,00.",
+        "Depois de um ano o saldo é 2.880 × 1,03 = R$ 2.966,40."
+      ]
+    },
+    "inss": {
+      "title": "Desconto do INSS",
+      "description": "Informe o salário mensal. Veja quanto vai para o INSS e a alíquota que o desconto representa.",
+      "summary": "Desconto do INSS de um salário.",
+      "fields": { "salary": "Salário mensal" },
+      "units": { "currency": "R$", "percent": "%", "none": "" },
+      "outputs": { "contribution": "Desconto do INSS", "effectiveRate": "Desconto / salário" },
+      "hints": {
+        "salary": "O salário antes dos descontos.",
+        "contribution": "A parte do salário que vai para o INSS.",
+        "effectiveRate": "O desconto dividido pelo salário. É menor que a alíquota do topo, porque cada alíquota vale só para uma parte do salário."
+      },
+      "formula": { "terms": ["f1 a f4 — as partes do salário dentro de cada faixa", "INSS — o desconto do mês"] },
+      "notes": [
+        "Em 2026 as faixas são 7,5% até R$ 1.621,00, 9% até R$ 2.902,84, 12% até R$ 4.354,27 e 14% até R$ 8.475,55.",
+        "O desconto máximo é R$ 988,09 por mês, para salário no teto ou acima.",
+        "Cada alíquota vale só para a parte do salário dentro da faixa, não para o salário todo."
+      ],
+      "examples": [
+        "Salário de R$ 3.000: 7,5% de 1.621,00 + 9% de 1.281,84 + 12% de 97,16 = R$ 248,60.",
+        "O desconto é 248,60 / 3.000 = 8,29% do salário.",
+        "Com salário de R$ 8.475,55 ou mais, o desconto é R$ 988,09."
+      ]
+    },
+    "income-tax": {
+      "title": "Imposto de renda do salário",
+      "description": "Informe o salário mensal. Veja o imposto de renda retido na fonte em 2026, com a redução da Lei 15.270/2025.",
+      "summary": "Imposto de renda retido de um salário.",
+      "fields": { "salary": "Salário mensal" },
+      "units": { "currency": "R$", "percent": "%", "none": "" },
+      "outputs": { "incomeTax": "Imposto de renda", "effectiveRate": "Imposto / salário" },
+      "hints": {
+        "salary": "O salário antes dos descontos.",
+        "incomeTax": "O imposto retido do salário a cada mês.",
+        "effectiveRate": "O imposto dividido pelo salário."
+      },
+      "formula": {
+        "terms": ["base — o salário depois do INSS ou do desconto simplificado", "alíquota — a alíquota da faixa", "parcela — a parte a deduzir da faixa", "redução — o corte da Lei 15.270/2025"]
+      },
+      "notes": [
+        "Em 2026 as faixas vão de 7,5% a 27,5%, com uma parte a deduzir em cada uma.",
+        "A base é o salário depois do INSS ou depois do desconto simplificado de R$ 607,20, o que deixar menos.",
+        "A Lei 15.270/2025 zera o imposto até R$ 5.000,00 de salário e reduz até R$ 7.350,00."
+      ],
+      "examples": [
+        "Salário de R$ 5.000: o imposto da tabela é R$ 312,89 e a redução é igual, então nada é retido.",
+        "Salário de R$ 6.000: o imposto da tabela é R$ 564,85 e a redução é R$ 179,75, então são retidos R$ 385,10.",
+        "Salário de R$ 8.000: não há redução acima de R$ 7.350,00, então o imposto é R$ 1.037,85."
+      ]
+    },
+    "net-salary": {
+      "title": "Salário líquido",
+      "description": "Informe o salário mensal. Veja o INSS, o imposto de renda e o dinheiro que chega à conta.",
+      "summary": "Salário depois do INSS e do imposto de renda.",
+      "fields": { "salary": "Salário mensal" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": { "inss": "Desconto do INSS", "incomeTax": "Imposto de renda", "netSalary": "Salário líquido" },
+      "hints": {
+        "salary": "O salário antes dos descontos.",
+        "inss": "A parte que vai para o INSS.",
+        "incomeTax": "A parte retida de imposto de renda.",
+        "netSalary": "O salário menos os dois descontos."
+      },
+      "formula": {
+        "terms": ["bruto — o salário antes dos descontos", "INSS — o desconto para o INSS", "IR — o desconto do imposto de renda", "líquido — o dinheiro que chega à conta"]
+      },
+      "notes": [
+        "As tabelas são as de 2026, com a redução da Lei 15.270/2025.",
+        "A calculadora usa o desconto simplificado de R$ 607,20 quando ele é maior que o INSS.",
+        "Outros descontos, como transporte, alimentação ou pensão, não entram na conta."
+      ],
+      "examples": [
+        "Salário de R$ 3.000: o INSS é R$ 248,60, o imposto é R$ 0,00 e o líquido é R$ 2.751,40.",
+        "Salário de R$ 6.000: o INSS é R$ 641,51, o imposto é R$ 385,10 e o líquido é R$ 4.973,39.",
+        "Salário de R$ 10.000: o INSS é R$ 988,09, o imposto é R$ 1.569,55 e o líquido é R$ 7.442,36."
+      ]
+    },
+    "angle": {
+      "title": "Ângulo",
+      "description": "Informe um ângulo e a unidade. Veja o mesmo ângulo em graus, radianos, grados, minutos de arco e segundos de arco.",
+      "summary": "Um ângulo em cinco unidades.",
+      "fields": { "value": "Ângulo", "fromUnit": "Unidade" },
+      "units": { "degree": "°", "radian": "rad", "gradian": "grad", "arcMinute": "′", "arcSecond": "″", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "degree": "grau",
+          "radian": "radiano",
+          "gradian": "grado",
+          "arcMinute": "minuto de arco",
+          "arcSecond": "segundo de arco"
+        }
+      },
+      "outputs": {
+        "degrees": "Graus",
+        "radians": "Radianos",
+        "gradians": "Grados",
+        "arcMinutes": "Minutos de arco",
+        "arcSeconds": "Segundos de arco"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "degrees": "Uma volta completa tem 360 graus.",
+        "radians": "Uma volta completa tem 2π radianos, cerca de 6,28.",
+        "gradians": "Uma volta completa tem 400 grados.",
+        "arcMinutes": "Um grau tem 60 minutos de arco.",
+        "arcSeconds": "Um grau tem 3.600 segundos de arco."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos graus uma unidade tem", "graus — o ângulo em graus", "rad — o ângulo em radianos"]
+      },
+      "notes": [
+        "Uma volta completa tem 360 graus, 400 grados ou 2π radianos.",
+        "Um grau tem 60 minutos de arco e um minuto de arco tem 60 segundos de arco.",
+        "Um ângulo reto tem 90 graus, 100 grados ou π/2 radianos."
+      ],
+      "examples": [
+        "90 graus são 1,5708 radianos, porque 90 × π / 180 = 1,5708.",
+        "90 graus são 100 grados, porque 90 × 10 / 9 = 100.",
+        "90 graus são 5.400 minutos de arco, porque 90 × 60 = 5.400."
+      ]
+    },
+    "area": {
+      "title": "Área",
+      "description": "Informe uma área e a unidade. Veja a mesma área em metros quadrados, quilômetros quadrados, hectares, pés quadrados e acres.",
+      "summary": "Uma área em cinco unidades.",
+      "fields": { "value": "Área", "fromUnit": "Unidade" },
+      "units": { "squareMeter": "m²", "squareKilometer": "km²", "hectare": "ha", "squareFoot": "ft²", "acre": "ac", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "squareMeter": "metro quadrado",
+          "squareKilometer": "quilômetro quadrado",
+          "hectare": "hectare",
+          "squareFoot": "pé quadrado",
+          "acre": "acre"
+        }
+      },
+      "outputs": {
+        "squareMeters": "Metros quadrados",
+        "squareKilometers": "Quilômetros quadrados",
+        "hectares": "Hectares",
+        "squareFeet": "Pés quadrados",
+        "acres": "Acres"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "squareMeters": "A unidade base da área.",
+        "squareKilometers": "Um quilômetro quadrado tem 1.000.000 de metros quadrados.",
+        "hectares": "Um hectare tem 10.000 metros quadrados.",
+        "squareFeet": "Um pé quadrado tem 0,092903 metros quadrados.",
+        "acres": "Um acre tem 4.046,86 metros quadrados."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos metros quadrados uma unidade tem", "m² — a área em metros quadrados", "ha — a área em hectares"]
+      },
+      "notes": [
+        "Um quilômetro quadrado tem 1.000.000 de metros quadrados e 100 hectares.",
+        "Um hectare tem 10.000 metros quadrados, um quadrado de 100 metros por 100 metros.",
+        "Um acre tem 4.046,86 metros quadrados e um pé quadrado tem 0,092903 metros quadrados."
+      ],
+      "examples": [
+        "1 hectare são 10.000 metros quadrados.",
+        "1 hectare são 0,01 quilômetros quadrados, porque 10.000 / 1.000.000 = 0,01.",
+        "1 hectare são 2,47 acres, porque 10.000 / 4.046,86 = 2,47."
+      ]
+    },
+    "cooking": {
+      "title": "Medidas de cozinha",
+      "description": "Informe uma medida e a unidade. Veja a mesma medida em mililitros, litros, colheres de sopa, colheres de chá e xícaras.",
+      "summary": "Uma medida de cozinha em cinco unidades.",
+      "fields": { "value": "Medida", "fromUnit": "Unidade" },
+      "units": { "milliliter": "ml", "liter": "l", "tablespoon": "c. sopa", "teaspoon": "c. chá", "cup": "xíc.", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "milliliter": "mililitro",
+          "liter": "litro",
+          "tablespoon": "colher de sopa",
+          "teaspoon": "colher de chá",
+          "cup": "xícara"
+        }
+      },
+      "outputs": {
+        "milliliters": "Mililitros",
+        "liters": "Litros",
+        "tablespoons": "Colheres de sopa",
+        "teaspoons": "Colheres de chá",
+        "cups": "Xícaras"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "milliliters": "A unidade base das medidas de cozinha.",
+        "liters": "Um litro tem 1.000 mililitros.",
+        "tablespoons": "Uma colher de sopa tem 15 mililitros.",
+        "teaspoons": "Uma colher de chá tem 5 mililitros.",
+        "cups": "Uma xícara tem 240 mililitros."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos mililitros uma unidade tem", "ml — a medida em mililitros", "colher — a medida em colheres de sopa"]
+      },
+      "notes": [
+        "Os valores são os usuais das receitas brasileiras: uma colher de sopa tem 15 ml, uma colher de chá tem 5 ml e uma xícara tem 240 ml.",
+        "Uma xícara de 240 ml não é igual à xícara americana de 236,6 ml.",
+        "Farinha e açúcar mudam de peso conforme o ingrediente, então uma xícara de farinha não pesa o mesmo que uma de açúcar."
+      ],
+      "examples": [
+        "1 xícara são 240 mililitros.",
+        "240 mililitros são 16 colheres de sopa, porque 240 / 15 = 16.",
+        "100 mililitros são 20 colheres de chá, porque 100 / 5 = 20."
+      ]
+    },
+    "energy": {
+      "title": "Energia",
+      "description": "Informe uma quantidade de energia e a unidade. Veja a mesma quantidade em joules, quilojoules, quilocalorias, quilowatts-hora e BTU.",
+      "summary": "Uma quantidade de energia em cinco unidades.",
+      "fields": { "value": "Energia", "fromUnit": "Unidade" },
+      "units": { "joule": "J", "kilojoule": "kJ", "calorie": "cal", "kilocalorie": "kcal", "wattHour": "Wh", "kilowattHour": "kWh", "btu": "BTU", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "joule": "joule",
+          "kilojoule": "quilojoule",
+          "calorie": "caloria",
+          "kilocalorie": "quilocaloria",
+          "wattHour": "watt-hora",
+          "kilowattHour": "quilowatt-hora",
+          "btu": "BTU"
+        }
+      },
+      "outputs": {
+        "joules": "Joules",
+        "kilojoules": "Quilojoules",
+        "kilocalories": "Quilocalorias",
+        "kilowattHours": "Quilowatts-hora",
+        "btu": "BTU"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "joules": "A unidade base da energia.",
+        "kilojoules": "Um quilojoule tem 1.000 joules.",
+        "kilocalories": "Uma quilocaloria tem 4.184 joules. É a caloria dos rótulos de comida.",
+        "kilowattHours": "Um quilowatt-hora tem 3.600.000 joules, a unidade da conta de luz.",
+        "btu": "Um BTU tem 1.055,06 joules."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos joules uma unidade tem", "J — a energia em joules", "kWh — a energia em quilowatts-hora"]
+      },
+      "notes": [
+        "Uma quilocaloria tem 4.184 joules. É a caloria dos rótulos de comida.",
+        "Um quilowatt-hora tem 3.600.000 joules, a unidade da conta de luz.",
+        "Um BTU tem 1.055,06 joules, uma unidade de ar-condicionado."
+      ],
+      "examples": [
+        "1 quilocaloria são 4.184 joules.",
+        "1 quilocaloria são 4,184 quilojoules.",
+        "1 quilowatt-hora são 860,42 quilocalorias, porque 3.600.000 / 4.184 = 860,42."
+      ]
+    },
+    "mass": {
+      "title": "Massa",
+      "description": "Informe uma massa e a unidade. Veja a mesma massa em quilogramas, gramas, miligramas, libras e onças.",
+      "summary": "Uma massa em cinco unidades.",
+      "fields": { "value": "Massa", "fromUnit": "Unidade" },
+      "units": { "kilogram": "kg", "gram": "g", "milligram": "mg", "tonne": "t", "pound": "lb", "ounce": "oz", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "kilogram": "quilograma",
+          "gram": "grama",
+          "milligram": "miligrama",
+          "tonne": "tonelada",
+          "pound": "libra",
+          "ounce": "onça"
+        }
+      },
+      "outputs": {
+        "kilograms": "Quilogramas",
+        "grams": "Gramas",
+        "milligrams": "Miligramas",
+        "pounds": "Libras",
+        "ounces": "Onças"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "kilograms": "A unidade base da massa.",
+        "grams": "Um quilograma tem 1.000 gramas.",
+        "milligrams": "Um grama tem 1.000 miligramas.",
+        "pounds": "Uma libra tem 0,45359237 quilogramas.",
+        "ounces": "Uma onça tem 28,3495 gramas."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos quilogramas uma unidade tem", "kg — a massa em quilogramas", "lb — a massa em libras"]
+      },
+      "notes": [
+        "Um quilograma tem 1.000 gramas e 1.000.000 de miligramas.",
+        "Uma libra tem 0,45359237 quilogramas e uma onça tem 28,3495 gramas.",
+        "Uma tonelada tem 1.000 quilogramas."
+      ],
+      "examples": [
+        "1 quilograma são 1.000 gramas.",
+        "1 quilograma são 2,20462 libras, porque 1 / 0,45359237 = 2,20462.",
+        "1 libra são 16 onças."
+      ]
+    },
+    "pressure": {
+      "title": "Pressão",
+      "description": "Informe uma pressão e a unidade. Veja a mesma pressão em pascais, bares, atmosferas, psi e torr.",
+      "summary": "Uma pressão em cinco unidades.",
+      "fields": { "value": "Pressão", "fromUnit": "Unidade" },
+      "units": { "pascal": "Pa", "bar": "bar", "atmosphere": "atm", "psi": "psi", "torr": "Torr", "none": "" },
+      "selects": {
+        "fromUnit": { "pascal": "pascal", "bar": "bar", "atmosphere": "atmosfera", "psi": "psi", "torr": "torr" }
+      },
+      "outputs": {
+        "pascals": "Pascais",
+        "bars": "Bares",
+        "atmospheres": "Atmosferas",
+        "psi": "Psi",
+        "torr": "Torr"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "pascals": "A unidade base da pressão.",
+        "bars": "Um bar tem 100.000 pascais.",
+        "atmospheres": "Uma atmosfera tem 101.325 pascais.",
+        "psi": "Um psi tem 6.894,76 pascais, uma libra por polegada quadrada.",
+        "torr": "Um torr tem 133,32 pascais."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos pascais uma unidade tem", "Pa — a pressão em pascais", "atm — a pressão em atmosferas"]
+      },
+      "notes": [
+        "Uma atmosfera tem 101.325 pascais, 1,01325 bar ou 14,696 psi.",
+        "Um bar tem 100.000 pascais.",
+        "A pressão dos pneus de um carro é cerca de 30 psi, ou 2 bar."
+      ],
+      "examples": [
+        "1 atmosfera são 101.325 pascais.",
+        "1 atmosfera são 14,696 psi, porque 101.325 / 6.894,76 = 14,696.",
+        "2 bar são 200.000 pascais."
+      ]
+    },
+    "temperature": {
+      "title": "Temperatura",
+      "description": "Informe uma temperatura e a escala. Veja a mesma temperatura em Celsius, Fahrenheit e kelvin.",
+      "summary": "Uma temperatura em três escalas.",
+      "fields": { "value": "Temperatura", "fromUnit": "Escala" },
+      "units": { "celsius": "°C", "fahrenheit": "°F", "kelvin": "K", "none": "" },
+      "selects": { "fromUnit": { "celsius": "Celsius", "fahrenheit": "Fahrenheit", "kelvin": "kelvin" } },
+      "outputs": { "celsius": "Celsius", "fahrenheit": "Fahrenheit", "kelvin": "Kelvin" },
+      "hints": {
+        "value": "O número que você quer mudar para outras escalas.",
+        "fromUnit": "A escala do número que você digitou.",
+        "celsius": "A escala do termômetro no Brasil.",
+        "fahrenheit": "A escala dos Estados Unidos.",
+        "kelvin": "A escala que começa no zero absoluto."
+      },
+      "formula": { "terms": ["°C — graus Celsius", "°F — graus Fahrenheit", "K — kelvin"] },
+      "notes": [
+        "A água congela a 0 °C, 32 °F e 273,15 K.",
+        "A água ferve a 100 °C, 212 °F e 373,15 K.",
+        "A escala kelvin começa no zero absoluto, −273,15 °C, por isso não tem números negativos."
+      ],
+      "examples": [
+        "25 °C são 77 °F, porque 25 × 9 / 5 + 32 = 77.",
+        "25 °C são 298,15 K, porque 25 + 273,15 = 298,15.",
+        "98,6 °F são 37 °C, porque (98,6 − 32) × 5 / 9 = 37."
+      ]
+    },
+    "time": {
+      "title": "Tempo",
+      "description": "Informe um intervalo de tempo e a unidade. Veja o mesmo intervalo em segundos, minutos, horas, dias e semanas.",
+      "summary": "Um intervalo de tempo em cinco unidades.",
+      "fields": { "value": "Tempo", "fromUnit": "Unidade" },
+      "units": { "second": "s", "minute": "min", "hour": "h", "day": "d", "week": "sem", "none": "" },
+      "selects": {
+        "fromUnit": { "second": "segundo", "minute": "minuto", "hour": "hora", "day": "dia", "week": "semana" }
+      },
+      "outputs": { "seconds": "Segundos", "minutes": "Minutos", "hours": "Horas", "days": "Dias", "weeks": "Semanas" },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "seconds": "A unidade base do tempo.",
+        "minutes": "Um minuto tem 60 segundos.",
+        "hours": "Uma hora tem 3.600 segundos.",
+        "days": "Um dia tem 86.400 segundos.",
+        "weeks": "Uma semana tem 7 dias."
+      },
+      "formula": { "terms": ["valor — o número que você digita", "fator — quantos segundos uma unidade tem", "s — o tempo em segundos", "h — o tempo em horas"] },
+      "notes": [
+        "Um dia tem 24 horas, 1.440 minutos e 86.400 segundos.",
+        "Uma semana tem 7 dias e 168 horas.",
+        "O ano não está na lista, porque tem 365 ou 366 dias."
+      ],
+      "examples": [
+        "1 hora são 60 minutos e 3.600 segundos.",
+        "1 dia são 24 horas.",
+        "1 semana são 168 horas, porque 7 × 24 = 168."
+      ]
+    },
+    "speed": {
+      "title": "Velocidade",
+      "description": "Informe uma velocidade e a unidade. Veja a mesma velocidade em quilômetros por hora, metros por segundo, milhas por hora e nós.",
+      "summary": "Uma velocidade em quatro unidades.",
+      "fields": { "value": "Velocidade", "fromUnit": "Unidade" },
+      "units": { "kilometerPerHour": "km/h", "meterPerSecond": "m/s", "milePerHour": "mph", "knot": "nó", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "kilometerPerHour": "quilômetro por hora",
+          "meterPerSecond": "metro por segundo",
+          "milePerHour": "milha por hora",
+          "knot": "nó"
+        }
+      },
+      "outputs": {
+        "kilometersPerHour": "Quilômetros por hora",
+        "metersPerSecond": "Metros por segundo",
+        "milesPerHour": "Milhas por hora",
+        "knots": "Nós"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "kilometersPerHour": "A unidade da velocidade de um carro.",
+        "metersPerSecond": "A unidade da física.",
+        "milesPerHour": "A unidade dos Estados Unidos.",
+        "knots": "Um nó é uma milha náutica por hora."
+      },
+      "formula": {
+        "terms": ["valor — o número que você digita", "fator — quantos metros por segundo uma unidade tem", "m/s — a velocidade em metros por segundo", "km/h — a velocidade em quilômetros por hora"]
+      },
+      "notes": [
+        "Um metro por segundo são 3,6 quilômetros por hora.",
+        "Uma milha por hora são 1,60934 quilômetros por hora.",
+        "Um nó são 1,852 quilômetros por hora, uma milha náutica por hora."
+      ],
+      "examples": [
+        "100 km/h são 27,78 m/s, porque 100 / 3,6 = 27,78.",
+        "100 km/h são 62,14 mph, porque 100 / 1,60934 = 62,14.",
+        "1 nó são 1,852 km/h."
+      ]
+    },
+    "volume": {
+      "title": "Volume",
+      "description": "Informe um volume e a unidade. Veja o mesmo volume em litros, mililitros, metros cúbicos, galões americanos e galões imperiais.",
+      "summary": "Um volume em cinco unidades.",
+      "fields": { "value": "Volume", "fromUnit": "Unidade" },
+      "units": { "liter": "l", "milliliter": "ml", "cubicMeter": "m³", "usGallon": "gal (EUA)", "imperialGallon": "gal (RU)", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "liter": "litro",
+          "milliliter": "mililitro",
+          "cubicMeter": "metro cúbico",
+          "usGallon": "galão americano",
+          "imperialGallon": "galão imperial"
+        }
+      },
+      "outputs": {
+        "liters": "Litros",
+        "milliliters": "Mililitros",
+        "cubicMeters": "Metros cúbicos",
+        "usGallons": "Galões americanos",
+        "imperialGallons": "Galões imperiais"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "liters": "A unidade base do volume.",
+        "milliliters": "Um litro tem 1.000 mililitros.",
+        "cubicMeters": "Um metro cúbico tem 1.000 litros.",
+        "usGallons": "Um galão americano tem 3,7854 litros.",
+        "imperialGallons": "Um galão imperial tem 4,5461 litros."
+      },
+      "formula": { "terms": ["valor — o número que você digita", "fator — quantos litros uma unidade tem", "L — o volume em litros", "gal — o volume em galões"] },
+      "notes": [
+        "Um metro cúbico tem 1.000 litros.",
+        "Um galão americano tem 3,785411784 litros e um galão imperial tem 4,54609 litros.",
+        "Um litro tem 1.000 mililitros."
+      ],
+      "examples": [
+        "1 litro são 1.000 mililitros.",
+        "1 metro cúbico são 1.000 litros.",
+        "1 galão americano são 3,7854 litros."
+      ]
+    },
+    "alcohol-or-gasoline": {
+      "title": "Álcool ou gasolina",
+      "description": "Informe o preço do álcool e o preço da gasolina. Veja qual combustível compensa.",
+      "summary": "Qual combustível custa menos por quilômetro.",
+      "fields": { "alcoholPrice": "Preço do álcool", "gasolinePrice": "Preço da gasolina" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": { "recommendation": "Melhor escolha", "ratio": "Álcool / gasolina" },
+      "recommendation": { "alcohol": "O álcool compensa", "gasoline": "A gasolina compensa" },
+      "hints": {
+        "alcoholPrice": "O preço do litro de álcool.",
+        "gasolinePrice": "O preço do litro de gasolina.",
+        "recommendation": "O combustível que custa menos para a mesma distância.",
+        "ratio": "O preço do álcool dividido pelo preço da gasolina."
+      },
+      "formula": { "terms": ["razão — o preço do álcool dividido pelo preço da gasolina"] },
+      "notes": [
+        "O limite é 0,70: quando o álcool custa até 70% da gasolina, ele compensa.",
+        "A regra é uma média. Um carro que gasta mais álcool que 70% da gasolina muda o resultado.",
+        "Preços e consumo mudam de carro para carro e de cidade para cidade."
+      ],
+      "examples": [
+        "Álcool a R$ 4,29 e gasolina a R$ 6,19: 4,29 / 6,19 = 0,69, então o álcool compensa.",
+        "Álcool a R$ 4,50 e gasolina a R$ 6,00: 4,50 / 6,00 = 0,75, então a gasolina compensa.",
+        "No limite, 0,70 significa R$ 4,20 de álcool para R$ 6,00 de gasolina."
+      ]
+    },
+    "basal-metabolic-rate": {
+      "title": "Taxa metabólica basal",
+      "description": "Informe o peso, a altura, a idade e o nível de atividade. Veja as calorias que o corpo gasta em repouso e no dia inteiro.",
+      "summary": "Calorias em repouso e por dia.",
+      "fields": { "weight": "Peso", "height": "Altura", "age": "Idade", "sex": "Sexo", "activity": "Nível de atividade" },
+      "units": { "kilogram": "kg", "centimeter": "cm", "kilocalorie": "kcal", "none": "" },
+      "selects": {
+        "sex": { "male": "Homem", "female": "Mulher" },
+        "activity": {
+          "sedentary": "Sedentário",
+          "light": "Leve",
+          "moderate": "Moderado",
+          "high": "Alto",
+          "veryHigh": "Muito alto"
+        }
+      },
+      "outputs": { "basal": "Calorias em repouso", "dailyCalories": "Calorias por dia" },
+      "hints": {
+        "weight": "Seu peso em quilogramas.",
+        "height": "Sua altura em centímetros.",
+        "age": "Sua idade em anos.",
+        "sex": "A fórmula tem uma constante diferente para homens e para mulheres.",
+        "activity": "Quanto você se move em um dia normal.",
+        "basal": "As calorias que o corpo precisa para funcionar em repouso, por um dia.",
+        "dailyCalories": "As calorias em repouso multiplicadas pelo nível de atividade."
+      },
+      "formula": {
+        "terms": ["TMB — taxa metabólica basal", "peso — o peso em kg", "altura — a altura em cm", "idade — a idade em anos", "s — +5 para homens e −161 para mulheres"]
+      },
+      "notes": [
+        "A fórmula é a de Mifflin-St Jeor, a mais usada pelos nutricionistas hoje.",
+        "O nível de atividade multiplica o valor de repouso: 1,2 para sedentário, 1,375 para leve, 1,55 para moderado, 1,725 para alto e 1,9 para muito alto.",
+        "A fórmula dá uma estimativa. Músculos, saúde e genética mudam o número real."
+      ],
+      "examples": [
+        "70 kg, 175 cm e 30 anos, um homem: 10 × 70 + 6,25 × 175 − 5 × 30 + 5 = 1.648,75 kcal.",
+        "Com atividade moderada: 1.648,75 × 1,55 = 2.555,56 kcal.",
+        "Uma mulher com o mesmo peso, altura e idade tem 1.482,75 kcal em repouso."
+      ]
+    },
     "compound-interest": {
       "title": "Juros compostos",
       "description": "Informe um valor inicial, uma taxa de juros e um prazo. Veja o montante final, os juros e quanto cada um representa.",

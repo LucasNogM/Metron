@@ -10,10 +10,17 @@ const supported = (document.documentElement.dataset.langs || DEFAULT_LANG)
   .filter(Boolean);
 
 const cache = new Map();
+let active = null;
 
 function lookup(dict, key) {
   if (!key) return undefined;
   return key.split(".").reduce((value, part) => (value == null ? undefined : value[part]), dict);
+}
+
+/* Some calculators show words, not numbers: a moon phase, a compass letter.
+   Their modules ask for that text here, so the words stay in the dictionaries. */
+export function translate(key) {
+  return lookup(active, key);
 }
 
 async function fetchDict(lang) {
@@ -27,6 +34,7 @@ async function fetchDict(lang) {
 }
 
 function applyTexts(dict) {
+  active = dict;
   for (const element of document.querySelectorAll("[data-i18n]")) {
     const value = lookup(dict, element.dataset.i18n);
     if (typeof value === "string") element.textContent = value;
@@ -102,8 +110,4 @@ for (const button of document.querySelectorAll("[data-lang]")) {
 }
 
 const initial = storedLanguage() || browserLanguage();
-if (initial !== DEFAULT_LANG) {
-  setLanguage(initial).catch((error) => console.error(error));
-} else {
-  markButtons(DEFAULT_LANG);
-}
+setLanguage(initial).catch((error) => console.error(error));

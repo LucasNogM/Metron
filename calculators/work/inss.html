@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.inss.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.inss.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INSS discount — Metron</title>
+  <meta name="description" content="Enter the monthly salary. See how much goes to the INSS and the rate that the discount represents.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/work/inss.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="work">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#work" data-i18n="groups.work.name">Work</a> /
+    <span data-i18n="calculators.inss.title">INSS discount</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="8" cy="4.8" r="2.6"/>
+  <path d="M3 19.6v-1.8c0-2.6 2.2-4.4 5-4.4"/>
+  <ellipse cx="16.6" cy="18.8" rx="4.2" ry="1.6"/>
+  <path d="M12.4 18.8v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
+  <ellipse cx="16.6" cy="16.2" rx="4.2" ry="1.6"/>
+  <path d="M12.4 16.2v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
+  <ellipse cx="16.6" cy="13.6" rx="4.2" ry="1.6"/>
+</svg><span data-i18n="calculators.inss.title">INSS discount</span><span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span></h1>
+    <p data-i18n="calculators.inss.description">Enter the monthly salary. See how much goes to the INSS and the rate that the discount represents.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="inss" novalidate>
+      <div class="field">
+        <label for="f-salary"><span data-i18n="calculators.inss.fields.salary">Monthly salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-inss-salary" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-inss-salary" data-i18n="calculators.inss.hints.salary">The salary before the discounts.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.inss.units.currency">R$</span>
+              <input id="f-salary" name="salary" type="text" inputmode="decimal"
+                   data-key="salary" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="3000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="salary" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.inss.outputs.contribution">INSS discount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-inss-contribution" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-inss-contribution" data-i18n="calculators.inss.hints.contribution">The part of the salary that goes to the INSS.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.inss.units.currency">R$</span><span class="out-value" data-out="contribution">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.inss.outputs.effectiveRate">Discount / salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-inss-effectiveRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-inss-effectiveRate" data-i18n="calculators.inss.hints.effectiveRate">The discount divided by the salary. It is smaller than the top rate, because each rate applies only to part of the salary.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="effectiveRate">—</span><span class="out-unit" data-i18n="calculators.inss.units.percent">%</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>INSS</var> = 7,5% × <var>f</var><sub>1</sub> + 9% × <var>f</var><sub>2</sub> + 12% × <var>f</var><sub>3</sub> + 14% × <var>f</var><sub>4</sub></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.inss.formula.terms.0">f1 to f4 — the parts of the salary inside each band</li>
+          <li data-i18n="calculators.inss.formula.terms.1">INSS — the discount of the month</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.inss.notes.0">In 2026 the bands are 7.5% up to R$ 1,621.00, 9% up to R$ 2,902.84, 12% up to R$ 4,354.27 and 14% up to R$ 8,475.55.</p>
+        <p data-i18n="calculators.inss.notes.1">The top discount is R$ 988.09 a month, for a salary at the ceiling or above.</p>
+        <p data-i18n="calculators.inss.notes.2">Each rate applies only to the part of the salary inside its band, not to the whole salary.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.inss.examples.0">Salary of R$ 3,000: 7.5% of 1,621.00 + 9% of 1,281.84 + 12% of 97.16 = R$ 248.60.</li>
+          <li data-i18n="calculators.inss.examples.1">The discount is 248.60 / 3,000 = 8.29% of the salary.</li>
+          <li data-i18n="calculators.inss.examples.2">With a salary of R$ 8,475.55 or more, the discount is R$ 988.09.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/inss.js"></script>
+</body>
+</html>

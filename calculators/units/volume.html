@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.volume.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.volume.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volume — Metron</title>
+  <meta name="description" content="Enter a volume and its unit. See the same volume in liters, milliliters, cubic meters, US gallons and imperial gallons.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/volume.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.volume.title">Volume</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4Z"/>
+  <path d="M3.6 7.4 12 12l8.4-4.6"/>
+  <path d="M12 12v9.2"/>
+</svg><span data-i18n="calculators.volume.title">Volume</span></h1>
+    <p data-i18n="calculators.volume.description">Enter a volume and its unit. See the same volume in liters, milliliters, cubic meters, US gallons and imperial gallons.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="volume" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.volume.fields.value">Volume</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-value" data-i18n="calculators.volume.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="1"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.volume.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-fromUnit" data-i18n="calculators.volume.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.volume.fields.fromUnit">
+              <option value="liter" selected data-i18n="calculators.volume.selects.fromUnit.liter">liter</option>
+              <option value="milliliter" data-i18n="calculators.volume.selects.fromUnit.milliliter">milliliter</option>
+              <option value="cubicMeter" data-i18n="calculators.volume.selects.fromUnit.cubicMeter">cubic meter</option>
+              <option value="usGallon" data-i18n="calculators.volume.selects.fromUnit.usGallon">US gallon</option>
+              <option value="imperialGallon" data-i18n="calculators.volume.selects.fromUnit.imperialGallon">imperial gallon</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.volume.outputs.liters">Liters</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-liters" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-liters" data-i18n="calculators.volume.hints.liters">The base unit of volume.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="liters">—</span><span class="out-unit" data-i18n="calculators.volume.units.liter">l</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.volume.outputs.milliliters">Milliliters</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-milliliters" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-milliliters" data-i18n="calculators.volume.hints.milliliters">One liter is 1,000 milliliters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="milliliters">—</span><span class="out-unit" data-i18n="calculators.volume.units.milliliter">ml</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.volume.outputs.cubicMeters">Cubic meters</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-cubicMeters" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-cubicMeters" data-i18n="calculators.volume.hints.cubicMeters">One cubic meter is 1,000 liters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="cubicMeters">—</span><span class="out-unit" data-i18n="calculators.volume.units.cubicMeter">m³</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.volume.outputs.usGallons">US gallons</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-usGallons" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-usGallons" data-i18n="calculators.volume.hints.usGallons">One US gallon is 3.7854 liters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="usGallons">—</span><span class="out-unit" data-i18n="calculators.volume.units.usGallon">gal (US)</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.volume.outputs.imperialGallons">Imperial gallons</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-volume-imperialGallons" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-volume-imperialGallons" data-i18n="calculators.volume.hints.imperialGallons">One imperial gallon is 4.5461 liters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="imperialGallons">—</span><span class="out-unit" data-i18n="calculators.volume.units.imperialGallon">gal (UK)</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>L</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>gal</var> = <var>L</var> / 3,785411784</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.volume.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.volume.formula.terms.1">fator — how many liters one unit has</li>
+          <li data-i18n="calculators.volume.formula.terms.2">L — the volume in liters</li>
+          <li data-i18n="calculators.volume.formula.terms.3">gal — the volume in gallons</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.volume.notes.0">One cubic meter is 1,000 liters.</p>
+        <p data-i18n="calculators.volume.notes.1">One US gallon is 3.785411784 liters and one imperial gallon is 4.54609 liters.</p>
+        <p data-i18n="calculators.volume.notes.2">One liter is 1,000 milliliters.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.volume.examples.0">1 liter is 1,000 milliliters.</li>
+          <li data-i18n="calculators.volume.examples.1">1 cubic meter is 1,000 liters.</li>
+          <li data-i18n="calculators.volume.examples.2">1 US gallon is 3.7854 liters.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/volume.js"></script>
+</body>
+</html>

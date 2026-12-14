@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.net-salary.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.net-salary.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Net salary — Metron</title>
+  <meta name="description" content="Enter the monthly salary. See the INSS, the income tax and the money that reaches the bank account.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/work/net-salary.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="work">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#work" data-i18n="groups.work.name">Work</a> /
+    <span data-i18n="calculators.net-salary.title">Net salary</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="9.8" width="18.4" height="11" rx="2.2"/>
+  <path d="M2.8 13.6h18.4"/>
+  <rect x="14.6" y="14.6" width="4.6" height="3" rx="1"/>
+  <path d="M6.4 2.6v3.6"/>
+  <path d="M5.1 5 6.4 6.3 7.7 5"/>
+  <path d="M12 2.6v3.6"/>
+  <path d="M10.7 5 12 6.3 13.3 5"/>
+  <path d="M17.6 2.6v3.6"/>
+  <path d="M16.3 5 17.6 6.3 18.9 5"/>
+</svg><span data-i18n="calculators.net-salary.title">Net salary</span><span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span></h1>
+    <p data-i18n="calculators.net-salary.description">Enter the monthly salary. See the INSS, the income tax and the money that reaches the bank account.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="net-salary" novalidate>
+      <div class="field">
+        <label for="f-salary"><span data-i18n="calculators.net-salary.fields.salary">Monthly salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-net-salary-salary" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-net-salary-salary" data-i18n="calculators.net-salary.hints.salary">The salary before the discounts.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.net-salary.units.currency">R$</span>
+              <input id="f-salary" name="salary" type="text" inputmode="decimal"
+                   data-key="salary" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="5000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="salary" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.net-salary.outputs.netSalary">Net salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-net-salary-netSalary" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-net-salary-netSalary" data-i18n="calculators.net-salary.hints.netSalary">The salary minus the two discounts.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.net-salary.units.currency">R$</span><span class="out-value" data-out="netSalary">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.net-salary.outputs.inss">INSS discount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-net-salary-inss" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-net-salary-inss" data-i18n="calculators.net-salary.hints.inss">The part that goes to the INSS.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.net-salary.units.currency">R$</span><span class="out-value" data-out="inss">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.net-salary.outputs.incomeTax">Income tax</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-net-salary-incomeTax" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-net-salary-incomeTax" data-i18n="calculators.net-salary.hints.incomeTax">The part kept for the income tax.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.net-salary.units.currency">R$</span><span class="out-value" data-out="incomeTax">—</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>líquido</var> = <var>bruto</var> − <var>INSS</var> − <var>IR</var></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.net-salary.formula.terms.0">bruto — the salary before the discounts</li>
+          <li data-i18n="calculators.net-salary.formula.terms.1">INSS — the discount to the INSS</li>
+          <li data-i18n="calculators.net-salary.formula.terms.2">IR — the discount of the income tax</li>
+          <li data-i18n="calculators.net-salary.formula.terms.3">líquido — the money that reaches the account</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.net-salary.notes.0">The tables are those of 2026, with the reduction of Lei 15.270/2025.</p>
+        <p data-i18n="calculators.net-salary.notes.1">The calculator uses the simplified discount of R$ 607.20 when it is bigger than the INSS.</p>
+        <p data-i18n="calculators.net-salary.notes.2">Other discounts, such as transport, meals or a pension, are not inside the count.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.net-salary.examples.0">Salary of R$ 3,000: the INSS is R$ 248.60, the income tax is R$ 0.00 and the net salary is R$ 2,751.40.</li>
+          <li data-i18n="calculators.net-salary.examples.1">Salary of R$ 6,000: the INSS is R$ 641.51, the tax is R$ 385.10 and the net salary is R$ 4,973.39.</li>
+          <li data-i18n="calculators.net-salary.examples.2">Salary of R$ 10,000: the INSS is R$ 988.09, the tax is R$ 1,569.55 and the net salary is R$ 7,442.36.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/net-salary.js"></script>
+</body>
+</html>

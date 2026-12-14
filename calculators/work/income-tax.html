@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.income-tax.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.income-tax.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Income tax on a salary — Metron</title>
+  <meta name="description" content="Enter the monthly salary. See the income tax kept at the source in 2026, with the reduction of Lei 15.270/2025.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/work/income-tax.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="work">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#work" data-i18n="groups.work.name">Work</a> /
+    <span data-i18n="calculators.income-tax.title">Income tax on a salary</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M9 7.6c0-1.9 1.3-3.4 3-3.4s3 1.5 3 3.4"/>
+  <path d="M9.6 7.6h4.8l.9 2.6"/>
+  <path d="M6.2 10.2c0-1 .8-1.8 1.8-1.8h8c1 0 1.8.8 1.8 1.8v7.6c0 1-.8 1.8-1.8 1.8H8c-1 0-1.8-.8-1.8-1.8Z"/>
+  <path d="M12 11.6v5.6"/>
+  <path d="M13.6 12.8c-.5-.9-3.2-.9-3.2.6 0 1.4 3.2.7 3.2 2.1 0 1.5-2.7 1.5-3.3.6"/>
+</svg><span data-i18n="calculators.income-tax.title">Income tax on a salary</span><span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span></h1>
+    <p data-i18n="calculators.income-tax.description">Enter the monthly salary. See the income tax kept at the source in 2026, with the reduction of Lei 15.270/2025.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="income-tax" novalidate>
+      <div class="field">
+        <label for="f-salary"><span data-i18n="calculators.income-tax.fields.salary">Monthly salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-income-tax-salary" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-income-tax-salary" data-i18n="calculators.income-tax.hints.salary">The salary before the discounts.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <span class="unit unit-prefix" aria-hidden="true" data-i18n="calculators.income-tax.units.currency">R$</span>
+              <input id="f-salary" name="salary" type="text" inputmode="decimal"
+                   data-key="salary" data-unit="currency" data-prefix="true" data-required="true" data-min="0" value="5000"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="100" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="100" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="salary" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.income-tax.outputs.incomeTax">Income tax</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-income-tax-incomeTax" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-income-tax-incomeTax" data-i18n="calculators.income-tax.hints.incomeTax">The tax kept from the salary each month.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.income-tax.units.currency">R$</span><span class="out-value" data-out="incomeTax">—</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.income-tax.outputs.effectiveRate">Tax / salary</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-income-tax-effectiveRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-income-tax-effectiveRate" data-i18n="calculators.income-tax.hints.effectiveRate">The tax divided by the salary.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="effectiveRate">—</span><span class="out-unit" data-i18n="calculators.income-tax.units.percent">%</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>IR</var> = <var>base</var> × <var>alíquota</var> − <var>parcela</var> − <var>redução</var></p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.income-tax.formula.terms.0">base — the salary after the INSS or after the simplified discount</li>
+          <li data-i18n="calculators.income-tax.formula.terms.1">alíquota — the rate of the band</li>
+          <li data-i18n="calculators.income-tax.formula.terms.2">parcela — the part to deduct of the band</li>
+          <li data-i18n="calculators.income-tax.formula.terms.3">redução — the cut of Lei 15.270/2025</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.income-tax.notes.0">In 2026 the bands go from 7.5% to 27.5%, with a part to deduct in each one.</p>
+        <p data-i18n="calculators.income-tax.notes.1">The base is the salary after the INSS or after the simplified discount of R$ 607.20, whichever leaves less.</p>
+        <p data-i18n="calculators.income-tax.notes.2">Lei 15.270/2025 takes the tax to zero up to R$ 5,000.00 of salary and cuts it up to R$ 7,350.00.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.income-tax.examples.0">Salary of R$ 5,000: the tax of the table is R$ 312.89 and the reduction is the same, so nothing is kept.</li>
+          <li data-i18n="calculators.income-tax.examples.1">Salary of R$ 6,000: the tax of the table is R$ 564.85 and the reduction is R$ 179.75, so R$ 385.10 is kept.</li>
+          <li data-i18n="calculators.income-tax.examples.2">Salary of R$ 8,000: there is no reduction above R$ 7,350.00, so the tax is R$ 1,037.85.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/income-tax.js"></script>
+</body>
+</html>

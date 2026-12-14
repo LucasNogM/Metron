@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.angle.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.angle.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angle — Metron</title>
+  <meta name="description" content="Enter an angle and its unit. See the same angle in degrees, radians, gradians, arc minutes and arc seconds.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/angle.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.angle.title">Angle</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 19.4h17.2"/>
+  <path d="M3.4 19.4 17.8 6.8"/>
+  <path d="M10.6 19.4a7.3 7.3 0 0 0-1.9-4.6"/>
+</svg><span data-i18n="calculators.angle.title">Angle</span></h1>
+    <p data-i18n="calculators.angle.description">Enter an angle and its unit. See the same angle in degrees, radians, gradians, arc minutes and arc seconds.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="angle" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.angle.fields.value">Angle</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-value" data-i18n="calculators.angle.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="90"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="15" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="15" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.angle.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-fromUnit" data-i18n="calculators.angle.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.angle.fields.fromUnit">
+              <option value="degree" selected data-i18n="calculators.angle.selects.fromUnit.degree">degree</option>
+              <option value="radian" data-i18n="calculators.angle.selects.fromUnit.radian">radian</option>
+              <option value="gradian" data-i18n="calculators.angle.selects.fromUnit.gradian">gradian</option>
+              <option value="arcMinute" data-i18n="calculators.angle.selects.fromUnit.arcMinute">arc minute</option>
+              <option value="arcSecond" data-i18n="calculators.angle.selects.fromUnit.arcSecond">arc second</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.angle.outputs.degrees">Degrees</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-degrees" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-degrees" data-i18n="calculators.angle.hints.degrees">A full turn has 360 degrees.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="degrees">—</span><span class="out-unit" data-i18n="calculators.angle.units.degree">°</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.angle.outputs.radians">Radians</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-radians" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-radians" data-i18n="calculators.angle.hints.radians">A full turn has 2π radians, about 6.28.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="radians">—</span><span class="out-unit" data-i18n="calculators.angle.units.radian">rad</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.angle.outputs.gradians">Gradians</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-gradians" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-gradians" data-i18n="calculators.angle.hints.gradians">A full turn has 400 gradians.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="gradians">—</span><span class="out-unit" data-i18n="calculators.angle.units.gradian">grad</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.angle.outputs.arcMinutes">Arc minutes</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-arcMinutes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-arcMinutes" data-i18n="calculators.angle.hints.arcMinutes">One degree has 60 arc minutes.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="arcMinutes">—</span><span class="out-unit" data-i18n="calculators.angle.units.arcMinute">′</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.angle.outputs.arcSeconds">Arc seconds</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-angle-arcSeconds" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-angle-arcSeconds" data-i18n="calculators.angle.hints.arcSeconds">One degree has 3,600 arc seconds.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="arcSeconds">—</span><span class="out-unit" data-i18n="calculators.angle.units.arcSecond">″</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>graus</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>rad</var> = <var>graus</var> × π / 180</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.angle.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.angle.formula.terms.1">fator — how many degrees one unit has</li>
+          <li data-i18n="calculators.angle.formula.terms.2">graus — the angle in degrees</li>
+          <li data-i18n="calculators.angle.formula.terms.3">rad — the angle in radians</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.angle.notes.0">A full turn is 360 degrees, 400 gradians or 2π radians.</p>
+        <p data-i18n="calculators.angle.notes.1">One degree has 60 arc minutes and one arc minute has 60 arc seconds.</p>
+        <p data-i18n="calculators.angle.notes.2">A right angle is 90 degrees, 100 gradians or π/2 radians.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.angle.examples.0">90 degrees are 1.5708 radians, because 90 × π / 180 = 1.5708.</li>
+          <li data-i18n="calculators.angle.examples.1">90 degrees are 100 gradians, because 90 × 10 / 9 = 100.</li>
+          <li data-i18n="calculators.angle.examples.2">90 degrees are 5,400 arc minutes, because 90 × 60 = 5,400.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/angle.js"></script>
+</body>
+</html>

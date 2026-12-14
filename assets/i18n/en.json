@@ -296,6 +296,1079 @@
         "It ends at 24.9 × 3.0625 = 76.3 kg."
       ]
     },
+    "age": {
+      "title": "Age",
+      "description": "Pick a date of birth. See the age in years, months and days, and the total of days.",
+      "summary": "Age in years, months and days.",
+      "fields": { "birthDate": "Date of birth" },
+      "units": { "none": "" },
+      "outputs": {
+        "years": "Years",
+        "months": "Months",
+        "days": "Days",
+        "totalDays": "Total days"
+      },
+      "hints": {
+        "birthDate": "The day you were born.",
+        "years": "The full years since the birth date.",
+        "months": "The months after the last full year.",
+        "days": "The days after the last full month.",
+        "totalDays": "All the days since the birth date."
+      },
+      "formula": {
+        "terms": [
+          "D — days since the birth date",
+          "hoje — today",
+          "nascimento — the birth date",
+          "anos — the full years"
+        ]
+      },
+      "notes": [
+        "The age counts the full years first, then the months, then the last days.",
+        "A year has 365 or 366 days, so the total of days is not the years times 365."
+      ],
+      "examples": [
+        "Born on 1 January 2000, on 1 March 2026 the age is 26 years, 2 months and 0 days.",
+        "The total of days from 1 January 2000 to 1 March 2026 is 9,556.",
+        "Born on 15 June 1990, the person is 36 years old after 15 June 2026."
+      ]
+    },
+    "weekday": {
+      "title": "Day of the week",
+      "description": "Pick a date. See which day of the week it is.",
+      "summary": "The weekday of any date.",
+      "fields": { "date": "Date" },
+      "units": { "none": "" },
+      "outputs": { "weekday": "Day of the week" },
+      "hints": {
+        "date": "The date you want to know.",
+        "weekday": "The name of the day, in the language of the page."
+      },
+      "formula": {
+        "terms": [
+          "dia — the number of the day in the week",
+          "dias — the days since 1 January 1970"
+        ]
+      },
+      "notes": [
+        "The count uses the calendar of the page, so 1 January 1970 was a Thursday.",
+        "The name of the day follows the language of the page."
+      ],
+      "examples": [
+        "1 January 2026 is a Thursday.",
+        "25 December 2026 is a Friday.",
+        "29 February 2024 is a Thursday."
+      ]
+    },
+    "moon-phase": {
+      "title": "Moon phase",
+      "description": "Pick a date. See the phase of the moon, its age in the cycle and the part of it that is lit.",
+      "summary": "Moon phase and the lit part.",
+      "fields": { "date": "Date" },
+      "units": { "none": "", "day": "days", "percent": "%" },
+      "outputs": {
+        "phase": "Moon phase",
+        "moonAge": "Days since the new moon",
+        "illumination": "Lit part"
+      },
+      "phases": {
+        "newMoon": "New moon",
+        "waxingCrescent": "Waxing crescent",
+        "firstQuarter": "First quarter",
+        "waxingGibbous": "Waxing gibbous",
+        "fullMoon": "Full moon",
+        "waningGibbous": "Waning gibbous",
+        "lastQuarter": "Last quarter",
+        "waningCrescent": "Waning crescent"
+      },
+      "hints": {
+        "date": "The day you want to know.",
+        "phase": "The name of the phase of the moon on that day.",
+        "moonAge": "How many days have passed since the last new moon.",
+        "illumination": "The part of the moon that the Sun lights, in percent."
+      },
+      "formula": {
+        "terms": [
+          "idade — the days since the last new moon",
+          "dias — the days since 6 January 2000",
+          "luz — the part of the moon that is lit"
+        ]
+      },
+      "notes": [
+        "The moon goes from one new moon to the next in 29.53 days.",
+        "The result is an average. The real phase can differ by some hours, because the orbit of the moon is not a circle."
+      ],
+      "examples": [
+        "A new moon has 0% of light.",
+        "A full moon has 100% of light, about 14.8 days after the new moon.",
+        "The first quarter comes about 7.4 days after the new moon, with 50% of light."
+      ]
+    },
+    "calendar-conversion": {
+      "title": "Calendar conversion",
+      "description": "Pick a date and its calendar. See the same day in the other calendar and the Julian day number.",
+      "summary": "A date in the Gregorian and the Julian calendar.",
+      "fields": { "date": "Date", "fromCalendar": "Calendar of the date" },
+      "units": { "none": "" },
+      "selects": {
+        "fromCalendar": { "gregorian": "Gregorian", "julian": "Julian" }
+      },
+      "calendars": { "gregorian": "Gregorian", "julian": "Julian" },
+      "outputs": {
+        "convertedDate": "Same day in the other calendar",
+        "julianDay": "Julian day number"
+      },
+      "hints": {
+        "date": "The date you want to convert.",
+        "fromCalendar": "The calendar the date belongs to.",
+        "convertedDate": "The same day, written in the other calendar.",
+        "julianDay": "The count of days since 1 January 4713 BC. Both calendars share this number."
+      },
+      "formula": {
+        "terms": [
+          "DJC — the Julian day number",
+          "d — the day of the month",
+          "m — the month, counted from March",
+          "a — the year, moved by the start of the year"
+        ]
+      },
+      "notes": [
+        "The Julian calendar has a leap year every 4 years. The Gregorian calendar skips 1700, 1800 and 1900, so the two are now 13 days apart.",
+        "The Gregorian calendar started on 15 October 1582. Dates before that are only an estimate.",
+        "The Julian day number does not depend on the calendar, so it is the bridge between the two."
+      ],
+      "examples": [
+        "14 December 2026 in the Gregorian calendar is 1 December 2026 in the Julian calendar.",
+        "The Julian day number of 1 January 2000 is 2451545.",
+        "1 December 2026 in the Julian calendar is 14 December 2026 in the Gregorian calendar."
+      ]
+    },
+    "coordinates-conversion": {
+      "title": "Coordinates in degrees, minutes and seconds",
+      "description": "Enter a latitude and a longitude in decimal degrees. See them in degrees, minutes and seconds.",
+      "summary": "Decimal coordinates to degrees, minutes and seconds.",
+      "fields": { "latitude": "Latitude", "longitude": "Longitude" },
+      "units": { "degree": "°", "none": "" },
+      "outputs": { "latitudeDms": "Latitude", "longitudeDms": "Longitude" },
+      "directions": { "north": "N", "south": "S", "east": "E", "west": "W" },
+      "hints": {
+        "latitude": "From −90 at the South Pole to 90 at the North Pole. A negative value is south.",
+        "longitude": "From −180 to 180. A negative value is west of Greenwich.",
+        "latitudeDms": "The same latitude, with degrees, minutes and seconds.",
+        "longitudeDms": "The same longitude, with degrees, minutes and seconds."
+      },
+      "formula": {
+        "terms": [
+          "x — the value in decimal degrees",
+          "graus — the whole degrees",
+          "minutos — the minutes of the degree"
+        ]
+      },
+      "notes": [
+        "One degree has 60 minutes and one minute has 60 seconds.",
+        "The sign of the number becomes a letter: N or S for the latitude, E or W for the longitude.",
+        "To go back, divide the minutes by 60 and the seconds by 3,600, then add them to the degrees."
+      ],
+      "examples": [
+        "−23.55° is 23° 33′ 0.0″ S, because 0.55 × 60 = 33.",
+        "−46.63° is 46° 37′ 48.0″ W, because 0.63 × 60 = 37.8 and 0.8 × 60 = 48.",
+        "0° stays 0° 0′ 0.0″."
+      ]
+    },
+    "time-zone": {
+      "title": "Time zone",
+      "description": "Enter a time and the UTC offset of two places. See the time in the second place.",
+      "summary": "A time in another UTC offset.",
+      "fields": {
+        "hours": "Hour",
+        "minutes": "Minutes",
+        "fromOffset": "UTC offset of the first place",
+        "toOffset": "UTC offset of the second place"
+      },
+      "units": { "hour": "h", "minute": "min", "none": "" },
+      "outputs": {
+        "convertedTime": "Time in the second place",
+        "dayOffset": "Days added"
+      },
+      "hints": {
+        "hours": "The hour of the day, from 0 to 23.",
+        "minutes": "The minutes, from 0 to 59.",
+        "fromOffset": "How many hours the first place is from UTC. São Paulo is −3.",
+        "toOffset": "How many hours the second place is from UTC. London is 0 and Tokyo is +9.",
+        "convertedTime": "The same instant, in the clock of the second place.",
+        "dayOffset": "1 means the next day and −1 means the day before."
+      },
+      "formula": {
+        "terms": [
+          "t2 — the time in the second place",
+          "t1 — the time in the first place",
+          "UTC — the offset of each place from Greenwich"
+        ]
+      },
+      "notes": [
+        "The offsets are fixed numbers, so the daylight saving time is not inside the count.",
+        "The result uses the 24-hour clock.",
+        "When the hour passes midnight, the day changes and the result shows it."
+      ],
+      "examples": [
+        "14:30 in São Paulo (UTC−3) is 20:30 in London (UTC 0).",
+        "23:30 in São Paulo is 08:30 of the next day in Tokyo (UTC+9), so the days added is 1.",
+        "08:00 in Tokyo is 23:00 of the day before in São Paulo, so the days added is −1."
+      ]
+    },
+    "combinations": {
+      "title": "Combinations",
+      "description": "Enter how many items you have and how many you pick. See how many groups are possible when the order does not matter.",
+      "summary": "Groups of items, order aside.",
+      "fields": { "total": "Number of items", "choose": "Items picked", "comboType": "Type" },
+      "units": { "none": "" },
+      "selects": {
+        "comboType": {
+          "simple": "Groups of exactly k items",
+          "cumulative": "Groups of 1 up to k items"
+        }
+      },
+      "outputs": { "combinations": "Combinations" },
+      "hints": {
+        "total": "How many items you can choose from.",
+        "choose": "How many items each group has.",
+        "comboType": "One group of k items, or all the groups from 1 to k items.",
+        "combinations": "How many different groups exist. The order does not matter."
+      },
+      "formula": {
+        "terms": [
+          "C(n, k) — groups of k items out of n items",
+          "n — the number of items",
+          "k — the items in each group",
+          "! — the factorial"
+        ]
+      },
+      "notes": [
+        "In a combination the order does not matter: the group a, b is the same as the group b, a.",
+        "A group of 0 items counts as 1.",
+        "The calculator rounds the result, because the divisions can leave a small error."
+      ],
+      "examples": [
+        "C(10, 3) = 10! / (3! × 7!) = 120.",
+        "C(5, 2) = 120 / (2 × 6) = 10.",
+        "With 10 items and 3 picked, the groups from 1 to 3 add up to 10 + 45 + 120 = 175."
+      ]
+    },
+    "permutations": {
+      "title": "Permutations",
+      "description": "Enter how many items you have and how many places they take. See how many arrangements are possible when the order matters.",
+      "summary": "Arrangements where the order matters.",
+      "fields": {
+        "total": "Number of items",
+        "choose": "Places",
+        "arrangementType": "Arrangement",
+        "repetitionType": "Repetition"
+      },
+      "units": { "none": "" },
+      "selects": {
+        "arrangementType": {
+          "partial": "Partial: some items take a place",
+          "complete": "Complete: every item takes a place"
+        },
+        "repetitionType": {
+          "withoutRepetition": "Without repetition",
+          "withRepetition": "With repetition"
+        }
+      },
+      "outputs": { "permutations": "Permutations" },
+      "hints": {
+        "total": "How many items you can arrange.",
+        "choose": "How many places each arrangement has.",
+        "arrangementType": "Complete uses every item. Partial uses only some of them.",
+        "repetitionType": "With repetition an item can take more than one place.",
+        "permutations": "How many different arrangements exist."
+      },
+      "formula": {
+        "terms": [
+          "A(n, k) — arrangements of n items in k places",
+          "n — the number of items",
+          "k — the places",
+          "! — the factorial"
+        ]
+      },
+      "notes": [
+        "In a permutation the order matters: ab is not the same arrangement as ba.",
+        "With repetition the count is n raised to k, because every place can take any item.",
+        "In a complete arrangement every item takes a place, so the number of places does not change the result."
+      ],
+      "examples": [
+        "A(5, 2) = 5! / 3! = 20.",
+        "5! = 120: five items fill five places in 120 ways.",
+        "With repetition, 5 items in 2 places give 5² = 25 arrangements."
+      ]
+    },
+    "fgts": {
+      "title": "FGTS balance",
+      "description": "Enter the salary, the years of work and the balance you already have. See the deposits and the balance with the interest of 3% a year.",
+      "summary": "FGTS deposits and interest over the years.",
+      "fields": { "salary": "Monthly salary", "years": "Years of work", "initialBalance": "Balance you already have" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "monthlyDeposit": "Deposit each month",
+        "totalDeposits": "Deposits in the period",
+        "balance": "Balance with interest"
+      },
+      "hints": {
+        "salary": "The salary of one month. The company deposits 8% of it.",
+        "years": "How many years the company makes the deposits.",
+        "initialBalance": "The balance of the account today. Leave 0 if the account is new.",
+        "monthlyDeposit": "8% of the salary, put in the account each month.",
+        "totalDeposits": "The deposits of all the months, without the interest.",
+        "balance": "The deposits plus the interest of 3% a year."
+      },
+      "formula": {
+        "terms": [
+          "depósito — 8% of the salary",
+          "S — the balance at the end of the year",
+          "n — the year"
+        ]
+      },
+      "notes": [
+        "The company deposits 8% of the salary in the FGTS account every month.",
+        "The account earns 3% of interest a year, plus a part of the profit of the fund, which the calculator does not add.",
+        "The count puts the deposits of the year first and the interest after, as the fund does."
+      ],
+      "examples": [
+        "Salary of R$ 3,000: the deposit is 3,000 × 8% = R$ 240.00 each month.",
+        "In one year the deposits are 240 × 12 = R$ 2,880.00.",
+        "After one year the balance is 2,880 × 1.03 = R$ 2,966.40."
+      ]
+    },
+    "inss": {
+      "title": "INSS discount",
+      "description": "Enter the monthly salary. See how much goes to the INSS and the rate that the discount represents.",
+      "summary": "INSS discount of a salary.",
+      "fields": { "salary": "Monthly salary" },
+      "units": { "currency": "R$", "percent": "%", "none": "" },
+      "outputs": { "contribution": "INSS discount", "effectiveRate": "Discount / salary" },
+      "hints": {
+        "salary": "The salary before the discounts.",
+        "contribution": "The part of the salary that goes to the INSS.",
+        "effectiveRate": "The discount divided by the salary. It is smaller than the top rate, because each rate applies only to part of the salary."
+      },
+      "formula": {
+        "terms": [
+          "f1 to f4 — the parts of the salary inside each band",
+          "INSS — the discount of the month"
+        ]
+      },
+      "notes": [
+        "In 2026 the bands are 7.5% up to R$ 1,621.00, 9% up to R$ 2,902.84, 12% up to R$ 4,354.27 and 14% up to R$ 8,475.55.",
+        "The top discount is R$ 988.09 a month, for a salary at the ceiling or above.",
+        "Each rate applies only to the part of the salary inside its band, not to the whole salary."
+      ],
+      "examples": [
+        "Salary of R$ 3,000: 7.5% of 1,621.00 + 9% of 1,281.84 + 12% of 97.16 = R$ 248.60.",
+        "The discount is 248.60 / 3,000 = 8.29% of the salary.",
+        "With a salary of R$ 8,475.55 or more, the discount is R$ 988.09."
+      ]
+    },
+    "income-tax": {
+      "title": "Income tax on a salary",
+      "description": "Enter the monthly salary. See the income tax kept at the source in 2026, with the reduction of Lei 15.270/2025.",
+      "summary": "Income tax kept from one salary.",
+      "fields": { "salary": "Monthly salary" },
+      "units": { "currency": "R$", "percent": "%", "none": "" },
+      "outputs": { "incomeTax": "Income tax", "effectiveRate": "Tax / salary" },
+      "hints": {
+        "salary": "The salary before the discounts.",
+        "incomeTax": "The tax kept from the salary each month.",
+        "effectiveRate": "The tax divided by the salary."
+      },
+      "formula": {
+        "terms": [
+          "base — the salary after the INSS or after the simplified discount",
+          "alíquota — the rate of the band",
+          "parcela — the part to deduct of the band",
+          "redução — the cut of Lei 15.270/2025"
+        ]
+      },
+      "notes": [
+        "In 2026 the bands go from 7.5% to 27.5%, with a part to deduct in each one.",
+        "The base is the salary after the INSS or after the simplified discount of R$ 607.20, whichever leaves less.",
+        "Lei 15.270/2025 takes the tax to zero up to R$ 5,000.00 of salary and cuts it up to R$ 7,350.00."
+      ],
+      "examples": [
+        "Salary of R$ 5,000: the tax of the table is R$ 312.89 and the reduction is the same, so nothing is kept.",
+        "Salary of R$ 6,000: the tax of the table is R$ 564.85 and the reduction is R$ 179.75, so R$ 385.10 is kept.",
+        "Salary of R$ 8,000: there is no reduction above R$ 7,350.00, so the tax is R$ 1,037.85."
+      ]
+    },
+    "net-salary": {
+      "title": "Net salary",
+      "description": "Enter the monthly salary. See the INSS, the income tax and the money that reaches the bank account.",
+      "summary": "Salary after the INSS and the income tax.",
+      "fields": { "salary": "Monthly salary" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "inss": "INSS discount",
+        "incomeTax": "Income tax",
+        "netSalary": "Net salary"
+      },
+      "hints": {
+        "salary": "The salary before the discounts.",
+        "inss": "The part that goes to the INSS.",
+        "incomeTax": "The part kept for the income tax.",
+        "netSalary": "The salary minus the two discounts."
+      },
+      "formula": {
+        "terms": [
+          "bruto — the salary before the discounts",
+          "INSS — the discount to the INSS",
+          "IR — the discount of the income tax",
+          "líquido — the money that reaches the account"
+        ]
+      },
+      "notes": [
+        "The tables are those of 2026, with the reduction of Lei 15.270/2025.",
+        "The calculator uses the simplified discount of R$ 607.20 when it is bigger than the INSS.",
+        "Other discounts, such as transport, meals or a pension, are not inside the count."
+      ],
+      "examples": [
+        "Salary of R$ 3,000: the INSS is R$ 248.60, the income tax is R$ 0.00 and the net salary is R$ 2,751.40.",
+        "Salary of R$ 6,000: the INSS is R$ 641.51, the tax is R$ 385.10 and the net salary is R$ 4,973.39.",
+        "Salary of R$ 10,000: the INSS is R$ 988.09, the tax is R$ 1,569.55 and the net salary is R$ 7,442.36."
+      ]
+    },
+    "angle": {
+      "title": "Angle",
+      "description": "Enter an angle and its unit. See the same angle in degrees, radians, gradians, arc minutes and arc seconds.",
+      "summary": "One angle in five units.",
+      "fields": { "value": "Angle", "fromUnit": "Unit" },
+      "units": {
+        "degree": "°",
+        "radian": "rad",
+        "gradian": "grad",
+        "arcMinute": "′",
+        "arcSecond": "″",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "degree": "degree",
+          "radian": "radian",
+          "gradian": "gradian",
+          "arcMinute": "arc minute",
+          "arcSecond": "arc second"
+        }
+      },
+      "outputs": {
+        "degrees": "Degrees",
+        "radians": "Radians",
+        "gradians": "Gradians",
+        "arcMinutes": "Arc minutes",
+        "arcSeconds": "Arc seconds"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "degrees": "A full turn has 360 degrees.",
+        "radians": "A full turn has 2π radians, about 6.28.",
+        "gradians": "A full turn has 400 gradians.",
+        "arcMinutes": "One degree has 60 arc minutes.",
+        "arcSeconds": "One degree has 3,600 arc seconds."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many degrees one unit has",
+          "graus — the angle in degrees",
+          "rad — the angle in radians"
+        ]
+      },
+      "notes": [
+        "A full turn is 360 degrees, 400 gradians or 2π radians.",
+        "One degree has 60 arc minutes and one arc minute has 60 arc seconds.",
+        "A right angle is 90 degrees, 100 gradians or π/2 radians."
+      ],
+      "examples": [
+        "90 degrees are 1.5708 radians, because 90 × π / 180 = 1.5708.",
+        "90 degrees are 100 gradians, because 90 × 10 / 9 = 100.",
+        "90 degrees are 5,400 arc minutes, because 90 × 60 = 5,400."
+      ]
+    },
+    "area": {
+      "title": "Area",
+      "description": "Enter an area and its unit. See the same area in square meters, square kilometers, hectares, square feet and acres.",
+      "summary": "One area in five units.",
+      "fields": { "value": "Area", "fromUnit": "Unit" },
+      "units": {
+        "squareMeter": "m²",
+        "squareKilometer": "km²",
+        "hectare": "ha",
+        "squareFoot": "ft²",
+        "acre": "ac",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "squareMeter": "square meter",
+          "squareKilometer": "square kilometer",
+          "hectare": "hectare",
+          "squareFoot": "square foot",
+          "acre": "acre"
+        }
+      },
+      "outputs": {
+        "squareMeters": "Square meters",
+        "squareKilometers": "Square kilometers",
+        "hectares": "Hectares",
+        "squareFeet": "Square feet",
+        "acres": "Acres"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "squareMeters": "The base unit of area.",
+        "squareKilometers": "One square kilometer is 1,000,000 square meters.",
+        "hectares": "One hectare is 10,000 square meters.",
+        "squareFeet": "One square foot is 0.092903 square meters.",
+        "acres": "One acre is 4,046.86 square meters."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many square meters one unit has",
+          "m² — the area in square meters",
+          "ha — the area in hectares"
+        ]
+      },
+      "notes": [
+        "One square kilometer is 1,000,000 square meters and 100 hectares.",
+        "One hectare is 10,000 square meters, a square of 100 meters by 100 meters.",
+        "One acre is 4,046.86 square meters and one square foot is 0.092903 square meters."
+      ],
+      "examples": [
+        "1 hectare is 10,000 square meters.",
+        "1 hectare is 0.01 square kilometers, because 10,000 / 1,000,000 = 0.01.",
+        "1 hectare is 2.47 acres, because 10,000 / 4,046.86 = 2.47."
+      ]
+    },
+    "cooking": {
+      "title": "Cooking measures",
+      "description": "Enter a measure and its unit. See the same measure in milliliters, liters, tablespoons, teaspoons and cups.",
+      "summary": "One cooking measure in five units.",
+      "fields": { "value": "Measure", "fromUnit": "Unit" },
+      "units": {
+        "milliliter": "ml",
+        "liter": "l",
+        "tablespoon": "tbsp",
+        "teaspoon": "tsp",
+        "cup": "cup",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "milliliter": "milliliter",
+          "liter": "liter",
+          "tablespoon": "tablespoon",
+          "teaspoon": "teaspoon",
+          "cup": "cup"
+        }
+      },
+      "outputs": {
+        "milliliters": "Milliliters",
+        "liters": "Liters",
+        "tablespoons": "Tablespoons",
+        "teaspoons": "Teaspoons",
+        "cups": "Cups"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "milliliters": "The base unit of the cooking measures.",
+        "liters": "One liter is 1,000 milliliters.",
+        "tablespoons": "One tablespoon is 15 milliliters.",
+        "teaspoons": "One teaspoon is 5 milliliters.",
+        "cups": "One cup is 240 milliliters."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many milliliters one unit has",
+          "ml — the measure in milliliters",
+          "colher — the measure in tablespoons"
+        ]
+      },
+      "notes": [
+        "The values are the usual ones of Brazilian recipes: one tablespoon is 15 ml, one teaspoon is 5 ml and one cup is 240 ml.",
+        "A cup of 240 ml is not the same as the American cup of 236.6 ml.",
+        "Flour and sugar change weight with the ingredient, so a cup of flour does not weigh the same as a cup of sugar."
+      ],
+      "examples": [
+        "1 cup is 240 milliliters.",
+        "240 milliliters are 16 tablespoons, because 240 / 15 = 16.",
+        "100 milliliters are 20 teaspoons, because 100 / 5 = 20."
+      ]
+    },
+    "energy": {
+      "title": "Energy",
+      "description": "Enter an amount of energy and its unit. See the same amount in joules, kilojoules, kilocalories, kilowatt hours and BTU.",
+      "summary": "One amount of energy in five units.",
+      "fields": { "value": "Energy", "fromUnit": "Unit" },
+      "units": {
+        "joule": "J",
+        "kilojoule": "kJ",
+        "calorie": "cal",
+        "kilocalorie": "kcal",
+        "wattHour": "Wh",
+        "kilowattHour": "kWh",
+        "btu": "BTU",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "joule": "joule",
+          "kilojoule": "kilojoule",
+          "calorie": "calorie",
+          "kilocalorie": "kilocalorie",
+          "wattHour": "watt hour",
+          "kilowattHour": "kilowatt hour",
+          "btu": "BTU"
+        }
+      },
+      "outputs": {
+        "joules": "Joules",
+        "kilojoules": "Kilojoules",
+        "kilocalories": "Kilocalories",
+        "kilowattHours": "Kilowatt hours",
+        "btu": "BTU"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "joules": "The base unit of energy.",
+        "kilojoules": "One kilojoule is 1,000 joules.",
+        "kilocalories": "One kilocalorie is 4,184 joules. It is the calorie of the food labels.",
+        "kilowattHours": "One kilowatt hour is 3,600,000 joules, the unit of the electricity bill.",
+        "btu": "One BTU is 1,055.06 joules."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many joules one unit has",
+          "J — the energy in joules",
+          "kWh — the energy in kilowatt hours"
+        ]
+      },
+      "notes": [
+        "One kilocalorie is 4,184 joules. It is the calorie of the food labels.",
+        "One kilowatt hour is 3,600,000 joules, the unit of the electricity bill.",
+        "One BTU is 1,055.06 joules, a unit of air conditioners."
+      ],
+      "examples": [
+        "1 kilocalorie is 4,184 joules.",
+        "1 kilocalorie is 4.184 kilojoules.",
+        "1 kilowatt hour is 860.42 kilocalories, because 3,600,000 / 4,184 = 860.42."
+      ]
+    },
+    "mass": {
+      "title": "Mass",
+      "description": "Enter a mass and its unit. See the same mass in kilograms, grams, milligrams, pounds and ounces.",
+      "summary": "One mass in five units.",
+      "fields": { "value": "Mass", "fromUnit": "Unit" },
+      "units": {
+        "kilogram": "kg",
+        "gram": "g",
+        "milligram": "mg",
+        "tonne": "t",
+        "pound": "lb",
+        "ounce": "oz",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "kilogram": "kilogram",
+          "gram": "gram",
+          "milligram": "milligram",
+          "tonne": "tonne",
+          "pound": "pound",
+          "ounce": "ounce"
+        }
+      },
+      "outputs": {
+        "kilograms": "Kilograms",
+        "grams": "Grams",
+        "milligrams": "Milligrams",
+        "pounds": "Pounds",
+        "ounces": "Ounces"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "kilograms": "The base unit of mass.",
+        "grams": "One kilogram is 1,000 grams.",
+        "milligrams": "One gram is 1,000 milligrams.",
+        "pounds": "One pound is 0.45359237 kilograms.",
+        "ounces": "One ounce is 28.3495 grams."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many kilograms one unit has",
+          "kg — the mass in kilograms",
+          "lb — the mass in pounds"
+        ]
+      },
+      "notes": [
+        "One kilogram is 1,000 grams and 1,000,000 milligrams.",
+        "One pound is 0.45359237 kilograms and one ounce is 28.3495 grams.",
+        "One tonne is 1,000 kilograms."
+      ],
+      "examples": [
+        "1 kilogram is 1,000 grams.",
+        "1 kilogram is 2.20462 pounds, because 1 / 0.45359237 = 2.20462.",
+        "1 pound is 16 ounces."
+      ]
+    },
+    "pressure": {
+      "title": "Pressure",
+      "description": "Enter a pressure and its unit. See the same pressure in pascals, bars, atmospheres, psi and torr.",
+      "summary": "One pressure in five units.",
+      "fields": { "value": "Pressure", "fromUnit": "Unit" },
+      "units": {
+        "pascal": "Pa",
+        "bar": "bar",
+        "atmosphere": "atm",
+        "psi": "psi",
+        "torr": "Torr",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "pascal": "pascal",
+          "bar": "bar",
+          "atmosphere": "atmosphere",
+          "psi": "psi",
+          "torr": "torr"
+        }
+      },
+      "outputs": {
+        "pascals": "Pascals",
+        "bars": "Bars",
+        "atmospheres": "Atmospheres",
+        "psi": "Psi",
+        "torr": "Torr"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "pascals": "The base unit of pressure.",
+        "bars": "One bar is 100,000 pascals.",
+        "atmospheres": "One atmosphere is 101,325 pascals.",
+        "psi": "One psi is 6,894.76 pascals, a pound per square inch.",
+        "torr": "One torr is 133.32 pascals."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many pascals one unit has",
+          "Pa — the pressure in pascals",
+          "atm — the pressure in atmospheres"
+        ]
+      },
+      "notes": [
+        "One atmosphere is 101,325 pascals, 1.01325 bar or 14.696 psi.",
+        "One bar is 100,000 pascals.",
+        "The pressure of the tyres of a car is about 30 psi, or 2 bar."
+      ],
+      "examples": [
+        "1 atmosphere is 101,325 pascals.",
+        "1 atmosphere is 14.696 psi, because 101,325 / 6,894.76 = 14.696.",
+        "2 bar are 200,000 pascals."
+      ]
+    },
+    "temperature": {
+      "title": "Temperature",
+      "description": "Enter a temperature and its scale. See the same temperature in Celsius, Fahrenheit and kelvin.",
+      "summary": "One temperature in three scales.",
+      "fields": { "value": "Temperature", "fromUnit": "Scale" },
+      "units": { "celsius": "°C", "fahrenheit": "°F", "kelvin": "K", "none": "" },
+      "selects": {
+        "fromUnit": { "celsius": "Celsius", "fahrenheit": "Fahrenheit", "kelvin": "kelvin" }
+      },
+      "outputs": { "celsius": "Celsius", "fahrenheit": "Fahrenheit", "kelvin": "Kelvin" },
+      "hints": {
+        "value": "The number you want to change to other scales.",
+        "fromUnit": "The scale of the number you typed.",
+        "celsius": "The scale of the thermometer in Brazil.",
+        "fahrenheit": "The scale of the United States.",
+        "kelvin": "The scale that starts at the absolute zero."
+      },
+      "formula": {
+        "terms": [
+          "°C — degrees Celsius",
+          "°F — degrees Fahrenheit",
+          "K — kelvin"
+        ]
+      },
+      "notes": [
+        "Water freezes at 0 °C, 32 °F and 273.15 K.",
+        "Water boils at 100 °C, 212 °F and 373.15 K.",
+        "The kelvin scale starts at the absolute zero, −273.15 °C, so it has no negative numbers."
+      ],
+      "examples": [
+        "25 °C are 77 °F, because 25 × 9 / 5 + 32 = 77.",
+        "25 °C are 298.15 K, because 25 + 273.15 = 298.15.",
+        "98.6 °F are 37 °C, because (98.6 − 32) × 5 / 9 = 37."
+      ]
+    },
+    "time": {
+      "title": "Time",
+      "description": "Enter a time span and its unit. See the same span in seconds, minutes, hours, days and weeks.",
+      "summary": "One time span in five units.",
+      "fields": { "value": "Time", "fromUnit": "Unit" },
+      "units": { "second": "s", "minute": "min", "hour": "h", "day": "d", "week": "wk", "none": "" },
+      "selects": {
+        "fromUnit": {
+          "second": "second",
+          "minute": "minute",
+          "hour": "hour",
+          "day": "day",
+          "week": "week"
+        }
+      },
+      "outputs": {
+        "seconds": "Seconds",
+        "minutes": "Minutes",
+        "hours": "Hours",
+        "days": "Days",
+        "weeks": "Weeks"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "seconds": "The base unit of time.",
+        "minutes": "One minute is 60 seconds.",
+        "hours": "One hour is 3,600 seconds.",
+        "days": "One day is 86,400 seconds.",
+        "weeks": "One week is 7 days."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many seconds one unit has",
+          "s — the time in seconds",
+          "h — the time in hours"
+        ]
+      },
+      "notes": [
+        "One day has 24 hours, 1,440 minutes and 86,400 seconds.",
+        "One week has 7 days and 168 hours.",
+        "The year is not in the list, because it has 365 or 366 days."
+      ],
+      "examples": [
+        "1 hour is 60 minutes and 3,600 seconds.",
+        "1 day is 24 hours.",
+        "1 week is 168 hours, because 7 × 24 = 168."
+      ]
+    },
+    "speed": {
+      "title": "Speed",
+      "description": "Enter a speed and its unit. See the same speed in kilometers per hour, meters per second, miles per hour and knots.",
+      "summary": "One speed in four units.",
+      "fields": { "value": "Speed", "fromUnit": "Unit" },
+      "units": {
+        "kilometerPerHour": "km/h",
+        "meterPerSecond": "m/s",
+        "milePerHour": "mph",
+        "knot": "kn",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "kilometerPerHour": "kilometer per hour",
+          "meterPerSecond": "meter per second",
+          "milePerHour": "mile per hour",
+          "knot": "knot"
+        }
+      },
+      "outputs": {
+        "kilometersPerHour": "Kilometers per hour",
+        "metersPerSecond": "Meters per second",
+        "milesPerHour": "Miles per hour",
+        "knots": "Knots"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "kilometersPerHour": "The unit of the speed of a car.",
+        "metersPerSecond": "The unit of physics.",
+        "milesPerHour": "The unit of the United States.",
+        "knots": "One knot is one nautical mile an hour."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many meters per second one unit has",
+          "m/s — the speed in meters per second",
+          "km/h — the speed in kilometers per hour"
+        ]
+      },
+      "notes": [
+        "One meter per second is 3.6 kilometers per hour.",
+        "One mile per hour is 1.60934 kilometers per hour.",
+        "One knot is 1.852 kilometers per hour, one nautical mile an hour."
+      ],
+      "examples": [
+        "100 km/h are 27.78 m/s, because 100 / 3.6 = 27.78.",
+        "100 km/h are 62.14 mph, because 100 / 1.60934 = 62.14.",
+        "1 knot is 1.852 km/h."
+      ]
+    },
+    "volume": {
+      "title": "Volume",
+      "description": "Enter a volume and its unit. See the same volume in liters, milliliters, cubic meters, US gallons and imperial gallons.",
+      "summary": "One volume in five units.",
+      "fields": { "value": "Volume", "fromUnit": "Unit" },
+      "units": {
+        "liter": "l",
+        "milliliter": "ml",
+        "cubicMeter": "m³",
+        "usGallon": "gal (US)",
+        "imperialGallon": "gal (UK)",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "liter": "liter",
+          "milliliter": "milliliter",
+          "cubicMeter": "cubic meter",
+          "usGallon": "US gallon",
+          "imperialGallon": "imperial gallon"
+        }
+      },
+      "outputs": {
+        "liters": "Liters",
+        "milliliters": "Milliliters",
+        "cubicMeters": "Cubic meters",
+        "usGallons": "US gallons",
+        "imperialGallons": "Imperial gallons"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "liters": "The base unit of volume.",
+        "milliliters": "One liter is 1,000 milliliters.",
+        "cubicMeters": "One cubic meter is 1,000 liters.",
+        "usGallons": "One US gallon is 3.7854 liters.",
+        "imperialGallons": "One imperial gallon is 4.5461 liters."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many liters one unit has",
+          "L — the volume in liters",
+          "gal — the volume in gallons"
+        ]
+      },
+      "notes": [
+        "One cubic meter is 1,000 liters.",
+        "One US gallon is 3.785411784 liters and one imperial gallon is 4.54609 liters.",
+        "One liter is 1,000 milliliters."
+      ],
+      "examples": [
+        "1 liter is 1,000 milliliters.",
+        "1 cubic meter is 1,000 liters.",
+        "1 US gallon is 3.7854 liters."
+      ]
+    },
+    "alcohol-or-gasoline": {
+      "title": "Alcohol or gasoline",
+      "description": "Enter the price of the alcohol and the price of the gasoline. See which fuel pays off.",
+      "summary": "Which fuel costs less per kilometer.",
+      "fields": { "alcoholPrice": "Price of the alcohol", "gasolinePrice": "Price of the gasoline" },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "recommendation": "Better choice",
+        "ratio": "Alcohol / gasoline"
+      },
+      "recommendation": {
+        "alcohol": "Alcohol pays off",
+        "gasoline": "Gasoline pays off"
+      },
+      "hints": {
+        "alcoholPrice": "The price of one liter of alcohol.",
+        "gasolinePrice": "The price of one liter of gasoline.",
+        "recommendation": "The fuel that costs less for the same distance.",
+        "ratio": "The price of the alcohol divided by the price of the gasoline."
+      },
+      "formula": {
+        "terms": [
+          "razão — the price of the alcohol divided by the price of the gasoline"
+        ]
+      },
+      "notes": [
+        "The limit is 0.70: when the alcohol costs up to 70% of the gasoline, it pays off.",
+        "The rule is an average. A car that uses more alcohol than 70% of the gasoline changes the result.",
+        "Prices and consumption change from car to car and from city to city."
+      ],
+      "examples": [
+        "Alcohol at R$ 4.29 and gasoline at R$ 6.19: 4.29 / 6.19 = 0.69, so the alcohol pays off.",
+        "Alcohol at R$ 4.50 and gasoline at R$ 6.00: 4.50 / 6.00 = 0.75, so the gasoline pays off.",
+        "At the limit, 0.70 means R$ 4.20 of alcohol for R$ 6.00 of gasoline."
+      ]
+    },
+    "basal-metabolic-rate": {
+      "title": "Basal metabolic rate",
+      "description": "Enter the weight, the height, the age and the level of activity. See the calories the body spends at rest and in a whole day.",
+      "summary": "Calories burned at rest and in a day.",
+      "fields": {
+        "weight": "Weight",
+        "height": "Height",
+        "age": "Age",
+        "sex": "Sex",
+        "activity": "Level of activity"
+      },
+      "units": { "kilogram": "kg", "centimeter": "cm", "kilocalorie": "kcal", "none": "" },
+      "selects": {
+        "sex": { "male": "Male", "female": "Female" },
+        "activity": {
+          "sedentary": "Sedentary",
+          "light": "Light",
+          "moderate": "Moderate",
+          "high": "High",
+          "veryHigh": "Very high"
+        }
+      },
+      "outputs": {
+        "basal": "Calories at rest",
+        "dailyCalories": "Calories in a day"
+      },
+      "hints": {
+        "weight": "Your weight in kilograms.",
+        "height": "Your height in centimeters.",
+        "age": "Your age in years.",
+        "sex": "The formula has a different constant for men and for women.",
+        "activity": "How much you move in a normal day.",
+        "basal": "The calories the body needs to work at rest, for one day.",
+        "dailyCalories": "The calories at rest multiplied by the level of activity."
+      },
+      "formula": {
+        "terms": [
+          "TMB — basal metabolic rate",
+          "peso — the weight in kg",
+          "altura — the height in cm",
+          "idade — the age in years",
+          "s — +5 for men and −161 for women"
+        ]
+      },
+      "notes": [
+        "The formula is Mifflin-St Jeor, the one that dietitians use most today.",
+        "The level of activity multiplies the rest value: 1.2 for sedentary, 1.375 for light, 1.55 for moderate, 1.725 for high and 1.9 for very high.",
+        "The formula gives an estimate. Muscles, health and genes change the real number."
+      ],
+      "examples": [
+        "70 kg, 175 cm and 30 years, a man: 10 × 70 + 6.25 × 175 − 5 × 30 + 5 = 1,648.75 kcal.",
+        "With moderate activity: 1,648.75 × 1.55 = 2,555.56 kcal.",
+        "A woman with the same weight, height and age has 1,482.75 kcal at rest."
+      ]
+    },
     "compound-interest": {
       "title": "Compound interest",
       "description": "Enter an initial amount, an interest rate and a time period. See the final amount, the interest and how much each one represents.",

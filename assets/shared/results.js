@@ -14,6 +14,11 @@ export function paint(output, digits = {}) {
   for (const [key, value] of Object.entries(output)) {
     const node = document.querySelector(`[data-out="${key}"]`);
     if (!node) continue;
+    // A word (a moon phase, a compass letter) is already written by the module.
+    if (typeof value === "string") {
+      node.textContent = value || "—";
+      continue;
+    }
     const places = typeof digits === "number" ? digits : digits[key] ?? 2;
     node.textContent = Number.isFinite(value)
       ? formatNumber(value, lang, { minimumFractionDigits: places, maximumFractionDigits: places })

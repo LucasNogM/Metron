@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.cooking.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.cooking.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooking measures — Metron</title>
+  <meta name="description" content="Enter a measure and its unit. See the same measure in milliliters, liters, tablespoons, teaspoons and cups.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/cooking.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.cooking.title">Cooking measures</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4.6 4.8h8v11.6a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3Z"/>
+  <path d="M12.6 8.2h2.6a2.6 2.6 0 0 1 0 5.2h-2.6"/>
+  <path d="M7.2 8.2h2.6"/>
+  <path d="M7.2 11.2h2.6"/>
+</svg><span data-i18n="calculators.cooking.title">Cooking measures</span></h1>
+    <p data-i18n="calculators.cooking.description">Enter a measure and its unit. See the same measure in milliliters, liters, tablespoons, teaspoons and cups.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="cooking" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.cooking.fields.value">Measure</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-value" data-i18n="calculators.cooking.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="200"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="10" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="10" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.cooking.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-fromUnit" data-i18n="calculators.cooking.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.cooking.fields.fromUnit">
+              <option value="milliliter" selected data-i18n="calculators.cooking.selects.fromUnit.milliliter">milliliter</option>
+              <option value="liter" data-i18n="calculators.cooking.selects.fromUnit.liter">liter</option>
+              <option value="tablespoon" data-i18n="calculators.cooking.selects.fromUnit.tablespoon">tablespoon</option>
+              <option value="teaspoon" data-i18n="calculators.cooking.selects.fromUnit.teaspoon">teaspoon</option>
+              <option value="cup" data-i18n="calculators.cooking.selects.fromUnit.cup">cup</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.cooking.outputs.milliliters">Milliliters</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-milliliters" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-milliliters" data-i18n="calculators.cooking.hints.milliliters">The base unit of the cooking measures.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="milliliters">—</span><span class="out-unit" data-i18n="calculators.cooking.units.milliliter">ml</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.cooking.outputs.liters">Liters</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-liters" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-liters" data-i18n="calculators.cooking.hints.liters">One liter is 1,000 milliliters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="liters">—</span><span class="out-unit" data-i18n="calculators.cooking.units.liter">l</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.cooking.outputs.tablespoons">Tablespoons</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-tablespoons" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-tablespoons" data-i18n="calculators.cooking.hints.tablespoons">One tablespoon is 15 milliliters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="tablespoons">—</span><span class="out-unit" data-i18n="calculators.cooking.units.tablespoon">tbsp</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.cooking.outputs.teaspoons">Teaspoons</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-teaspoons" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-teaspoons" data-i18n="calculators.cooking.hints.teaspoons">One teaspoon is 5 milliliters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="teaspoons">—</span><span class="out-unit" data-i18n="calculators.cooking.units.teaspoon">tsp</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.cooking.outputs.cups">Cups</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-cooking-cups" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-cooking-cups" data-i18n="calculators.cooking.hints.cups">One cup is 240 milliliters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="cups">—</span><span class="out-unit" data-i18n="calculators.cooking.units.cup">cup</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>ml</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>colher</var> = <var>ml</var> / 15</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.cooking.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.cooking.formula.terms.1">fator — how many milliliters one unit has</li>
+          <li data-i18n="calculators.cooking.formula.terms.2">ml — the measure in milliliters</li>
+          <li data-i18n="calculators.cooking.formula.terms.3">colher — the measure in tablespoons</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.cooking.notes.0">The values are the usual ones of Brazilian recipes: one tablespoon is 15 ml, one teaspoon is 5 ml and one cup is 240 ml.</p>
+        <p data-i18n="calculators.cooking.notes.1">A cup of 240 ml is not the same as the American cup of 236.6 ml.</p>
+        <p data-i18n="calculators.cooking.notes.2">Flour and sugar change weight with the ingredient, so a cup of flour does not weigh the same as a cup of sugar.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.cooking.examples.0">1 cup is 240 milliliters.</li>
+          <li data-i18n="calculators.cooking.examples.1">240 milliliters are 16 tablespoons, because 240 / 15 = 16.</li>
+          <li data-i18n="calculators.cooking.examples.2">100 milliliters are 20 teaspoons, because 100 / 5 = 20.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/cooking.js"></script>
+</body>
+</html>

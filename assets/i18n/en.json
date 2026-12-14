@@ -23,7 +23,13 @@
     "info": "More information",
     "increase": "Increase",
     "decrease": "Decrease",
-    "brazil": "Brazil"
+    "brazil": "Brazil",
+    "copy": "Copy",
+    "copied": "Copied",
+    "related": "Related calculators",
+    "searchPlaceholder": "Search a calculator",
+    "searchEmpty": "No calculator found.",
+    "tableYear": "Tables of {year}."
   },
   "groups": {
     "finance": {
@@ -743,7 +749,7 @@
         ]
       },
       "notes": [
-        "The tables are those of 2026, with the reduction of Lei 15.270/2025.",
+        "The income tax follows the reduction of Lei 15.270/2025.",
         "The calculator uses the simplified discount of R$ 607.20 when it is bigger than the INSS.",
         "Other discounts, such as transport, meals or a pension, are not inside the count."
       ],

@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/pressure.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
-  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/theme.css?v=44495045e2">
+  <link rel="stylesheet" href="../../assets/styles.css?v=44495045e2">
 </head>
 <body data-group="units">
 <header class="site-header">
@@ -32,11 +32,10 @@
   <div class="calc-head">
     <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M12 2.8v8.4"/>
-  <path d="M9.2 9 12 11.8 14.8 9"/>
-  <path d="M4.2 14.6h15.6"/>
-  <path d="M6.2 14.6v5.4h11.6v-5.4"/>
-  <path d="M2.8 20.4h18.4"/>
+  <path d="M3.8 17.6a8.2 8.2 0 0 1 16.4 0"/>
+  <path d="M12 17.6 16.8 12"/>
+  <circle cx="12" cy="17.6" r="1.4"/>
+  <path d="M5 17.6v1.6M19 17.6v1.6"/>
 </svg><span data-i18n="calculators.pressure.title">Pressure</span></h1>
     <p data-i18n="calculators.pressure.description">Enter a pressure and its unit. See the same pressure in pascals, bars, atmospheres, psi and torr.</p>
   </div>
@@ -77,9 +76,12 @@
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
       </div>
     </form>
-    <aside class="panel results" aria-live="polite">
-      <h2 data-i18n="ui.results">Results</h2>
-      <dl class="result-list">
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
       <div class="result" data-emphasis="true">
         <dt><span data-i18n="calculators.pressure.outputs.pascals">Pascals</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-pressure-pascals" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
@@ -118,6 +120,41 @@
       </dl>
     </aside>
   </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="units/angle.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.6 17.8h16.8"/>
+  <path d="M4.6 17.8a7.4 7.4 0 0 1 14.8 0"/>
+  <path d="M12 17.8 8.2 12.6"/>
+  <circle cx="12" cy="17.8" r="1.2"/>
+  <path d="M7.6 17.8v-2M12 10.4V8.6M16.4 17.8v-2"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.angle.title">Angle</span>
+      </a>
+      <a class="card related-card" href="units/energy.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M13.6 2.8 6.8 13h4.6l-.9 8.2 6.7-10.4h-4.6Z"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.energy.title">Energy</span>
+      </a>
+      <a class="card related-card" href="units/speed.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 17.6a8.6 8.6 0 1 1 17.2 0"/>
+  <path d="M12 17.6 16.4 10"/>
+  <circle cx="12" cy="17.6" r="1.4"/>
+  <path d="M12 4.4v1.8"/>
+  <path d="M5.4 8.6 6.6 9.8"/>
+  <path d="M18.6 8.6 17.4 9.8"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.speed.title">Speed</span>
+      </a>
+    </div>
+  </section>
   <section class="how">
     <h2 data-i18n="ui.howItWorks">How it works</h2>
     <div class="how-grid">

@@ -33,16 +33,37 @@ async function fetchDict(lang) {
   return dict;
 }
 
+/* A text can hold a number: "Tables of {year}." The page gives the number in
+   data-i18n-vars, as JSON. */
+function withVars(element, text) {
+  const raw = element.dataset.i18nVars;
+  if (!raw) return text;
+  try {
+    const vars = JSON.parse(raw);
+    return Object.entries(vars).reduce(
+      (out, [key, value]) => out.replaceAll(`{${key}}`, String(value)),
+      text
+    );
+  } catch {
+    return text;
+  }
+}
+
 function applyTexts(dict) {
   active = dict;
   for (const element of document.querySelectorAll("[data-i18n]")) {
     const value = lookup(dict, element.dataset.i18n);
-    if (typeof value === "string") element.textContent = value;
+    if (typeof value === "string") element.textContent = withVars(element, value);
   }
 
   for (const element of document.querySelectorAll("[data-i18n-aria]")) {
     const value = lookup(dict, element.dataset.i18nAria);
     if (typeof value === "string") element.setAttribute("aria-label", value);
+  }
+
+  for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
+    const value = lookup(dict, element.dataset.i18nPlaceholder);
+    if (typeof value === "string") element.setAttribute("placeholder", value);
   }
 
   const html = document.documentElement;

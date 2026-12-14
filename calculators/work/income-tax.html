@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/work/income-tax.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
-  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/theme.css?v=44495045e2">
+  <link rel="stylesheet" href="../../assets/styles.css?v=44495045e2">
 </head>
 <body data-group="work">
 <header class="site-header">
@@ -65,9 +65,12 @@
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
       </div>
     </form>
-    <aside class="panel results" aria-live="polite">
-      <h2 data-i18n="ui.results">Results</h2>
-      <dl class="result-list">
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
       <div class="result" data-emphasis="true">
         <dt><span data-i18n="calculators.income-tax.outputs.incomeTax">Income tax</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-income-tax-incomeTax" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
@@ -85,6 +88,43 @@
       </dl>
     </aside>
   </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="work/inss.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="8" cy="4.8" r="2.6"/>
+  <path d="M3 19.6v-1.8c0-2.6 2.2-4.4 5-4.4"/>
+  <ellipse cx="16.6" cy="18.8" rx="4.2" ry="1.6"/>
+  <path d="M12.4 18.8v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
+  <ellipse cx="16.6" cy="16.2" rx="4.2" ry="1.6"/>
+  <path d="M12.4 16.2v-2.6c0-.9 1.9-1.6 4.2-1.6s4.2.7 4.2 1.6v2.6"/>
+  <ellipse cx="16.6" cy="13.6" rx="4.2" ry="1.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.inss.title">INSS discount</span>
+      </a>
+      <a class="card related-card" href="work/thirteenth-salary.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
+  <path d="M2.8 9.6h18.4"/>
+  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
+  <path d="M8.4 13.4h1.8v4.4"/>
+  <path d="M13.2 13.6c1.1-.9 2.5-.4 2.5.6 0 .8-.8 1.2-1.5 1.2.7 0 1.6.4 1.6 1.2 0 1-1.4 1.5-2.6.5"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.thirteenth-salary.title">13th salary</span>
+      </a>
+      <a class="card related-card" href="work/fgts.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 2.8a18 18 0 0 1 7.4 3v6.4c0 4.4-3 7.6-7.4 8.9-4.4-1.3-7.4-4.5-7.4-8.9V5.8a18 18 0 0 1 7.4-3Z"/>
+  <path d="M8.6 12.2 11 14.6l4.6-5"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.fgts.title">FGTS balance</span>
+      </a>
+    </div>
+  </section>
   <section class="how">
     <h2 data-i18n="ui.howItWorks">How it works</h2>
     <div class="how-grid">
@@ -103,6 +143,7 @@
         <p data-i18n="calculators.income-tax.notes.0">In 2026 the bands go from 7.5% to 27.5%, with a part to deduct in each one.</p>
         <p data-i18n="calculators.income-tax.notes.1">The base is the salary after the INSS or after the simplified discount of R$ 607.20, whichever leaves less.</p>
         <p data-i18n="calculators.income-tax.notes.2">Lei 15.270/2025 takes the tax to zero up to R$ 5,000.00 of salary and cuts it up to R$ 7,350.00.</p>
+        <p class="table-year" data-i18n="ui.tableYear" data-i18n-vars='{"year": 2026}'>Tables of 2026.</p>
       </div>
       <div class="how-examples">
         <h3 data-i18n="ui.example">Example</h3>

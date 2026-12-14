@@ -23,7 +23,13 @@
     "info": "Más información",
     "increase": "Aumentar",
     "decrease": "Disminuir",
-    "brazil": "Brasil"
+    "brazil": "Brasil",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "related": "Calculadoras relacionadas",
+    "searchPlaceholder": "Buscar calculadora",
+    "searchEmpty": "No se encontró ninguna calculadora.",
+    "tableYear": "Tablas de {year}."
   },
   "groups": {
     "finance": {
@@ -654,7 +660,7 @@
         "terms": ["bruto — el salario antes de los descuentos", "INSS — el descuento para el INSS", "IR — el descuento del impuesto a la renta", "líquido — el dinero que llega a la cuenta"]
       },
       "notes": [
-        "Las tablas son las de 2026, con la reducción de la Ley 15.270/2025.",
+        "El impuesto a la renta sigue la reducción de la Ley 15.270/2025.",
         "La calculadora usa el descuento simplificado de R$ 607,20 cuando es mayor que el INSS.",
         "Otros descuentos, como transporte, comida o pensión, no entran en la cuenta."
       ],

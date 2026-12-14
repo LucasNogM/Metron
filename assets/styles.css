@@ -206,6 +206,68 @@ a:hover {
   text-wrap: balance;
 }
 
+/* ---------- search ---------- */
+
+.search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0 4px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(420px, 100%);
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.search-input::placeholder {
+  color: var(--text-3);
+}
+
+.search-input:hover {
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-empty {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+/* A hidden card leaves its place, and so does a group with no card left. */
+[hidden] {
+  display: none !important;
+}
+
 /* ---------- groups and cards ---------- */
 
 .group {
@@ -725,6 +787,42 @@ button {
   border-color: var(--text-3);
 }
 
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.results-head h2 {
+  margin: 0;
+}
+
+/* Copies the main result: one number, ready to paste. */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.copy-btn:hover {
+  color: var(--text);
+  border-color: var(--text-3);
+}
+
+.copy-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
 .results h2 {
   margin: 0 0 16px;
   font-size: 0.78rem;
@@ -797,6 +895,57 @@ button {
 .result[data-emphasis="true"] dd {
   color: var(--accent);
   font-size: 1.7rem;
+}
+
+/* ---------- related calculators ---------- */
+
+.related {
+  margin-top: 26px;
+}
+
+.related h2 {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 600;
+}
+
+.related-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .related-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.related-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.related-card .icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.related-card .icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.related-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* ---------- how it works ---------- */
@@ -894,6 +1043,12 @@ button {
 
 .how-rules p:last-child {
   margin-bottom: 0;
+}
+
+/* The year of the Brazilian tax tables, next to the notes that explain them. */
+.how-rules .table-year {
+  color: var(--text-3);
+  font-size: 0.82rem;
 }
 
 .how-examples {

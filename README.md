@@ -34,6 +34,14 @@ Consequence to keep in mind: search engines see the English text, so the site is
 
 The first part after `calculators/` is the category, the last is the calculator. Slugs and category names are in English, lowercase and hyphenated. Because the category is part of the address, renaming a category later breaks old links.
 
+A link can carry the values of the fields, so it opens with the same results:
+
+```
+/calculators/finance/compound-interest.html?principal=1000&interestRate=10&ratePeriod=year
+```
+
+The page writes the values into the address when the visitor changes one, without reloading. The address comes first on load, so a shared link wins over what the browser kept. The browser also keeps the last values of each calculator, under `metron.values.<slug>`. The Reset button clears both.
+
 ## Structure
 
 ```
@@ -47,10 +55,12 @@ assets/
   i18n/{en,pt,es}.json            all text of the site
   icons/                          one SVG per calculator, plus logo and favicon
   calc/                           one module per calculator: the math and its results
-  shared/                         language switch, number formatting, form validation
+  shared/                         language switch, number formatting, form validation,
+                                  values in the address, search, copy button
 scripts/
   build.mjs                       generates index.html and the calculator pages
   serve.mjs                       local preview server
+  test.mjs                        checks of the shared numbers and the calendars
 ```
 
 No color is written in a page. The pages read `theme.css`, and every color, radius and width comes from a variable there.
@@ -82,6 +92,24 @@ node scripts/serve.mjs
 Open `http://127.0.0.1:8000/`. Bun works too: `bun scripts/build.mjs` and `bun scripts/serve.mjs`.
 
 A double click on `index.html` does not work, because the pages use ES modules and the browser blocks them on `file://`. Use the server above.
+
+## Tests
+
+```bash
+bun scripts/test.mjs
+```
+
+The build checks the text of the site and the shape of the catalog. The test checks the numbers: the INSS and income tax tables, the IOF and income tax of a fixed income investment, some unit factors, and the six calendars. It is small on purpose, so it runs in a moment. It is not part of the build.
+
+## Yearly tax tables
+
+Some calculators carry the year of the table they use, and the page shows it under the notes: `"tablesYear": 2026` in `assets/calculators.json`. When the tables change, edit `assets/shared/brazil-payroll.js`, update `tablesYear` in the three payslip calculators, and add the new numbers to `scripts/test.mjs`.
+
+What to review every January:
+
+- `assets/shared/brazil-payroll.js`: the INSS brackets and ceiling, the monthly income tax table, the simplified discount, and the cut of Lei 15.270/2025.
+- `assets/shared/brazil-tax.js`: the IOF table and the income tax of a fixed income investment. These change by law, not every year, but a change is worth a look.
+- The notes in `assets/i18n/{en,pt,es}.json` that quote those numbers, and the example of each payslip calculator.
 
 ## Deploy
 

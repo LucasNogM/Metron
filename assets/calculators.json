@@ -553,6 +553,7 @@
       "order": 2,
       "icon": "work/inss.svg",
       "country": "br",
+      "tablesYear": 2026,
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true }
       ],
@@ -568,6 +569,7 @@
       "order": 3,
       "icon": "work/income-tax.svg",
       "country": "br",
+      "tablesYear": 2026,
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true }
       ],
@@ -583,6 +585,7 @@
       "order": 1,
       "icon": "work/net-salary.svg",
       "country": "br",
+      "tablesYear": 2026,
       "fields": [
         { "key": "salary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 5000, "required": true }
       ],

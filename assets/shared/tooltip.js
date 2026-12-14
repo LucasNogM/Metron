@@ -18,3 +18,10 @@ function placeAll() {
 placeAll();
 window.addEventListener("resize", placeAll);
 document.addEventListener("metron:lang", placeAll);
+
+// Escape closes an open tooltip: the button loses the focus and the tip hides.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const button = document.activeElement?.closest?.(".hint")?.querySelector(".hint-btn");
+  if (button) button.blur();
+});

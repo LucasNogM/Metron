@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/wealth-for-monthly-income.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
-  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/theme.css?v=44495045e2">
+  <link rel="stylesheet" href="../../assets/styles.css?v=44495045e2">
 </head>
 <body data-group="finance">
 <header class="site-header">
@@ -102,9 +102,12 @@
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
       </div>
     </form>
-    <aside class="panel results" aria-live="polite">
-      <h2 data-i18n="ui.results">Results</h2>
-      <dl class="result-list">
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
       <div class="result" data-emphasis="true">
         <dt><span data-i18n="calculators.wealth-for-monthly-income.outputs.neededAmount">Wealth needed</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-wealth-for-monthly-income-neededAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
@@ -115,6 +118,41 @@
       </dl>
     </aside>
   </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="finance/gordon-model.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="8.2" r="3.6"/>
+  <path d="M5.4 20.4c0-3.7 2.9-6.2 6.6-6.2s6.6 2.5 6.6 6.2"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.gordon-model.title">Gordon model</span>
+      </a>
+      <a class="card related-card" href="finance/monthly-income-from-wealth.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="4.2" y="4" width="13.6" height="8" rx="1.4"/>
+  <rect x="6.4" y="10.4" width="14" height="8.4" rx="1.4"/>
+  <circle cx="13.4" cy="14.6" r="2.2"/>
+  <path d="M13.4 13.3v2.6"/>
+  <path d="M8.4 12.4v.01M18.4 16.8v.01"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.monthly-income-from-wealth.title">Monthly income from wealth</span>
+      </a>
+      <a class="card related-card" href="finance/time-to-wealth.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4.6 3.4h14.8"/>
+  <path d="M4.6 20.6h14.8"/>
+  <path d="M7 3.4c0 3.4 5 5 5 8.6 0 3.6-5 5.2-5 9.6"/>
+  <path d="M17 3.4c0 3.4-5 5-5 8.6 0 3.6 5 5.2 5 9.6"/>
+  <path d="M9.2 17.6h5.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.time-to-wealth.title">Time to reach an amount</span>
+      </a>
+    </div>
+  </section>
   <section class="how">
     <h2 data-i18n="ui.howItWorks">How it works</h2>
     <div class="how-grid">

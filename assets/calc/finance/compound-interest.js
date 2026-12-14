@@ -1,15 +1,7 @@
 /* Compound interest.
    One starting amount, one interest rate with its own period, and one time period.
    The math is a pure function: numbers in, numbers out. No DOM here. */
-import { bindForm } from "../../shared/validate.js";
-import { formatMoney } from "../../shared/format.js";
-
-const form = document.querySelector("form[data-calc]");
-let lastValues = null;
-
-function currentLang() {
-  return document.documentElement.lang || "en";
-}
+import { startCalculator } from "../../shared/results.js";
 
 /* Days are the base unit, so years, months and days share one formula.
    A year counts 365 days and a month counts 365/12 days, so a rate per month
@@ -44,28 +36,4 @@ export function compute({ principal, interestRate, ratePeriod, period, periodUni
   };
 }
 
-// The selectors next to the inputs are not number fields, so validate.js skips them.
-function readSelections() {
-  const values = {};
-  for (const select of form.querySelectorAll("[data-select]")) {
-    values[select.dataset.select] = select.value;
-  }
-  return values;
-}
-
-function render(values) {
-  lastValues = { ...values, ...readSelections() };
-  const output = compute(lastValues);
-  for (const [key, value] of Object.entries(output)) {
-    const node = document.querySelector(`[data-out="${key}"]`);
-    if (node) node.textContent = formatMoney(value, currentLang());
-  }
-}
-
-if (form) {
-  bindForm(form, render);
-  form.dispatchEvent(new Event("submit"));
-  document.addEventListener("metron:lang", () => {
-    if (lastValues) render(lastValues);
-  });
-}
+startCalculator(document.querySelector("form[data-calc]"), compute);

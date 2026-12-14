@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/growth-rate.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=124c8b232c">
-  <link rel="stylesheet" href="../../assets/styles.css?v=124c8b232c">
+  <link rel="stylesheet" href="../../assets/theme.css?v=44495045e2">
+  <link rel="stylesheet" href="../../assets/styles.css?v=44495045e2">
 </head>
 <body data-group="finance">
 <header class="site-header">
@@ -106,9 +106,12 @@
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
       </div>
     </form>
-    <aside class="panel results" aria-live="polite">
-      <h2 data-i18n="ui.results">Results</h2>
-      <dl class="result-list">
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
       <div class="result" data-emphasis="true">
         <dt><span data-i18n="calculators.growth-rate.outputs.growthRate">Growth per year</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-growth-rate-growthRate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
@@ -126,6 +129,48 @@
       </dl>
     </aside>
   </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="finance/continuous-interest.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="4.8"/>
+  <path d="M12 9.2v5.6"/>
+  <path d="M13.5 10.3c-.4-.8-2.6-.9-2.6.5 0 1.3 2.6.7 2.6 2 0 1.5-2.2 1.4-2.7.6"/>
+  <path d="M11.4 3.4A8.6 8.6 0 0 1 18.6 6.9"/>
+  <path d="M18.2 3.2 19.2 7.1 15.3 7.3"/>
+  <path d="M12.6 20.6A8.6 8.6 0 0 1 5.4 17.1"/>
+  <path d="M5.8 20.8 4.8 16.9 8.7 16.7"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.continuous-interest.title">Continuous interest</span>
+      </a>
+      <a class="card related-card" href="finance/equivalent-rates.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 6.6v12.4"/>
+  <path d="M8.4 19.8h7.2"/>
+  <path d="M2.8 7.4h18.4"/>
+  <circle cx="12" cy="6.6" r="1.1"/>
+  <path d="M4.3 7.4v1.8M19.7 7.4v1.8"/>
+  <path d="M2.9 9.2h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
+  <path d="M15.9 9.2h5.2a2.6 2.6 0 0 1-5.2 0Z"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.equivalent-rates.title">Equivalent rates</span>
+      </a>
+      <a class="card related-card" href="finance/bank-discount.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M2.8 9.4 12 4l9.2 5.4"/>
+  <path d="M4.2 9.4h15.6"/>
+  <path d="M6.6 11.4v6M12 11.4v6M17.4 11.4v6"/>
+  <path d="M4.4 17.4h15.2"/>
+  <path d="M3.4 20.2h17.2"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.bank-discount.title">Bank discount</span>
+      </a>
+    </div>
+  </section>
   <section class="how">
     <h2 data-i18n="ui.howItWorks">How it works</h2>
     <div class="how-grid">

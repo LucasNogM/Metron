@@ -44,7 +44,8 @@ for (const lang of site.langs) {
   }
   for (const key of [
     "language", "home", "categories", "reset", "results", "optional", "increase", "decrease", "brazil",
-    "errorRequired", "errorNumber", "errorMin", "errorMax", "howItWorks"
+    "errorRequired", "errorNumber", "errorMin", "errorMax", "howItWorks",
+    "copy", "copied", "related", "searchPlaceholder", "searchEmpty", "tableYear"
   ]) {
     need(t.ui?.[key], `${lang}: ui.${key}`);
   }
@@ -116,6 +117,24 @@ const prefixOf = (relative) => {
   const depth = path.posix.dirname(relative).split("/").filter(Boolean).length;
   return "../".repeat(depth);
 };
+
+/* The three nearest calculators: first the same group, then the nearest group,
+   and inside a group the nearest places in the list. */
+function relatedFor(calc) {
+  const groupOrder = (key) => groups.find((group) => group.key === key)?.order ?? 0;
+  const distance = (item) =>
+    (item.group === calc.group
+      ? 0
+      : 1000 + Math.abs(groupOrder(item.group) - groupOrder(calc.group)) * 100) +
+    Math.abs((item.order ?? 0) - (calc.order ?? 0));
+
+  return calculators
+    .filter((item) => item.slug !== calc.slug)
+    .map((item) => ({ item, score: distance(item) }))
+    .sort((a, b) => a.score - b.score || a.item.slug.localeCompare(b.item.slug))
+    .slice(0, 3)
+    .map((entry) => entry.item);
+}
 
 const iconCache = new Map();
 async function iconMarkup(file) {
@@ -230,6 +249,14 @@ ${items.join("\n")}
   </section>`);
   }
 
+    const search = `  <div class="search">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+      <input type="search" class="search-input" id="search" placeholder="${esc(t0.ui.searchPlaceholder)}" data-i18n-placeholder="ui.searchPlaceholder" data-i18n-aria="ui.searchPlaceholder" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="search-empty" id="search-empty" role="status" data-i18n="ui.searchEmpty" hidden>${esc(t0.ui.searchEmpty)}</p>
+  </div>`;
+
   return `<!doctype html>
 ${head({
     pagePath,
@@ -244,9 +271,12 @@ ${header({ homeHref: "index.html" })}
     <h1 data-i18n="site.homeHeading">${esc(t0.site.homeHeading)}</h1>
     <p data-i18n="site.tagline">${esc(t0.site.tagline)}</p>
   </div>
+${search}
 ${sectionList.join("\n")}
 </main>
 ${footer}
+
+<script type="module" src="assets/shared/search.js"></script>
 <script type="module" src="assets/shared/i18n.js"></script>
 </body>
 </html>
@@ -256,6 +286,8 @@ ${footer}
 /* ---------- calculator ---------- */
 
 const infoIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg>`;
+
+const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg>`;
 
 const chevronUp = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg>`;
 const chevronDown = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>`;
@@ -419,6 +451,31 @@ ${c.formula.terms
     errorMax: t0.ui.errorMax
   }).replaceAll("<", "\\u003c");
 
+  // The INSS and the income tax tables change every year, so the page says which
+  // year it uses, next to the notes that explain the math.
+  const tableYear = calc.tablesYear
+    ? `        <p class="table-year" data-i18n="ui.tableYear" data-i18n-vars='{"year": ${Number(calc.tablesYear)}}'>${esc(t0.ui.tableYear.replace("{year}", String(calc.tablesYear)))}</p>\n`
+    : "";
+
+  // Three nearby calculators, above "How it works", so the visitor sees what
+  // else the site does before reading the theory.
+  const related = relatedFor(calc);
+  const relatedItems = await Promise.all(
+    related.map(async (item) => {
+      const rc = t0.calculators[item.slug];
+      return `      <a class="card related-card" href="${item.group}/${item.slug}.html">
+        <span class="icon">${await iconMarkup(item.icon)}</span>
+        <span class="related-title" data-i18n="calculators.${item.slug}.title">${esc(rc.title)}</span>
+      </a>`;
+    })
+  );
+  const relatedSection = `  <section class="related">
+    <h2 data-i18n="ui.related">${esc(t0.ui.related)}</h2>
+    <div class="related-grid">
+${relatedItems.join("\n")}
+    </div>
+  </section>`;
+
   return `<!doctype html>
 ${head({
     pagePath,
@@ -446,20 +503,24 @@ ${calc.fields.map((field) => fieldMarkup(calc, field)).join("\n")}
         <button class="btn-ghost" type="reset" data-i18n="ui.reset">${esc(t0.ui.reset)}</button>
       </div>
     </form>
-    <aside class="panel results" aria-live="polite">
-      <h2 data-i18n="ui.results">${esc(t0.ui.results)}</h2>
-      <dl class="result-list">
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">${esc(t0.ui.results)}</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy">${copyIcon}<span data-copy-label data-i18n="ui.copy">${esc(t0.ui.copy)}</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
 ${outputs}
       </dl>
     </aside>
   </div>
+${relatedSection}
   <section class="how">
     <h2 data-i18n="ui.howItWorks">${esc(t0.ui.howItWorks)}</h2>
     <div class="how-grid">
       <div class="how-rules">
 ${formula}
 ${notes}
-      </div>
+${tableYear}      </div>
       <div class="how-examples">
         <h3 data-i18n="ui.example">${esc(t0.ui.example)}</h3>
         <ol class="steps">

@@ -862,12 +862,14 @@
         { "key": "cltSalary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 8000, "required": true },
         { "key": "pjRevenue", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 8000, "required": true },
         { "key": "taxRate", "type": "number", "unit": "percent", "min": 0, "max": 100, "step": 0.5, "default": 6, "required": true },
-        { "key": "accountingFee", "type": "number", "unit": "currency", "min": 0, "step": 50, "default": 300, "required": true }
+        { "key": "healthPlan", "type": "number", "unit": "currency", "min": 0, "step": 50, "default": 0 },
+        { "key": "mealVoucher", "type": "number", "unit": "currency", "min": 0, "step": 10, "default": 0 },
+        { "key": "transportVoucher", "type": "number", "unit": "currency", "min": 0, "step": 10, "default": 0 }
       ],
       "formula": {
         "lines": [
           "<var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var>",
-          "<var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var> − <var>contador</var>"
+          "<var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var>"
         ]
       },
       "outputs": [

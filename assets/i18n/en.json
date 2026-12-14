@@ -2173,7 +2173,9 @@
         "cltSalary": "CLT salary",
         "pjRevenue": "PJ revenue per month",
         "taxRate": "Tax on the PJ revenue",
-        "accountingFee": "Accountant fee"
+        "healthPlan": "Health plan",
+        "mealVoucher": "Meal / food voucher",
+        "transportVoucher": "Transport voucher"
       },
       "units": { "currency": "R$", "percent": "%", "none": "" },
       "outputs": {
@@ -2186,11 +2188,13 @@
         "cltSalary": "The salary before the INSS and the income tax.",
         "pjRevenue": "The money the company receives in one month, before the tax.",
         "taxRate": "The tax of the Simples Nacional, in percent of the revenue. It changes with the activity.",
-        "accountingFee": "What the accountant charges in one month.",
+        "healthPlan": "What a health plan costs in one month. Leave at zero if the job has no health plan.",
+        "mealVoucher": "The meal or food voucher in one month. Leave at zero if the job has no voucher.",
+        "transportVoucher": "The transport voucher in one month. Leave at zero if the job has no voucher.",
         "cltNet": "The salary after the INSS and the income tax.",
-        "pjNet": "The revenue after the tax and the accountant.",
+        "pjNet": "The revenue after the tax.",
         "difference": "The PJ net minus the CLT net. A positive number means PJ pays more.",
-        "cltBenefits": "The 13th salary, the vacation and the FGTS, divided by 12 months."
+        "cltBenefits": "The 13th salary, the vacation and the FGTS, per month, plus the health plan, the meal voucher and the transport voucher."
       },
       "formula": {
         "terms": [
@@ -2199,18 +2203,20 @@
           "IR — the income tax",
           "receita — the money of the PJ",
           "imposto — the tax on the revenue",
-          "contador — the accountant fee"
+          "benefícios — the CLT benefits listed below"
         ]
       },
       "notes": [
         "The CLT side uses the INSS and the income tax tables of 2026.",
-        "The PJ side has no 13th salary, no paid vacation and no FGTS. The last number shows what those are worth in one month of CLT.",
-        "The tax rate of the Simples Nacional changes with the activity and with the revenue of the year. Check your rate with the accountant."
+        "The PJ side has no 13th salary, no paid vacation, no FGTS and no health plan, meal voucher or transport voucher. The last number shows what the CLT benefits are worth in one month.",
+        "The tax rate of the Simples Nacional changes with the activity and with the revenue of the year. Check your rate before you sign the contract.",
+        "All three benefit fields start at zero. Fill them only when the CLT job has the benefit.",
+        "For example, a health plan of R$ 400, a meal voucher of R$ 600 and a transport voucher of R$ 200 add R$ 1,200.00 to the CLT benefits."
       ],
       "examples": [
         "CLT salary of R$ 8,000: the INSS is R$ 921.51, the income tax is R$ 1,037.85 and the net is R$ 6,040.63.",
-        "PJ revenue of R$ 8,000 with 6% of tax and R$ 300 of accountant: 8,000 − 480 − 300 = R$ 7,220.00.",
-        "The difference is 7,220.00 − 6,040.63 = R$ 1,179.37. In this case the PJ pays more."
+        "PJ revenue of R$ 8,000 with 6% of tax: 8,000 − 480 = R$ 7,520.00.",
+        "The difference is 7,520.00 − 6,040.63 = R$ 1,479.37. In this case the PJ pays more."
       ]
     },
     "overtime": {

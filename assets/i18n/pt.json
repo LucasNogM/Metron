@@ -1928,7 +1928,9 @@
         "cltSalary": "Salário CLT",
         "pjRevenue": "Faturamento PJ por mês",
         "taxRate": "Imposto sobre o faturamento",
-        "accountingFee": "Contador"
+        "healthPlan": "Plano de saúde",
+        "mealVoucher": "Vale-alimentação/refeição",
+        "transportVoucher": "Vale-transporte"
       },
       "units": { "currency": "R$", "percent": "%", "none": "" },
       "outputs": {
@@ -1941,11 +1943,13 @@
         "cltSalary": "O salário antes do INSS e do imposto de renda.",
         "pjRevenue": "O dinheiro que a empresa recebe em um mês, antes do imposto.",
         "taxRate": "O imposto do Simples Nacional, em porcentagem do faturamento. Ele muda com a atividade.",
-        "accountingFee": "O que o contador cobra em um mês.",
+        "healthPlan": "Quanto custa um plano de saúde em um mês. Deixe zero se o cargo não tem plano de saúde.",
+        "mealVoucher": "O vale-alimentação ou refeição em um mês. Deixe zero se o cargo não tem vale.",
+        "transportVoucher": "O vale-transporte em um mês. Deixe zero se o cargo não tem vale.",
         "cltNet": "O salário depois do INSS e do imposto de renda.",
-        "pjNet": "O faturamento depois do imposto e do contador.",
+        "pjNet": "O faturamento depois do imposto.",
         "difference": "O líquido PJ menos o líquido CLT. Um número positivo significa que o PJ paga mais.",
-        "cltBenefits": "O 13º, as férias e o FGTS, divididos por 12 meses."
+        "cltBenefits": "O 13º, as férias e o FGTS por mês, mais o plano de saúde, o vale-alimentação/refeição e o vale-transporte."
       },
       "formula": {
         "terms": [
@@ -1954,18 +1958,20 @@
           "IR — o imposto de renda",
           "receita — o dinheiro do PJ",
           "imposto — o imposto sobre o faturamento",
-          "contador — o valor do contador"
+          "benefícios — os benefícios CLT listados abaixo"
         ]
       },
       "notes": [
         "O lado CLT usa as tabelas de INSS e de imposto de renda de 2026.",
-        "O lado PJ não tem 13º, férias pagas nem FGTS. O último número mostra quanto isso vale em um mês de CLT.",
-        "A alíquota do Simples Nacional muda com a atividade e com o faturamento do ano. Confirme a sua com o contador."
+        "O lado PJ não tem 13º, férias pagas, FGTS, plano de saúde, vale-alimentação/refeição nem vale-transporte. O último número mostra quanto os benefícios CLT valem em um mês.",
+        "A alíquota do Simples Nacional muda com a atividade e com o faturamento do ano. Confirme a sua alíquota antes de fechar o contrato.",
+        "Os três campos de benefícios começam zerados. Preencha só quando o cargo CLT tem o benefício.",
+        "Por exemplo, plano de saúde de R$ 400, vale-alimentação/refeição de R$ 600 e vale-transporte de R$ 200 somam R$ 1.200,00 aos benefícios CLT."
       ],
       "examples": [
         "Salário CLT de R$ 8.000: o INSS é R$ 921,51, o imposto é R$ 1.037,85 e o líquido é R$ 6.040,63.",
-        "Faturamento PJ de R$ 8.000 com 6% de imposto e R$ 300 de contador: 8.000 − 480 − 300 = R$ 7.220,00.",
-        "A diferença é 7.220,00 − 6.040,63 = R$ 1.179,37. Neste caso o PJ paga mais."
+        "Faturamento PJ de R$ 8.000 com 6% de imposto: 8.000 − 480 = R$ 7.520,00.",
+        "A diferença é 7.520,00 − 6.040,63 = R$ 1.479,37. Neste caso o PJ paga mais."
       ]
     },
     "overtime": {

@@ -63,6 +63,8 @@ No color is written in a page. The pages read `theme.css`, and every color, radi
    - `step` is how much the two arrows next to the field add or remove on a click. A field with `"step": 100` moves by 100.
    - A field with `"unit": "none"` shows no unit, for numbers whose unit comes from a selector.
    - An output is `{ "key": "...", "unit": "currency" }` or `{ "key": "...", "unit": "percent" }`. Money shows the symbol before the number, percent after it.
+   - Add `"emphasis": true` to the one output that answers the question of the page. It goes first and takes the full width. Without it, the first output is the main one.
+   - A calculator that only applies to one country carries `"country": "br"`. The page then shows a small round flag in the corner of the card and next to the title.
 2. Add the text to the three files in `assets/i18n/`: title, description, summary, field labels, units, selector labels (`selects`), output labels, short hints for each field and output, the `formula` (its `lines` and the meaning of each `terms`), the notes, and the example as a list of steps. The build stops and lists any missing key.
 3. Add the icon to `assets/icons/`, named after the slug.
 4. Add `assets/calc/{slug}.js` with a `compute` function that takes numbers and returns numbers, then call `startCalculator(form, compute, digits)`. The shared module writes the results and repeats them when the language changes.

@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/fixed-income-simulator.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
-  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/theme.css?v=a709cbefd5">
+  <link rel="stylesheet" href="../../assets/styles.css?v=a709cbefd5">
 </head>
 <body>
 <header class="site-header">
@@ -38,7 +38,7 @@
   <path d="M12.4 11.4 8 16.2"/>
   <rect x="14.6" y="2.8" width="6.6" height="6.6" rx="1.6"/>
   <path d="M16.4 6.2l1.2 1.2 2.2-2.4"/>
-</svg><span data-i18n="calculators.fixed-income-simulator.title">Fixed income simulator</span></h1>
+</svg><span data-i18n="calculators.fixed-income-simulator.title">Fixed income simulator</span><span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span></h1>
     <p data-i18n="calculators.fixed-income-simulator.description">Enter the amount, the rate, the time and the type of investment. See the gross amount, the taxes and what you get after tax.</p>
   </div>
   <div class="calc-body">
@@ -132,6 +132,13 @@
       <h2 data-i18n="ui.results">Results</h2>
       <dl class="result-list">
       <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.fixed-income-simulator.outputs.netAmount">Net amount</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-netAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-netAmount" data-i18n="calculators.fixed-income-simulator.hints.netAmount">The amount you get after the taxes.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="netAmount">—</span></dd>
+      </div>
+      <div class="result">
         <dt><span data-i18n="calculators.fixed-income-simulator.outputs.grossAmount">Gross amount</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-grossAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
             <span class="tip" role="tooltip" id="tip-fixed-income-simulator-grossAmount" data-i18n="calculators.fixed-income-simulator.hints.grossAmount">The amount before the taxes.</span>
@@ -151,13 +158,6 @@
             <span class="tip" role="tooltip" id="tip-fixed-income-simulator-totalTaxes" data-i18n="calculators.fixed-income-simulator.hints.totalTaxes">The IOF plus the income tax.</span>
           </span></dt>
         <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="totalTaxes">—</span></dd>
-      </div>
-      <div class="result">
-        <dt><span data-i18n="calculators.fixed-income-simulator.outputs.netAmount">Net amount</span><span class="hint">
-            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-simulator-netAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
-            <span class="tip" role="tooltip" id="tip-fixed-income-simulator-netAmount" data-i18n="calculators.fixed-income-simulator.hints.netAmount">The amount you get after the taxes.</span>
-          </span></dt>
-        <dd><span class="out-unit" data-i18n="calculators.fixed-income-simulator.units.currency">$</span><span class="out-value" data-out="netAmount">—</span></dd>
       </div>
       </dl>
     </aside>

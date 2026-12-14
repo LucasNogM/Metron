@@ -22,7 +22,8 @@
     "example": "Exemplo",
     "info": "Mais informações",
     "increase": "Aumentar",
-    "decrease": "Diminuir"
+    "decrease": "Diminuir",
+    "brazil": "Brasil"
   },
   "groups": {
     "finance": {
@@ -34,7 +35,7 @@
     "compound-interest": {
       "title": "Juros compostos",
       "description": "Informe um valor inicial, uma taxa de juros e um prazo. Veja o montante final, os juros e quanto cada um representa.",
-      "summary": "Quanto um valor rende em um prazo, com taxa ao ano, ao mês ou ao dia.",
+      "summary": "Rendimento com juro sobre o total.",
       "fields": {
         "principal": "Valor inicial",
         "interestRate": "Taxa de juros",
@@ -99,7 +100,7 @@
     "simple-interest": {
       "title": "Juros simples",
       "description": "Informe um valor, uma taxa de juros e um prazo. Veja o montante final e os juros, sem juro sobre juro.",
-      "summary": "Quanto um valor rende em um prazo, com juro só sobre o valor inicial.",
+      "summary": "Juro só sobre o valor inicial.",
       "fields": {
         "principal": "Valor inicial",
         "interestRate": "Taxa de juros",
@@ -149,7 +150,7 @@
     "continuous-interest": {
       "title": "Juros contínuos",
       "description": "Informe um valor, uma taxa e um prazo. O dinheiro rende a cada instante, não uma vez por período.",
-      "summary": "Quanto um valor rende quando o juro é somado o tempo todo, sem etapas.",
+      "summary": "Juro somado ao valor o tempo todo.",
       "fields": {
         "principal": "Valor inicial",
         "interestRate": "Taxa de juros",
@@ -198,7 +199,7 @@
     "equivalent-rates": {
       "title": "Taxas equivalentes",
       "description": "Informe uma taxa e veja a mesma taxa ao ano, ao mês, por dia útil e por dia corrido.",
-      "summary": "Transforma a taxa de um período na taxa equivalente de outro período.",
+      "summary": "A taxa de um período em outro período.",
       "fields": {
         "interestRate": "Taxa de juros"
       },
@@ -245,7 +246,7 @@
     "growth-rate": {
       "title": "Taxa de crescimento",
       "description": "Informe um valor inicial, um valor final e um prazo. Veja a taxa de crescimento ao ano e o crescimento total.",
-      "summary": "A taxa ao ano que leva um valor inicial até um valor final em um prazo.",
+      "summary": "A taxa ao ano entre dois valores.",
       "fields": {
         "initialAmount": "Valor inicial",
         "finalAmount": "Valor final",
@@ -288,7 +289,7 @@
     "bank-discount": {
       "title": "Desconto bancário",
       "description": "Informe o valor de um título, a taxa de desconto e o tempo até o vencimento. Veja quanto o banco fica e quanto ele paga hoje.",
-      "summary": "O desconto que o banco toma quando paga um título antes do vencimento, simples ou composto.",
+      "summary": "O desconto do banco antes do vencimento.",
       "fields": {
         "nominalAmount": "Valor no vencimento",
         "interestRate": "Taxa de desconto",
@@ -337,7 +338,7 @@
     "rational-discount": {
       "title": "Desconto racional",
       "description": "Informe o valor de um título, a taxa de desconto e o tempo até o vencimento. Veja o valor hoje e o desconto, simples ou composto.",
-      "summary": "O desconto que dá o mesmo resultado do juro sobre o valor pago hoje.",
+      "summary": "O desconto igual ao juro sobre o valor de hoje.",
       "fields": {
         "nominalAmount": "Valor no vencimento",
         "interestRate": "Taxa de desconto",
@@ -386,7 +387,7 @@
     "loan-simulator": {
       "title": "Simulador de financiamento",
       "description": "Informe o valor financiado, a taxa, o número de parcelas e o sistema. Veja a primeira e a última parcela, o total e os juros.",
-      "summary": "As parcelas e o custo total de um financiamento, com parcela fixa ou com parcela que cai.",
+      "summary": "As parcelas e o custo total do financiamento.",
       "fields": {
         "loanAmount": "Valor financiado",
         "interestRate": "Taxa de juros",
@@ -436,7 +437,7 @@
     "gordon-model": {
       "title": "Modelo de Gordon",
       "description": "Informe o dividendo do próximo ano, o crescimento do dividendo e a taxa de desconto. Veja o preço que o modelo dá.",
-      "summary": "O preço de uma ação a partir do dividendo, do crescimento do dividendo e do retorno que você pede.",
+      "summary": "O preço da ação pelo dividendo e pelo crescimento.",
       "fields": {
         "dividend": "Dividendo do próximo ano",
         "growthRate": "Crescimento do dividendo",
@@ -472,7 +473,7 @@
     "wealth-with-deposits": {
       "title": "Patrimônio com aportes mensais",
       "description": "Informe um valor inicial, um aporte mensal, uma taxa e um prazo. Veja o valor final, quanto você colocou e os juros.",
-      "summary": "Quanto você tem depois de depositar o mesmo valor todo mês, com juro sobre o total.",
+      "summary": "Seu dinheiro com um depósito todo mês.",
       "fields": {
         "principal": "Valor inicial",
         "contribution": "Aporte mensal",
@@ -523,7 +524,7 @@
     "wealth-for-monthly-income": {
       "title": "Patrimônio para renda mensal",
       "description": "Informe a renda mensal que você quer, a taxa de juros e a inflação. Veja o patrimônio que você precisa para viver dos juros para sempre.",
-      "summary": "O capital que paga uma renda mensal para sempre e mantém o poder de compra.",
+      "summary": "O capital para uma renda mensal para sempre.",
       "fields": {
         "monthlyAmount": "Renda mensal",
         "interestRate": "Taxa de juros",
@@ -559,7 +560,7 @@
     "monthly-income-from-wealth": {
       "title": "Renda mensal com patrimônio",
       "description": "Informe o seu patrimônio, a taxa de juros e a inflação. Veja quanto você pode tirar por mês sem perder poder de compra.",
-      "summary": "A renda mensal que um capital paga para sempre, sem perder valor.",
+      "summary": "A renda mensal que o seu capital paga.",
       "fields": {
         "wealth": "Patrimônio",
         "interestRate": "Taxa de juros",
@@ -595,7 +596,7 @@
     "fixed-income-tax": {
       "title": "Imposto em renda fixa",
       "description": "Informe o valor, a taxa, o prazo e o tipo de investimento. Veja quanto vai para o IOF e para o imposto de renda no Brasil.",
-      "summary": "O IOF e o imposto de renda de um investimento em renda fixa no Brasil, a partir do prazo.",
+      "summary": "IOF e imposto de renda na renda fixa.",
       "fields": {
         "principal": "Valor investido",
         "interestRate": "Taxa de juros",
@@ -654,7 +655,7 @@
     "fixed-income-simulator": {
       "title": "Simulador de renda fixa",
       "description": "Informe o valor, a taxa, o prazo e o tipo de investimento. Veja o valor bruto, os impostos e o que sobra depois do imposto.",
-      "summary": "Quanto um investimento em renda fixa paga no Brasil, depois do IOF e do imposto de renda.",
+      "summary": "O valor líquido depois do IOF e do imposto.",
       "fields": {
         "principal": "Valor investido",
         "interestRate": "Taxa de juros",
@@ -715,7 +716,7 @@
     "time-to-wealth": {
       "title": "Tempo para atingir patrimônio",
       "description": "Informe o valor inicial, o aporte mensal, o alvo e a taxa. Veja quantos meses e quantos anos faltam para chegar lá.",
-      "summary": "Quanto tempo leva para atingir um valor, com um valor inicial e aportes mensais.",
+      "summary": "O tempo para atingir um valor com aportes mensais.",
       "fields": {
         "principal": "Valor inicial",
         "contribution": "Aporte mensal",
@@ -761,7 +762,7 @@
     "cash-vs-installments": {
       "title": "À vista ou a prazo",
       "description": "Informe o preço à vista, o total a prazo, o número de parcelas e a taxa de juros. Veja qual sai mais barato hoje.",
-      "summary": "Compara o preço à vista com as parcelas, trazendo as parcelas para o valor de hoje.",
+      "summary": "O preço à vista contra as parcelas.",
       "fields": {
         "cashPrice": "Preço à vista",
         "installmentTotal": "Total a prazo",

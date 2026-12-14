@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/loan-simulator.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
-  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/theme.css?v=a709cbefd5">
+  <link rel="stylesheet" href="../../assets/styles.css?v=a709cbefd5">
 </head>
 <body>
 <header class="site-header">
@@ -119,6 +119,13 @@
       <h2 data-i18n="ui.results">Results</h2>
       <dl class="result-list">
       <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.loan-simulator.outputs.totalAmount">Total paid</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-totalAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-loan-simulator-totalAmount" data-i18n="calculators.loan-simulator.hints.totalAmount">All the installments together.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="totalAmount">—</span></dd>
+      </div>
+      <div class="result">
         <dt><span data-i18n="calculators.loan-simulator.outputs.firstInstallment">First installment</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-firstInstallment" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
             <span class="tip" role="tooltip" id="tip-loan-simulator-firstInstallment" data-i18n="calculators.loan-simulator.hints.firstInstallment">The first payment.</span>
@@ -131,13 +138,6 @@
             <span class="tip" role="tooltip" id="tip-loan-simulator-lastInstallment" data-i18n="calculators.loan-simulator.hints.lastInstallment">The last payment.</span>
           </span></dt>
         <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="lastInstallment">—</span></dd>
-      </div>
-      <div class="result">
-        <dt><span data-i18n="calculators.loan-simulator.outputs.totalAmount">Total paid</span><span class="hint">
-            <button type="button" class="hint-btn" aria-describedby="tip-loan-simulator-totalAmount" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
-            <span class="tip" role="tooltip" id="tip-loan-simulator-totalAmount" data-i18n="calculators.loan-simulator.hints.totalAmount">All the installments together.</span>
-          </span></dt>
-        <dd><span class="out-unit" data-i18n="calculators.loan-simulator.units.currency">$</span><span class="out-value" data-out="totalAmount">—</span></dd>
       </div>
       <div class="result">
         <dt><span data-i18n="calculators.loan-simulator.outputs.totalInterest">Total interest</span><span class="hint">

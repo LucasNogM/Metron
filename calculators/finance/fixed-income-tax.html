@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/finance/fixed-income-tax.html">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="../../assets/theme.css?v=768a05d94e">
-  <link rel="stylesheet" href="../../assets/styles.css?v=768a05d94e">
+  <link rel="stylesheet" href="../../assets/theme.css?v=a709cbefd5">
+  <link rel="stylesheet" href="../../assets/styles.css?v=a709cbefd5">
 </head>
 <body>
 <header class="site-header">
@@ -38,7 +38,7 @@
   <path d="M7.2 8h4.2M7.2 11h4.2M7.2 14h2.6"/>
   <circle cx="17.2" cy="16.8" r="3.4"/>
   <path d="M17.2 15v3.6"/>
-</svg><span data-i18n="calculators.fixed-income-tax.title">Fixed income tax</span></h1>
+</svg><span data-i18n="calculators.fixed-income-tax.title">Fixed income tax</span><span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span></h1>
     <p data-i18n="calculators.fixed-income-tax.description">Enter the amount, the rate, the time and the type of investment. See how much goes to IOF and to income tax in Brazil.</p>
   </div>
   <div class="calc-body">
@@ -132,6 +132,13 @@
       <h2 data-i18n="ui.results">Results</h2>
       <dl class="result-list">
       <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.fixed-income-tax.outputs.totalTaxes">Total tax</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-tax-totalTaxes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-fixed-income-tax-totalTaxes" data-i18n="calculators.fixed-income-tax.hints.totalTaxes">The IOF plus the income tax.</span>
+          </span></dt>
+        <dd><span class="out-unit" data-i18n="calculators.fixed-income-tax.units.currency">$</span><span class="out-value" data-out="totalTaxes">—</span></dd>
+      </div>
+      <div class="result">
         <dt><span data-i18n="calculators.fixed-income-tax.outputs.iofTax">IOF</span><span class="hint">
             <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-tax-iofTax" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
             <span class="tip" role="tooltip" id="tip-fixed-income-tax-iofTax" data-i18n="calculators.fixed-income-tax.hints.iofTax">The tax on money taken out before 30 days.</span>
@@ -144,13 +151,6 @@
             <span class="tip" role="tooltip" id="tip-fixed-income-tax-incomeTax" data-i18n="calculators.fixed-income-tax.hints.incomeTax">The tax on the interest that is left after the IOF.</span>
           </span></dt>
         <dd><span class="out-unit" data-i18n="calculators.fixed-income-tax.units.currency">$</span><span class="out-value" data-out="incomeTax">—</span></dd>
-      </div>
-      <div class="result">
-        <dt><span data-i18n="calculators.fixed-income-tax.outputs.totalTaxes">Total tax</span><span class="hint">
-            <button type="button" class="hint-btn" aria-describedby="tip-fixed-income-tax-totalTaxes" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
-            <span class="tip" role="tooltip" id="tip-fixed-income-tax-totalTaxes" data-i18n="calculators.fixed-income-tax.hints.totalTaxes">The IOF plus the income tax.</span>
-          </span></dt>
-        <dd><span class="out-unit" data-i18n="calculators.fixed-income-tax.units.currency">$</span><span class="out-value" data-out="totalTaxes">—</span></dd>
       </div>
       </dl>
     </aside>

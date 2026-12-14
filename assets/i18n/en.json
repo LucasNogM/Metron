@@ -22,7 +22,8 @@
     "example": "Example",
     "info": "More information",
     "increase": "Increase",
-    "decrease": "Decrease"
+    "decrease": "Decrease",
+    "brazil": "Brazil"
   },
   "groups": {
     "finance": {
@@ -34,7 +35,7 @@
     "compound-interest": {
       "title": "Compound interest",
       "description": "Enter an initial amount, an interest rate and a time period. See the final amount, the interest and how much each one represents.",
-      "summary": "How much an amount becomes in a time period, at a rate per year, per month or per day.",
+      "summary": "Growth with interest on the total.",
       "fields": {
         "principal": "Initial amount",
         "interestRate": "Interest rate",
@@ -99,7 +100,7 @@
     "simple-interest": {
       "title": "Simple interest",
       "description": "Enter an amount, an interest rate and a time period. See the final amount and the interest, with no interest on interest.",
-      "summary": "How much an amount becomes in a time period, with interest on the start only.",
+      "summary": "Interest on the start amount only.",
       "fields": {
         "principal": "Initial amount",
         "interestRate": "Interest rate",
@@ -149,7 +150,7 @@
     "continuous-interest": {
       "title": "Continuous interest",
       "description": "Enter an amount, a rate and a time period. The money grows at every instant, not once per period.",
-      "summary": "How much an amount becomes when the interest is added all the time, without steps.",
+      "summary": "Growth with interest added all the time.",
       "fields": {
         "principal": "Initial amount",
         "interestRate": "Interest rate",
@@ -198,7 +199,7 @@
     "equivalent-rates": {
       "title": "Equivalent rates",
       "description": "Enter one rate and see the same rate per year, per month, per working day and per calendar day.",
-      "summary": "Turns the rate of one period into the equivalent rate of another period.",
+      "summary": "The rate of one period in another period.",
       "fields": {
         "interestRate": "Interest rate"
       },
@@ -245,7 +246,7 @@
     "growth-rate": {
       "title": "Growth rate",
       "description": "Enter a start value, an end value and a time period. See the growth rate per year and the total growth.",
-      "summary": "The yearly rate that turns a start value into an end value in a given time.",
+      "summary": "The yearly rate between two amounts.",
       "fields": {
         "initialAmount": "Initial amount",
         "finalAmount": "Final amount",
@@ -288,7 +289,7 @@
     "bank-discount": {
       "title": "Bank discount",
       "description": "Enter the value of a title, the discount rate and the time to the due date. See how much the bank keeps and how much it pays today.",
-      "summary": "The discount a bank takes when it pays a title before the due date, simple or compound.",
+      "summary": "The discount a bank takes before the due date.",
       "fields": {
         "nominalAmount": "Value at due date",
         "interestRate": "Discount rate",
@@ -337,7 +338,7 @@
     "rational-discount": {
       "title": "Rational discount",
       "description": "Enter the value of a title, the discount rate and the time to the due date. See the value today and the discount, simple or compound.",
-      "summary": "The discount that gives the same result as interest on the amount paid today.",
+      "summary": "The discount that matches interest on today's value.",
       "fields": {
         "nominalAmount": "Value at due date",
         "interestRate": "Discount rate",
@@ -386,7 +387,7 @@
     "loan-simulator": {
       "title": "Loan simulator",
       "description": "Enter the loan amount, the interest rate, the number of installments and the system. See the first and the last installment, the total and the interest.",
-      "summary": "The installments and the total cost of a loan, with fixed installments or with falling installments.",
+      "summary": "The installments and the total cost of a loan.",
       "fields": {
         "loanAmount": "Loan amount",
         "interestRate": "Interest rate",
@@ -436,7 +437,7 @@
     "gordon-model": {
       "title": "Gordon model",
       "description": "Enter the dividend of the next year, the growth of the dividend and the discount rate. See the price that the model gives.",
-      "summary": "The price of a stock from its dividend, the growth of the dividend and the return you ask.",
+      "summary": "The stock price from its dividend and growth.",
       "fields": {
         "dividend": "Dividend of next year",
         "growthRate": "Dividend growth",
@@ -472,7 +473,7 @@
     "wealth-with-deposits": {
       "title": "Wealth with monthly deposits",
       "description": "Enter a start amount, a monthly deposit, a rate and a time period. See the final amount, how much you put in and the interest.",
-      "summary": "How much you have after depositing the same amount every month, with interest on the total.",
+      "summary": "Your money with a deposit every month.",
       "fields": {
         "principal": "Initial amount",
         "contribution": "Monthly deposit",
@@ -523,7 +524,7 @@
     "wealth-for-monthly-income": {
       "title": "Wealth for a monthly income",
       "description": "Enter the monthly income you want, the interest rate and the inflation. See the wealth you need to live on the interest forever.",
-      "summary": "The capital that pays a monthly income forever and keeps its buying power.",
+      "summary": "The capital for a monthly income forever.",
       "fields": {
         "monthlyAmount": "Monthly income",
         "interestRate": "Interest rate",
@@ -559,7 +560,7 @@
     "monthly-income-from-wealth": {
       "title": "Monthly income from wealth",
       "description": "Enter your wealth, the interest rate and the inflation. See how much you can take out each month without losing buying power.",
-      "summary": "The monthly income that a capital pays forever, with the capital keeping its value.",
+      "summary": "The monthly income from your capital.",
       "fields": {
         "wealth": "Wealth",
         "interestRate": "Interest rate",
@@ -595,7 +596,7 @@
     "fixed-income-tax": {
       "title": "Fixed income tax",
       "description": "Enter the amount, the rate, the time and the type of investment. See how much goes to IOF and to income tax in Brazil.",
-      "summary": "The IOF and the income tax of a fixed income investment in Brazil, from the time invested.",
+      "summary": "IOF and income tax on fixed income in Brazil.",
       "fields": {
         "principal": "Amount invested",
         "interestRate": "Interest rate",
@@ -654,7 +655,7 @@
     "fixed-income-simulator": {
       "title": "Fixed income simulator",
       "description": "Enter the amount, the rate, the time and the type of investment. See the gross amount, the taxes and what you get after tax.",
-      "summary": "How much a fixed income investment pays in Brazil, after the IOF and the income tax.",
+      "summary": "The net amount after the IOF and the income tax.",
       "fields": {
         "principal": "Amount invested",
         "interestRate": "Interest rate",
@@ -715,7 +716,7 @@
     "time-to-wealth": {
       "title": "Time to reach an amount",
       "description": "Enter the start amount, the monthly deposit, the target and the rate. See how many months and years it takes to get there.",
-      "summary": "How long it takes to reach an amount, with a start amount and monthly deposits.",
+      "summary": "The time to reach an amount with monthly deposits.",
       "fields": {
         "principal": "Initial amount",
         "contribution": "Monthly deposit",
@@ -761,7 +762,7 @@
     "cash-vs-installments": {
       "title": "Cash or installments",
       "description": "Enter the cash price, the total with installments, the number of installments and the interest rate. See which one costs less today.",
-      "summary": "Compares the cash price with the installments, using the interest rate to bring the installments to today.",
+      "summary": "The cash price against the installments.",
       "fields": {
         "cashPrice": "Cash price",
         "installmentTotal": "Total in installments",

@@ -20,6 +20,11 @@
   --accent-strong: #14b8a6;
   --accent-soft: #2dd4bf1f;
 
+  /* flags, only for the round country mark */
+  --flag-br-green: #009b3a;
+  --flag-br-yellow: #ffdf00;
+  --flag-br-blue: #002776;
+
   /* states */
   --positive: #4ade80;
   --negative: #f87171;

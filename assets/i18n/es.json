@@ -22,7 +22,8 @@
     "example": "Ejemplo",
     "info": "Más información",
     "increase": "Aumentar",
-    "decrease": "Disminuir"
+    "decrease": "Disminuir",
+    "brazil": "Brasil"
   },
   "groups": {
     "finance": {
@@ -34,7 +35,7 @@
     "compound-interest": {
       "title": "Interés compuesto",
       "description": "Escriba un monto inicial, una tasa de interés y un plazo. Vea el monto final, el interés y cuánto representa cada uno.",
-      "summary": "Cuánto crece un monto en un plazo, con tasa anual, mensual o diaria.",
+      "summary": "Rendimiento con interés sobre el total.",
       "fields": {
         "principal": "Monto inicial",
         "interestRate": "Tasa de interés",
@@ -99,7 +100,7 @@
     "simple-interest": {
       "title": "Interés simple",
       "description": "Escriba un monto, una tasa de interés y un plazo. Vea el monto final y el interés, sin interés sobre interés.",
-      "summary": "Cuánto crece un monto en un plazo, con interés solo sobre el monto inicial.",
+      "summary": "Interés solo sobre el monto inicial.",
       "fields": {
         "principal": "Monto inicial",
         "interestRate": "Tasa de interés",
@@ -149,7 +150,7 @@
     "continuous-interest": {
       "title": "Interés continuo",
       "description": "Escriba un monto, una tasa y un plazo. El dinero gana interés en cada instante, no una vez por período.",
-      "summary": "Cuánto crece un monto cuando el interés se suma todo el tiempo, sin etapas.",
+      "summary": "Interés sumado al monto todo el tiempo.",
       "fields": {
         "principal": "Monto inicial",
         "interestRate": "Tasa de interés",
@@ -198,7 +199,7 @@
     "equivalent-rates": {
       "title": "Tasas equivalentes",
       "description": "Escriba una tasa y vea la misma tasa por año, por mes, por día hábil y por día corrido.",
-      "summary": "Convierte la tasa de un período en la tasa equivalente de otro período.",
+      "summary": "La tasa de un período en otro período.",
       "fields": {
         "interestRate": "Tasa de interés"
       },
@@ -245,7 +246,7 @@
     "growth-rate": {
       "title": "Tasa de crecimiento",
       "description": "Escriba un valor inicial, un valor final y un plazo. Vea la tasa de crecimiento por año y el crecimiento total.",
-      "summary": "La tasa anual que lleva un valor inicial hasta un valor final en un plazo.",
+      "summary": "La tasa anual entre dos valores.",
       "fields": {
         "initialAmount": "Valor inicial",
         "finalAmount": "Valor final",
@@ -288,7 +289,7 @@
     "bank-discount": {
       "title": "Descuento bancario",
       "description": "Escriba el valor de un título, la tasa de descuento y el tiempo hasta el vencimiento. Vea cuánto se queda el banco y cuánto paga hoy.",
-      "summary": "El descuento que toma el banco cuando paga un título antes del vencimiento, simple o compuesto.",
+      "summary": "El descuento del banco antes del vencimiento.",
       "fields": {
         "nominalAmount": "Valor al vencimiento",
         "interestRate": "Tasa de descuento",
@@ -337,7 +338,7 @@
     "rational-discount": {
       "title": "Descuento racional",
       "description": "Escriba el valor de un título, la tasa de descuento y el tiempo hasta el vencimiento. Vea el valor hoy y el descuento, simple o compuesto.",
-      "summary": "El descuento que da el mismo resultado que el interés sobre el monto pagado hoy.",
+      "summary": "El descuento igual al interés sobre el valor de hoy.",
       "fields": {
         "nominalAmount": "Valor al vencimiento",
         "interestRate": "Tasa de descuento",
@@ -386,7 +387,7 @@
     "loan-simulator": {
       "title": "Simulador de préstamo",
       "description": "Escriba el monto del préstamo, la tasa, el número de cuotas y el sistema. Vea la primera y la última cuota, el total y el interés.",
-      "summary": "Las cuotas y el costo total de un préstamo, con cuota fija o con cuota que baja.",
+      "summary": "Las cuotas y el costo total del préstamo.",
       "fields": {
         "loanAmount": "Monto del préstamo",
         "interestRate": "Tasa de interés",
@@ -436,7 +437,7 @@
     "gordon-model": {
       "title": "Modelo de Gordon",
       "description": "Escriba el dividendo del próximo año, el crecimiento del dividendo y la tasa de descuento. Vea el precio que da el modelo.",
-      "summary": "El precio de una acción a partir del dividendo, su crecimiento y el retorno que usted pide.",
+      "summary": "El precio de la acción por dividendo y crecimiento.",
       "fields": {
         "dividend": "Dividendo del próximo año",
         "growthRate": "Crecimiento del dividendo",
@@ -472,7 +473,7 @@
     "wealth-with-deposits": {
       "title": "Patrimonio con aportes mensuales",
       "description": "Escriba un monto inicial, un aporte mensual, una tasa y un plazo. Vea el monto final, cuánto puso y el interés.",
-      "summary": "Cuánto tiene después de depositar el mismo monto cada mes, con interés sobre el total.",
+      "summary": "Su dinero con un depósito cada mes.",
       "fields": {
         "principal": "Monto inicial",
         "contribution": "Aporte mensual",
@@ -523,7 +524,7 @@
     "wealth-for-monthly-income": {
       "title": "Patrimonio para renta mensual",
       "description": "Escriba la renta mensual que quiere, la tasa de interés y la inflación. Vea el patrimonio que necesita para vivir del interés para siempre.",
-      "summary": "El capital que paga una renta mensual para siempre y mantiene el poder de compra.",
+      "summary": "El capital para una renta mensual para siempre.",
       "fields": {
         "monthlyAmount": "Renta mensual",
         "interestRate": "Tasa de interés",
@@ -559,7 +560,7 @@
     "monthly-income-from-wealth": {
       "title": "Renta mensual con patrimonio",
       "description": "Escriba su patrimonio, la tasa de interés y la inflación. Vea cuánto puede retirar por mes sin perder poder de compra.",
-      "summary": "La renta mensual que un capital paga para siempre, sin perder valor.",
+      "summary": "La renta mensual que paga su capital.",
       "fields": {
         "wealth": "Patrimonio",
         "interestRate": "Tasa de interés",
@@ -595,7 +596,7 @@
     "fixed-income-tax": {
       "title": "Impuesto en renta fija",
       "description": "Escriba el monto, la tasa, el plazo y el tipo de inversión. Vea cuánto va al IOF y al impuesto a la renta en Brasil.",
-      "summary": "El IOF y el impuesto a la renta de una inversión en renta fija en Brasil, según el plazo.",
+      "summary": "IOF e impuesto a la renta en renta fija.",
       "fields": {
         "principal": "Monto invertido",
         "interestRate": "Tasa de interés",
@@ -654,7 +655,7 @@
     "fixed-income-simulator": {
       "title": "Simulador de renta fija",
       "description": "Escriba el monto, la tasa, el plazo y el tipo de inversión. Vea el monto bruto, los impuestos y lo que queda después del impuesto.",
-      "summary": "Cuánto paga una inversión en renta fija en Brasil, después del IOF y del impuesto a la renta.",
+      "summary": "El monto neto después del IOF y del impuesto.",
       "fields": {
         "principal": "Monto invertido",
         "interestRate": "Tasa de interés",
@@ -715,7 +716,7 @@
     "time-to-wealth": {
       "title": "Tiempo para alcanzar un monto",
       "description": "Escriba el monto inicial, el aporte mensual, el objetivo y la tasa. Vea cuántos meses y cuántos años faltan para llegar.",
-      "summary": "Cuánto tiempo lleva alcanzar un monto, con un monto inicial y aportes mensuales.",
+      "summary": "El tiempo para alcanzar un monto con aportes mensuales.",
       "fields": {
         "principal": "Monto inicial",
         "contribution": "Aporte mensual",
@@ -761,7 +762,7 @@
     "cash-vs-installments": {
       "title": "Al contado o en cuotas",
       "description": "Escriba el precio al contado, el total en cuotas, el número de cuotas y la tasa de interés. Vea cuál cuesta menos hoy.",
-      "summary": "Compara el precio al contado con las cuotas, trayendo las cuotas al valor de hoy.",
+      "summary": "El precio al contado contra las cuotas.",
       "fields": {
         "cashPrice": "Precio al contado",
         "installmentTotal": "Total en cuotas",

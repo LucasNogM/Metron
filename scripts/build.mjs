@@ -43,7 +43,7 @@ for (const lang of site.langs) {
     need(t.site?.[key], `${lang}: site.${key}`);
   }
   for (const key of [
-    "language", "home", "categories", "reset", "results", "optional", "increase", "decrease",
+    "language", "home", "categories", "reset", "results", "optional", "increase", "decrease", "brazil",
     "errorRequired", "errorNumber", "errorMin", "errorMax", "howItWorks"
   ]) {
     need(t.ui?.[key], `${lang}: ui.${key}`);
@@ -118,6 +118,18 @@ async function iconMarkup(file) {
   return markup;
 }
 
+// A small round flag, in the corner of a card and next to the title, marks the
+// calculators that only apply to one country. The colors come from theme.css.
+const flagShapes = {
+  br: `<circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/>`
+};
+
+function flagMarkup(calc) {
+  const shapes = flagShapes[calc.country];
+  if (!shapes) return "";
+  return `<span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="${esc(t0.ui.brazil)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${shapes}</svg></span>`;
+}
+
 const brandMark =
   `<svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg>`;
 
@@ -186,7 +198,8 @@ async function homePage() {
       .filter((item) => item.group === group.key)
       .sort((a, b) => a.order - b.order)) {
       const c = t0.calculators[calc.slug];
-      items.push(`      <a class="card" href="${pagesDir}/${group.key}/${calc.slug}.html">
+      const flag = flagMarkup(calc);
+      items.push(`      <a class="card" href="${pagesDir}/${group.key}/${calc.slug}.html">${flag ? `\n        ${flag}` : ""}
         <span class="card-head">
           <span class="icon">${await iconMarkup(calc.icon)}</span>
           <h3 data-i18n="calculators.${calc.slug}.title">${esc(c.title)}</h3>
@@ -326,7 +339,13 @@ async function calculatorPage(calc) {
   const pagePath = `${pagesDir}/${calc.group}/${calc.slug}.html`;
   const assetPrefix = prefixOf(pagePath);
 
-  const outputs = outputsOf(calc)
+  // The main number is the one marked in calculators.json. It goes first, so it
+  // takes the full width above the others.
+  const all = outputsOf(calc);
+  const main = all.findIndex((output) => output.emphasis);
+  const ordered = main > 0 ? [all[main], ...all.filter((_, index) => index !== main)] : all;
+
+  const outputs = ordered
     .map((output, index) => {
       const value = `<span class="out-value" data-out="${output.key}">—</span>`;
       let markup = value;
@@ -335,7 +354,8 @@ async function calculatorPage(calc) {
         // Money reads better with the symbol first, percent with the sign after.
         markup = output.unit === "currency" ? `${unit}${value}` : `${value}${unit}`;
       }
-      return `      <div class="result"${index === 0 ? ' data-emphasis="true"' : ""}>
+      const emphasized = output.emphasis || (main === -1 && index === 0);
+      return `      <div class="result"${emphasized ? ' data-emphasis="true"' : ""}>
         <dt><span data-i18n="calculators.${calc.slug}.outputs.${output.key}">${esc(c.outputs[output.key])}</span>${hintMarkup(calc, output.key)}</dt>
         <dd>${markup}</dd>
       </div>`;
@@ -391,7 +411,7 @@ ${header({ homeHref: `${assetPrefix}index.html` })}
     <span data-i18n="calculators.${calc.slug}.title">${esc(c.title)}</span>
   </nav>
   <div class="calc-head">
-    <h1>${await iconMarkup(calc.icon)}<span data-i18n="calculators.${calc.slug}.title">${esc(c.title)}</span></h1>
+    <h1>${await iconMarkup(calc.icon)}<span data-i18n="calculators.${calc.slug}.title">${esc(c.title)}</span>${flagMarkup(calc)}</h1>
     <p data-i18n="calculators.${calc.slug}.description">${esc(c.description)}</p>
   </div>
   <div class="calc-body">

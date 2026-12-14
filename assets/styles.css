@@ -514,7 +514,7 @@ a:hover {
   display: grid;
   gap: 24px;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: start;
+  /* Stretch (the default) makes both panels as tall as the taller one. */
 }
 
 @media (max-width: 780px) {

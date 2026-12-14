@@ -294,9 +294,10 @@ a:hover {
   gap: 14px;
 }
 
+/* The icon is as tall as the title text. */
 .calc-head h1 svg {
-  width: 32px;
-  height: 32px;
+  width: 1em;
+  height: 1em;
   flex: none;
   color: var(--accent);
 }
@@ -914,10 +915,6 @@ button {
     gap: 10px;
   }
 
-  .calc-head h1 svg {
-    width: 26px;
-    height: 26px;
-  }
 
   .panel {
     padding: 18px;

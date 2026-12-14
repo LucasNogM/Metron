@@ -89,6 +89,13 @@ export function readFields(form) {
       continue;
     }
 
+    // A text field keeps its characters too: the letters of a hexadecimal
+    // number are not a decimal number. The module reads them.
+    if (input.dataset.type === "text") {
+      values[key] = raw;
+      continue;
+    }
+
     const number = parseNumber(raw);
     if (!Number.isFinite(number)) {
       values[key] = null;

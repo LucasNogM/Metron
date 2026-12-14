@@ -2591,6 +2591,52 @@
         "With the kWh at R$ 0.95: 120 × 0.95 = R$ 114.00.",
         "The same 2 hours a day in the 365 days of the year cost R$ 1,387.00."
       ]
+    },
+    "number-base-conversion": {
+      "title": "Number base conversion",
+      "description": "Enter a whole number and its base. See the same number in binary, octal, decimal and hexadecimal.",
+      "summary": "One number in bases 2, 8, 10 and 16.",
+      "fields": { "value": "Value", "fromBase": "Base of the value" },
+      "units": { "none": "" },
+      "selects": {
+        "fromBase": {
+          "binary": "Binary (base 2)",
+          "octal": "Octal (base 8)",
+          "decimal": "Decimal (base 10)",
+          "hexadecimal": "Hexadecimal (base 16)"
+        }
+      },
+      "outputs": {
+        "decimal": "Decimal (base 10)",
+        "binary": "Binary (base 2)",
+        "octal": "Octal (base 8)",
+        "hexadecimal": "Hexadecimal (base 16)"
+      },
+      "hints": {
+        "value": "The whole number, written with the digits of the chosen base. Hexadecimal accepts A to F.",
+        "fromBase": "The base in which the value was written.",
+        "decimal": "The same number in base 10.",
+        "binary": "The same number in base 2, with the digits 0 and 1 only.",
+        "octal": "The same number in base 8, with digits from 0 to 7.",
+        "hexadecimal": "The same number in base 16. The digits from 10 to 15 are written A to F."
+      },
+      "formula": {
+        "terms": [
+          "N — the number",
+          "b — the base: 2, 8, 10 or 16",
+          "d — one digit of the number"
+        ]
+      },
+      "notes": [
+        "A digit cannot be equal to or greater than the base. The digit 2 does not exist in binary.",
+        "One hexadecimal digit is worth four binary digits. That is why programmers read addresses in hexadecimal.",
+        "Spaces and underscores between digits are ignored. A leading minus makes the number negative."
+      ],
+      "examples": [
+        "255 in decimal is 11111111 in binary: eight digits 1, because 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+        "In octal, group the binary digits in threes, from right to left: 11 111 111 = 377.",
+        "In hexadecimal, group them in fours: 1111 1111 = FF."
+      ]
     }
   }
 }

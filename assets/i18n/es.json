@@ -2344,6 +2344,52 @@
         "Con el kWh a R$ 0,95: 120 × 0,95 = R$ 114,00.",
         "Las mismas 2 horas por día en los 365 días del año cuestan R$ 1.387,00."
       ]
+    },
+    "number-base-conversion": {
+      "title": "Conversión de base numérica",
+      "description": "Ingrese un número entero y su base. Vea el mismo número en binario, octal, decimal y hexadecimal.",
+      "summary": "Un número en las bases 2, 8, 10 y 16.",
+      "fields": { "value": "Valor", "fromBase": "Base del valor" },
+      "units": { "none": "" },
+      "selects": {
+        "fromBase": {
+          "binary": "Binario (base 2)",
+          "octal": "Octal (base 8)",
+          "decimal": "Decimal (base 10)",
+          "hexadecimal": "Hexadecimal (base 16)"
+        }
+      },
+      "outputs": {
+        "decimal": "Decimal (base 10)",
+        "binary": "Binario (base 2)",
+        "octal": "Octal (base 8)",
+        "hexadecimal": "Hexadecimal (base 16)"
+      },
+      "hints": {
+        "value": "El número entero, escrito con los dígitos de la base elegida. El hexadecimal acepta de A a F.",
+        "fromBase": "La base en que se escribió el valor.",
+        "decimal": "El mismo número en base 10.",
+        "binary": "El mismo número en base 2, solo con los dígitos 0 y 1.",
+        "octal": "El mismo número en base 8, con dígitos de 0 a 7.",
+        "hexadecimal": "El mismo número en base 16. Los dígitos de 10 a 15 se escriben A a F."
+      },
+      "formula": {
+        "terms": [
+          "N — el número",
+          "b — la base: 2, 8, 10 o 16",
+          "d — un dígito del número"
+        ]
+      },
+      "notes": [
+        "Un dígito no puede ser igual o mayor que la base. El dígito 2 no existe en binario.",
+        "Un dígito hexadecimal vale cuatro dígitos binarios. Por eso los programadores leen direcciones en hexadecimal.",
+        "Los espacios y los guiones bajos entre dígitos se ignoran. Un menos al principio vuelve el número negativo."
+      ],
+      "examples": [
+        "255 en decimal es 11111111 en binario: ocho dígitos 1, porque 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+        "En octal, agrupe los dígitos binarios de tres en tres, de derecha a izquierda: 11 111 111 = 377.",
+        "En hexadecimal, agrúpelos de cuatro en cuatro: 1111 1111 = FF."
+      ]
     }
   }
 }

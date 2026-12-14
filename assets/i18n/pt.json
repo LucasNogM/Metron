@@ -2346,6 +2346,52 @@
         "Com o kWh a R$ 0,95: 120 × 0,95 = R$ 114,00.",
         "As mesmas 2 horas por dia nos 365 dias do ano custam R$ 1.387,00."
       ]
+    },
+    "number-base-conversion": {
+      "title": "Conversão de base numérica",
+      "description": "Informe um número inteiro e sua base. Veja o mesmo número em binário, octal, decimal e hexadecimal.",
+      "summary": "Um número nas bases 2, 8, 10 e 16.",
+      "fields": { "value": "Valor", "fromBase": "Base do valor" },
+      "units": { "none": "" },
+      "selects": {
+        "fromBase": {
+          "binary": "Binário (base 2)",
+          "octal": "Octal (base 8)",
+          "decimal": "Decimal (base 10)",
+          "hexadecimal": "Hexadecimal (base 16)"
+        }
+      },
+      "outputs": {
+        "decimal": "Decimal (base 10)",
+        "binary": "Binário (base 2)",
+        "octal": "Octal (base 8)",
+        "hexadecimal": "Hexadecimal (base 16)"
+      },
+      "hints": {
+        "value": "O número inteiro, escrito com os dígitos da base escolhida. O hexadecimal aceita A a F.",
+        "fromBase": "A base em que o valor foi escrito.",
+        "decimal": "O mesmo número na base 10.",
+        "binary": "O mesmo número na base 2, só com os dígitos 0 e 1.",
+        "octal": "O mesmo número na base 8, com dígitos de 0 a 7.",
+        "hexadecimal": "O mesmo número na base 16. Os dígitos de 10 a 15 são escritos A a F."
+      },
+      "formula": {
+        "terms": [
+          "N — o número",
+          "b — a base: 2, 8, 10 ou 16",
+          "d — um dígito do número"
+        ]
+      },
+      "notes": [
+        "Um dígito não pode ser igual ou maior que a base. O dígito 2 não existe no binário.",
+        "Um dígito hexadecimal vale quatro dígitos binários. Por isso programadores leem endereços em hexadecimal.",
+        "Espaços e sublinhados entre os dígitos são ignorados. Um sinal de menos no início torna o número negativo."
+      ],
+      "examples": [
+        "255 em decimal é 11111111 em binário: oito dígitos 1, porque 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.",
+        "Em octal, agrupe os dígitos binários de três em três, da direita para a esquerda: 11 111 111 = 377.",
+        "Em hexadecimal, agrupe de quatro em quatro: 1111 1111 = FF."
+      ]
     }
   }
 }

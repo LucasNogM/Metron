@@ -1084,6 +1084,28 @@
         { "key": "cost", "unit": "currency", "emphasis": true },
         { "key": "yearlyCost", "unit": "currency" }
       ]
+    },
+    {
+      "slug": "number-base-conversion",
+      "group": "math",
+      "order": 7,
+      "icon": "math/number-base-conversion.svg",
+      "fields": [
+        { "key": "value", "type": "text", "unit": "none", "default": "255", "required": true },
+        { "key": "fromBase", "type": "select", "select": { "key": "fromBase", "default": "decimal", "options": ["binary", "octal", "decimal", "hexadecimal"] } }
+      ],
+      "formula": {
+        "lines": [
+          "<var>N</var> = <var>d</var><sub><var>n</var>−1</sub><var>b</var><sup><var>n</var>−1</sup> + … + <var>d</var><sub>1</sub><var>b</var> + <var>d</var><sub>0</sub>",
+          "<var>b</var> → 2, 8, 10 ou 16"
+        ]
+      },
+      "outputs": [
+        { "key": "decimal", "unit": "none", "emphasis": true },
+        { "key": "binary", "unit": "none" },
+        { "key": "octal", "unit": "none" },
+        { "key": "hexadecimal", "unit": "none" }
+      ]
     }
   ]
 }

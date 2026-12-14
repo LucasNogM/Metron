@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.number-base-conversion.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.number-base-conversion.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number base conversion — Metron</title>
+  <meta name="description" content="Enter a whole number and its base. See the same number in binary, octal, decimal and hexadecimal.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/math/number-base-conversion.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3830151994">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3830151994">
+</head>
+<body data-group="math">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#math" data-i18n="groups.math.name">Math</a> /
+    <span data-i18n="calculators.number-base-conversion.title">Number base conversion</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h9M10 5l3 3-3 3"/><path d="M20 16h-9M14 13l-3 3 3 3"/><path d="M4 8v.01M20 16v.01"/></svg><span data-i18n="calculators.number-base-conversion.title">Number base conversion</span></h1>
+    <p data-i18n="calculators.number-base-conversion.description">Enter a whole number and its base. See the same number in binary, octal, decimal and hexadecimal.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="number-base-conversion" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.number-base-conversion.fields.value">Value</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-number-base-conversion-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-number-base-conversion-value" data-i18n="calculators.number-base-conversion.hints.value">The whole number, written with the digits of the chosen base. Hexadecimal accepts A to F.</span>
+          </span></label>
+        <div class="input-wrap">
+            <input id="f-value" name="value" type="text" data-key="value" data-type="text" data-required="true" value="255" autocomplete="off" spellcheck="false">
+          </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromBase"><span data-i18n="calculators.number-base-conversion.fields.fromBase">Base of the value</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-number-base-conversion-fromBase" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-number-base-conversion-fromBase" data-i18n="calculators.number-base-conversion.hints.fromBase">The base in which the value was written.</span>
+          </span></label>
+        <select class="select-field" id="f-fromBase" data-select="fromBase" data-i18n-aria="calculators.number-base-conversion.fields.fromBase">
+              <option value="binary" data-i18n="calculators.number-base-conversion.selects.fromBase.binary">Binary (base 2)</option>
+              <option value="octal" data-i18n="calculators.number-base-conversion.selects.fromBase.octal">Octal (base 8)</option>
+              <option value="decimal" selected data-i18n="calculators.number-base-conversion.selects.fromBase.decimal">Decimal (base 10)</option>
+              <option value="hexadecimal" data-i18n="calculators.number-base-conversion.selects.fromBase.hexadecimal">Hexadecimal (base 16)</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results">
+      <div class="results-head">
+        <h2 data-i18n="ui.results">Results</h2>
+        <button class="copy-btn" type="button" data-copy data-i18n-aria="ui.copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2"/><path d="M15.4 5.6V4.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h1"/></svg><span data-copy-label data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <dl class="result-list" aria-live="polite">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.number-base-conversion.outputs.decimal">Decimal (base 10)</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-number-base-conversion-decimal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-number-base-conversion-decimal" data-i18n="calculators.number-base-conversion.hints.decimal">The same number in base 10.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="decimal">—</span><span class="out-unit" data-i18n="calculators.number-base-conversion.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.number-base-conversion.outputs.binary">Binary (base 2)</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-number-base-conversion-binary" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-number-base-conversion-binary" data-i18n="calculators.number-base-conversion.hints.binary">The same number in base 2, with the digits 0 and 1 only.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="binary">—</span><span class="out-unit" data-i18n="calculators.number-base-conversion.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.number-base-conversion.outputs.octal">Octal (base 8)</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-number-base-conversion-octal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-number-base-conversion-octal" data-i18n="calculators.number-base-conversion.hints.octal">The same number in base 8, with digits from 0 to 7.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="octal">—</span><span class="out-unit" data-i18n="calculators.number-base-conversion.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.number-base-conversion.outputs.hexadecimal">Hexadecimal (base 16)</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-number-base-conversion-hexadecimal" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-number-base-conversion-hexadecimal" data-i18n="calculators.number-base-conversion.hints.hexadecimal">The same number in base 16. The digits from 10 to 15 are written A to F.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="hexadecimal">—</span><span class="out-unit" data-i18n="calculators.number-base-conversion.units.none"></span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="related">
+    <h2 data-i18n="ui.related">Related calculators</h2>
+    <div class="related-grid">
+      <a class="card related-card" href="math/quadratic-equation.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4 3.6v16.8"/>
+  <path d="M4 20.4h16.4"/>
+  <path d="M6.2 4.4c1.4 9.2 4.2 14 6.8 14s5.4-4.8 6.8-14"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.quadratic-equation.title">Quadratic equation</span>
+      </a>
+      <a class="card related-card" href="math/compound-rule-of-three.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 5.4v13.2"/>
+  <path d="M12 5.4v13.2"/>
+  <path d="M20.6 5.4v13.2"/>
+  <path d="M5.6 8.6h2.6"/>
+  <path d="M14.2 8.6h2.6"/>
+  <path d="M5.6 15.4h2.6"/>
+  <path d="M14.2 15.4h2.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.compound-rule-of-three.title">Compound rule of three</span>
+      </a>
+      <a class="card related-card" href="math/rule-of-three.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.4 7.2h5"/>
+  <path d="M3.4 12.8h5"/>
+  <path d="M15.6 7.2h5"/>
+  <path d="M15.6 12.8h5"/>
+  <path d="M9.8 10l1.8-1.6"/>
+  <path d="M9.8 10l1.8 1.6"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.rule-of-three.title">Rule of three</span>
+      </a>
+      <a class="card related-card" href="math/permutations.html">
+        <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.6" y="2.8" width="5.6" height="5.6" rx="1.4"/>
+  <rect x="15.8" y="8.8" width="5.6" height="5.6" rx="1.4"/>
+  <rect x="2.6" y="15" width="5.6" height="5.6" rx="1.4"/>
+  <path d="M8.2 5.6h4.4a3.2 3.2 0 0 1 0 6.4h-2.2a3.2 3.2 0 0 0 0 6.4h5.4"/>
+</svg></span>
+        <span class="related-title" data-i18n="calculators.permutations.title">Permutations</span>
+      </a>
+    </div>
+  </section>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>N</var> = <var>d</var><sub><var>n</var>−1</sub><var>b</var><sup><var>n</var>−1</sup> + … + <var>d</var><sub>1</sub><var>b</var> + <var>d</var><sub>0</sub></p>
+          <p class="formula-line"><var>b</var> → 2, 8, 10 ou 16</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.number-base-conversion.formula.terms.0">N — the number</li>
+          <li data-i18n="calculators.number-base-conversion.formula.terms.1">b — the base: 2, 8, 10 or 16</li>
+          <li data-i18n="calculators.number-base-conversion.formula.terms.2">d — one digit of the number</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.number-base-conversion.notes.0">A digit cannot be equal to or greater than the base. The digit 2 does not exist in binary.</p>
+        <p data-i18n="calculators.number-base-conversion.notes.1">One hexadecimal digit is worth four binary digits. That is why programmers read addresses in hexadecimal.</p>
+        <p data-i18n="calculators.number-base-conversion.notes.2">Spaces and underscores between digits are ignored. A leading minus makes the number negative.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.number-base-conversion.examples.0">255 in decimal is 11111111 in binary: eight digits 1, because 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.</li>
+          <li data-i18n="calculators.number-base-conversion.examples.1">In octal, group the binary digits in threes, from right to left: 11 111 111 = 377.</li>
+          <li data-i18n="calculators.number-base-conversion.examples.2">In hexadecimal, group them in fours: 1111 1111 = FF.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/math/number-base-conversion.js"></script>
+</body>
+</html>

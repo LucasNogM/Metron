@@ -343,6 +343,19 @@ function fieldMarkup(calc, field) {
         <p class="error" data-error-for="${field.key}" hidden></p>
       </div>`;
   }
+  // A text field keeps its own characters: letters of a hexadecimal number
+  // are not a number, so there is no unit and no arrows.
+  if (field.type === "text") {
+    const wanted = field.required ? ' data-required="true"' : "";
+    const value = field.default ? ` value="${esc(field.default)}"` : "";
+    return `      <div class="field">
+        <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}${hintMarkup(calc, field.key)}</label>
+        <div class="input-wrap">
+            <input id="${id}" name="${field.key}" type="text" data-key="${field.key}" data-type="text"${wanted}${value} autocomplete="off" spellcheck="false">
+          </div>
+        <p class="error" data-error-for="${field.key}" hidden></p>
+      </div>`;
+  }
   const wanted = field.required ? ' data-required="true"' : "";
   const min = field.min === undefined || field.min === null ? "" : ` data-min="${field.min}"`;
   const max = field.max === undefined || field.max === null ? "" : ` data-max="${field.max}"`;

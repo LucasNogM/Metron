@@ -42,6 +42,7 @@ const { compute: pjVsClt } = await import("../assets/calc/work/pj-vs-clt.js");
 const { compute: paint } = await import("../assets/calc/utilities/paint.js");
 const { compute: flooring } = await import("../assets/calc/utilities/flooring.js");
 const { compute: applianceEnergy } = await import("../assets/calc/utilities/appliance-energy.js");
+const { compute: numberBase } = await import("../assets/calc/math/number-base-conversion.js");
 
 let checks = 0;
 
@@ -179,5 +180,14 @@ near(flooring({ roomWidth: 4, roomLength: 5, lossPercent: 10, boxArea: 2.5 }).ar
 near(flooring({ roomWidth: 4, roomLength: 5, lossPercent: 10, boxArea: 2.5 }).boxes, 9, 0, "floor boxes");
 near(applianceEnergy({ power: 2000, hoursPerDay: 2, days: 30, price: 0.95 }).periodKwh, 120, 1e-9, "energy of 2000 W");
 near(applianceEnergy({ power: 2000, hoursPerDay: 2, days: 30, price: 0.95 }).cost, 114, 1e-9, "energy cost");
+
+same(numberBase({ value: "255", fromBase: "decimal" }).binary, "11111111", "255 decimal in binary");
+same(numberBase({ value: "FF", fromBase: "hexadecimal" }).decimal, "255", "FF hexadecimal in decimal");
+same(numberBase({ value: "1010", fromBase: "binary" }).octal, "12", "1010 binary in octal");
+same(numberBase({ value: "377", fromBase: "octal" }).hexadecimal, "FF", "377 octal in hexadecimal");
+same(numberBase({ value: "-10", fromBase: "decimal" }).binary, "-1010", "negative decimal in binary");
+same(numberBase({ value: "2", fromBase: "binary" }).decimal, "", "digit outside the base");
+same(numberBase({ value: "0", fromBase: "decimal" }).binary, "0", "zero in any base");
+same(numberBase({ value: "1_000_000", fromBase: "decimal" }).hexadecimal, "F4240", "separators are ignored");
 
 console.log(`ok — ${checks} checks`);

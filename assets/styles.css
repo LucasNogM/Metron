@@ -128,9 +128,10 @@ a:hover {
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
-/* The shell holds the menu and its two arrows. The arrows sit on the ends of
-   the menu area, so the menu width does not change when an arrow appears or
-   goes away. They only show when more menu is hidden on that side. */
+/* The shell holds the menu and its two arrows. Each arrow is a strip from the
+   top to the bottom of the bar, flush with its end, with a solid background.
+   The whole strip is the click area, and it covers any letter behind it.
+   They only show when more menu is hidden on that side. */
 .nav-shell {
   position: relative;
   display: flex;
@@ -142,28 +143,26 @@ a:hover {
 
 .nav-arrow {
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 38px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface-2);
+  border: 0;
+  background: var(--bg);
   color: var(--text-2);
-  transform: translateY(-50%);
 }
 
 .nav-arrow:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  background: var(--surface-2);
 }
 
 .nav-arrow svg {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
 }
 
 .nav-prev {

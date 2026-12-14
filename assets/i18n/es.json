@@ -29,9 +29,273 @@
     "finance": {
       "name": "Finanzas",
       "description": "Interés, préstamos, ahorro y rendimientos."
+    },
+    "calendar": {
+      "name": "Calendario",
+      "description": "Fechas e intervalos de tiempo."
+    },
+    "geography": {
+      "name": "Geografía",
+      "description": "Distancias y coordenadas."
+    },
+    "math": {
+      "name": "Matemáticas",
+      "description": "Números y combinaciones."
+    },
+    "work": {
+      "name": "Trabajo",
+      "description": "Salario y derechos en Brasil."
+    },
+    "units": {
+      "name": "Unidades",
+      "description": "Longitud, área, masa y más."
+    },
+    "utilities": {
+      "name": "Utilidades",
+      "description": "Salud y cuentas del día a día."
     }
   },
   "calculators": {
+    "days-between-dates": {
+      "title": "Días entre fechas",
+      "description": "Elige una fecha inicial y una fecha final. Mira cuántos días, semanas y años hay entre ellas.",
+      "summary": "Días, semanas y años entre dos fechas.",
+      "fields": {
+        "startDate": "Fecha inicial",
+        "endDate": "Fecha final"
+      },
+      "units": { "none": "" },
+      "outputs": {
+        "totalDays": "Total de días",
+        "totalWeeks": "Total de semanas",
+        "totalYears": "Total de años"
+      },
+      "hints": {
+        "startDate": "La primera fecha. La cuenta empieza el día siguiente.",
+        "endDate": "La última fecha.",
+        "totalDays": "Todos los días de calendario entre la primera fecha y la última.",
+        "totalWeeks": "El total de días dividido por 7.",
+        "totalYears": "El total de días dividido por 365,25, que es el año con los años bisiestos."
+      },
+      "formula": {
+        "terms": [
+          "D — total de días",
+          "F — fecha final",
+          "I — fecha inicial",
+          "S — total de semanas"
+        ]
+      },
+      "notes": [
+        "La cuenta usa días de calendario, así que los fines de semana y los feriados entran en el total.",
+        "La fecha inicial no se cuenta: del 1 de enero al 2 de enero hay 1 día.",
+        "Si la fecha final es anterior a la inicial, el resultado es el mismo, sin signo menos."
+      ],
+      "examples": [
+        "Del 1 de enero de 2026 al 31 de enero de 2026 hay 30 días.",
+        "30 días son 4,29 semanas, porque 30 / 7 = 4,2857.",
+        "30 días son 0,08 años, porque 30 / 365,25 = 0,0821."
+      ]
+    },
+    "distance-coordinates": {
+      "title": "Distancia entre coordenadas",
+      "description": "Escribe la latitud y la longitud de dos lugares. Mira la distancia entre ellos sobre la Tierra.",
+      "summary": "Distancia en km entre dos puntos.",
+      "fields": {
+        "latitude1": "Latitud del primer lugar",
+        "longitude1": "Longitud del primer lugar",
+        "latitude2": "Latitud del segundo lugar",
+        "longitude2": "Longitud del segundo lugar"
+      },
+      "units": { "degree": "°", "kilometer": "km", "mile": "mi", "none": "" },
+      "outputs": {
+        "distance": "Distancia",
+        "distanceMiles": "Distancia en millas"
+      },
+      "hints": {
+        "latitude1": "Lo lejos que el primer lugar está del ecuador, de −90 a 90.",
+        "longitude1": "Lo lejos que el primer lugar está de Greenwich, de −180 a 180.",
+        "latitude2": "Lo lejos que el segundo lugar está del ecuador, de −90 a 90.",
+        "longitude2": "Lo lejos que el segundo lugar está de Greenwich, de −180 a 180.",
+        "distance": "El camino más corto entre los dos puntos, sobre la Tierra.",
+        "distanceMiles": "La misma distancia en millas."
+      },
+      "formula": {
+        "terms": [
+          "d — distancia",
+          "R — radio de la Tierra, 6.371 km",
+          "φ — latitud",
+          "λ — longitud"
+        ]
+      },
+      "notes": [
+        "La fórmula es la de haversine. Trata la Tierra como una esfera perfecta.",
+        "Las latitudes van de −90 a 90. Las longitudes van de −180 a 180. Usa el signo menos para el sur y para el oeste."
+      ],
+      "examples": [
+        "São Paulo está en −23,55, −46,63 y Rio de Janeiro en −22,91, −43,17.",
+        "La distancia entre ellos es de unos 361 km.",
+        "En millas, la misma distancia es de unas 224 mi."
+      ]
+    },
+    "factorial": {
+      "title": "Factorial",
+      "description": "Escribe un número entero. Mira su factorial, que es el producto de todos los números desde 1 hasta él.",
+      "summary": "Producto de 1 hasta n.",
+      "fields": { "number": "Número" },
+      "units": { "none": "" },
+      "outputs": { "factorial": "Factorial", "digits": "Dígitos" },
+      "hints": {
+        "number": "Un número entero de 0 a 25.",
+        "factorial": "El producto 1 × 2 × 3 × … × n.",
+        "digits": "Cuántos dígitos tiene el factorial."
+      },
+      "formula": {
+        "terms": [
+          "n — el número",
+          "n! — el factorial",
+          "k — cada número de 1 hasta n"
+        ]
+      },
+      "notes": [
+        "El factorial de 0 es 1. Es una regla, no un producto.",
+        "La calculadora llega hasta 25, porque el resultado es muy largo."
+      ],
+      "examples": ["5! = 1 × 2 × 3 × 4 × 5 = 120.", "0! = 1.", "120 tiene 3 dígitos."]
+    },
+    "thirteenth-salary": {
+      "title": "Aguinaldo (13.º salario)",
+      "description": "Escribe el salario mensual y los meses trabajados en el año. Mira el aguinaldo y sus dos partes.",
+      "summary": "Aguinaldo proporcional en dos partes.",
+      "fields": {
+        "monthlySalary": "Salario mensual",
+        "monthsWorked": "Meses trabajados en el año"
+      },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "grossAmount": "Aguinaldo",
+        "firstInstallment": "Primera parte",
+        "secondInstallment": "Segunda parte"
+      },
+      "hints": {
+        "monthlySalary": "El salario de un mes, antes de los descuentos.",
+        "monthsWorked": "Cuántos meses trabajaste en el año, de 1 a 12.",
+        "grossAmount": "El salario dividido por 12 y multiplicado por los meses trabajados.",
+        "firstInstallment": "La mitad del aguinaldo.",
+        "secondInstallment": "La otra mitad, antes del INSS y del impuesto sobre la renta."
+      },
+      "formula": {
+        "terms": [
+          "S13 — el aguinaldo",
+          "salário — el salario mensual",
+          "m — meses trabajados en el año"
+        ]
+      },
+      "notes": [
+        "Cada mes trabajado suma 1/12 del salario.",
+        "La empresa paga la primera parte hasta el 30 de noviembre y la segunda hasta el 20 de diciembre.",
+        "La calculadora muestra el importe antes del INSS y del impuesto sobre la renta."
+      ],
+      "examples": [
+        "Salario de R$ 3.000 y 12 meses trabajados: 3.000 × 12 / 12 = R$ 3.000,00.",
+        "La primera parte es 3.000 / 2 = R$ 1.500,00.",
+        "La segunda parte es el otro R$ 1.500,00, antes de los descuentos."
+      ]
+    },
+    "length": {
+      "title": "Longitud",
+      "description": "Escribe una longitud y su unidad. Mira la misma longitud en metros, kilómetros, pies, pulgadas y millas.",
+      "summary": "Una longitud en cinco unidades.",
+      "fields": { "value": "Longitud", "fromUnit": "Unidad" },
+      "units": {
+        "millimeter": "mm",
+        "centimeter": "cm",
+        "meter": "m",
+        "kilometer": "km",
+        "inch": "in",
+        "foot": "ft",
+        "mile": "mi",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "millimeter": "milímetro",
+          "centimeter": "centímetro",
+          "meter": "metro",
+          "kilometer": "kilómetro",
+          "inch": "pulgada",
+          "foot": "pie",
+          "mile": "milla"
+        }
+      },
+      "outputs": {
+        "meters": "Metros",
+        "kilometers": "Kilómetros",
+        "feet": "Pies",
+        "inches": "Pulgadas",
+        "miles": "Millas"
+      },
+      "hints": {
+        "value": "El número que quieres cambiar a otras unidades.",
+        "fromUnit": "La unidad del número que escribiste.",
+        "meters": "La unidad base del sistema métrico.",
+        "kilometers": "Un kilómetro tiene 1000 metros.",
+        "feet": "Un pie tiene 0,3048 metros.",
+        "inches": "Una pulgada tiene 0,0254 metros.",
+        "miles": "Una milla tiene 1609,344 metros."
+      },
+      "formula": {
+        "terms": [
+          "valor — el número que escribes",
+          "fator — cuántos metros tiene una unidad",
+          "m — la longitud en metros"
+        ]
+      },
+      "notes": [
+        "Un metro tiene 100 centímetros, 1000 milímetros y 0,001 kilómetros.",
+        "Una pulgada tiene 0,0254 m, un pie tiene 0,3048 m y una milla tiene 1609,344 m. Estos valores son exactos por definición."
+      ],
+      "examples": [
+        "100 centímetros son 1 metro.",
+        "1 metro son 3,28 pies y 39,37 pulgadas, porque 1 / 0,3048 = 3,2808 y 1 / 0,0254 = 39,3701.",
+        "1 metro es 0,001 kilómetros y 0,00062 millas."
+      ]
+    },
+    "body-mass-index": {
+      "title": "Índice de masa corporal",
+      "description": "Escribe el peso y la altura. Mira el índice de masa corporal y el peso saludable para tu altura.",
+      "summary": "IMC y el rango de peso saludable.",
+      "fields": { "weight": "Peso", "height": "Altura" },
+      "units": { "kilogram": "kg", "centimeter": "cm", "bmi": "kg/m²", "none": "" },
+      "outputs": {
+        "bmi": "Índice de masa corporal",
+        "healthyMin": "Peso saludable desde",
+        "healthyMax": "Peso saludable hasta"
+      },
+      "hints": {
+        "weight": "Tu peso en kilogramos.",
+        "height": "Tu altura en centímetros.",
+        "bmi": "El peso dividido por la altura en metros, al cuadrado.",
+        "healthyMin": "El peso que da un IMC de 18,5 en tu altura.",
+        "healthyMax": "El peso que da un IMC de 24,9 en tu altura."
+      },
+      "formula": {
+        "terms": [
+          "IMC — índice de masa corporal",
+          "peso — el peso en kg",
+          "altura — la altura en cm"
+        ]
+      },
+      "notes": [
+        "Un IMC de 18,5 a 24,9 es el rango saludable para adultos.",
+        "El IMC no mira los músculos, la edad ni la forma del cuerpo. Es solo una primera idea.",
+        "El peso saludable es el peso que da un IMC de 18,5 y de 24,9 en tu altura."
+      ],
+      "examples": [
+        "70 kg y 175 cm dan un IMC de 22,86, porque 1,75² = 3,0625 y 70 / 3,0625 = 22,86.",
+        "El peso saludable empieza en 18,5 × 3,0625 = 56,7 kg.",
+        "Y llega hasta 24,9 × 3,0625 = 76,3 kg."
+      ]
+    },
     "compound-interest": {
       "title": "Interés compuesto",
       "description": "Escriba un monto inicial, una tasa de interés y un plazo. Vea el monto final, el interés y cuánto representa cada uno.",

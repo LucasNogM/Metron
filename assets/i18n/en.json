@@ -29,9 +29,273 @@
     "finance": {
       "name": "Finance",
       "description": "Interest, loans, savings and returns."
+    },
+    "calendar": {
+      "name": "Calendar",
+      "description": "Dates and time spans."
+    },
+    "geography": {
+      "name": "Geography",
+      "description": "Distances and coordinates."
+    },
+    "math": {
+      "name": "Math",
+      "description": "Numbers and combinations."
+    },
+    "work": {
+      "name": "Work",
+      "description": "Salary and labour rights in Brazil."
+    },
+    "units": {
+      "name": "Units",
+      "description": "Length, area, mass and more."
+    },
+    "utilities": {
+      "name": "Utilities",
+      "description": "Everyday health and bills."
     }
   },
   "calculators": {
+    "days-between-dates": {
+      "title": "Days between dates",
+      "description": "Pick a start date and an end date. See how many days, weeks and years are between them.",
+      "summary": "Days, weeks and years between two dates.",
+      "fields": {
+        "startDate": "Start date",
+        "endDate": "End date"
+      },
+      "units": { "none": "" },
+      "outputs": {
+        "totalDays": "Total days",
+        "totalWeeks": "Total weeks",
+        "totalYears": "Total years"
+      },
+      "hints": {
+        "startDate": "The first date. The count starts on the next day.",
+        "endDate": "The last date.",
+        "totalDays": "All the calendar days from the first date to the last one.",
+        "totalWeeks": "The total days divided by 7.",
+        "totalYears": "The total days divided by 365.25, the length of a year with the leap years."
+      },
+      "formula": {
+        "terms": [
+          "D — total days",
+          "F — end date",
+          "I — start date",
+          "S — total weeks"
+        ]
+      },
+      "notes": [
+        "The count uses calendar days, so weekends and holidays are inside the total.",
+        "The first date is not counted: from 1 January to 2 January there is 1 day.",
+        "If the end date is earlier than the start date, the result is the same, without a minus sign."
+      ],
+      "examples": [
+        "From 1 January 2026 to 31 January 2026 there are 30 days.",
+        "30 days are 4.29 weeks, because 30 / 7 = 4.2857.",
+        "30 days are 0.08 years, because 30 / 365.25 = 0.0821."
+      ]
+    },
+    "distance-coordinates": {
+      "title": "Distance between coordinates",
+      "description": "Enter the latitude and the longitude of two places. See the distance between them over the Earth.",
+      "summary": "Distance in km between two points.",
+      "fields": {
+        "latitude1": "Latitude of the first place",
+        "longitude1": "Longitude of the first place",
+        "latitude2": "Latitude of the second place",
+        "longitude2": "Longitude of the second place"
+      },
+      "units": { "degree": "°", "kilometer": "km", "mile": "mi", "none": "" },
+      "outputs": {
+        "distance": "Distance",
+        "distanceMiles": "Distance in miles"
+      },
+      "hints": {
+        "latitude1": "How far the first place is from the equator, from −90 to 90.",
+        "longitude1": "How far the first place is from the Greenwich line, from −180 to 180.",
+        "latitude2": "How far the second place is from the equator, from −90 to 90.",
+        "longitude2": "How far the second place is from the Greenwich line, from −180 to 180.",
+        "distance": "The shortest way between the two points, over the Earth.",
+        "distanceMiles": "The same distance in miles."
+      },
+      "formula": {
+        "terms": [
+          "d — distance",
+          "R — radius of the Earth, 6,371 km",
+          "φ — latitude",
+          "λ — longitude"
+        ]
+      },
+      "notes": [
+        "The formula is the haversine formula. It treats the Earth as a perfect sphere.",
+        "Latitudes go from −90 to 90. Longitudes go from −180 to 180. Use a minus sign for south and for west."
+      ],
+      "examples": [
+        "São Paulo is at −23.55, −46.63 and Rio de Janeiro is at −22.91, −43.17.",
+        "The distance between them is about 361 km.",
+        "In miles the same distance is about 224 mi."
+      ]
+    },
+    "factorial": {
+      "title": "Factorial",
+      "description": "Enter a whole number. See its factorial, which is the product of all the numbers from 1 to it.",
+      "summary": "Product of 1 up to n.",
+      "fields": { "number": "Number" },
+      "units": { "none": "" },
+      "outputs": { "factorial": "Factorial", "digits": "Digits" },
+      "hints": {
+        "number": "A whole number from 0 to 25.",
+        "factorial": "The product 1 × 2 × 3 × … × n.",
+        "digits": "How many digits the factorial has."
+      },
+      "formula": {
+        "terms": [
+          "n — the number",
+          "n! — the factorial",
+          "k — each number from 1 to n"
+        ]
+      },
+      "notes": [
+        "The factorial of 0 is 1. This is a rule, not a product.",
+        "The calculator stops at 25, because the result gets very long."
+      ],
+      "examples": ["5! = 1 × 2 × 3 × 4 × 5 = 120.", "0! = 1.", "120 has 3 digits."]
+    },
+    "thirteenth-salary": {
+      "title": "13th salary",
+      "description": "Enter the monthly salary and the months worked in the year. See the 13th salary and its two parts.",
+      "summary": "13th salary in two parts.",
+      "fields": {
+        "monthlySalary": "Monthly salary",
+        "monthsWorked": "Months worked in the year"
+      },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "grossAmount": "13th salary",
+        "firstInstallment": "First part",
+        "secondInstallment": "Second part"
+      },
+      "hints": {
+        "monthlySalary": "The salary of one month, before the discounts.",
+        "monthsWorked": "How many months you worked in the year, from 1 to 12.",
+        "grossAmount": "The salary divided by 12 and multiplied by the months worked.",
+        "firstInstallment": "Half of the 13th salary.",
+        "secondInstallment": "The other half, before the INSS and the income tax."
+      },
+      "formula": {
+        "terms": [
+          "S13 — the 13th salary",
+          "salário — the monthly salary",
+          "m — months worked in the year"
+        ]
+      },
+      "notes": [
+        "Each month worked adds 1/12 of the salary.",
+        "The company pays the first part by 30 November and the second part by 20 December.",
+        "The calculator shows the amount before the INSS and the income tax."
+      ],
+      "examples": [
+        "Salary of R$ 3,000 and 12 months worked: 3,000 × 12 / 12 = R$ 3,000.00.",
+        "The first part is 3,000 / 2 = R$ 1,500.00.",
+        "The second part is the other R$ 1,500.00, before the discounts."
+      ]
+    },
+    "length": {
+      "title": "Length",
+      "description": "Enter a length and its unit. See the same length in meters, kilometers, feet, inches and miles.",
+      "summary": "One length in five units.",
+      "fields": { "value": "Length", "fromUnit": "Unit" },
+      "units": {
+        "millimeter": "mm",
+        "centimeter": "cm",
+        "meter": "m",
+        "kilometer": "km",
+        "inch": "in",
+        "foot": "ft",
+        "mile": "mi",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "millimeter": "millimeter",
+          "centimeter": "centimeter",
+          "meter": "meter",
+          "kilometer": "kilometer",
+          "inch": "inch",
+          "foot": "foot",
+          "mile": "mile"
+        }
+      },
+      "outputs": {
+        "meters": "Meters",
+        "kilometers": "Kilometers",
+        "feet": "Feet",
+        "inches": "Inches",
+        "miles": "Miles"
+      },
+      "hints": {
+        "value": "The number you want to change to other units.",
+        "fromUnit": "The unit of the number you typed.",
+        "meters": "The base unit of the metric system.",
+        "kilometers": "One kilometer is 1000 meters.",
+        "feet": "One foot is 0.3048 meters.",
+        "inches": "One inch is 0.0254 meters.",
+        "miles": "One mile is 1609.344 meters."
+      },
+      "formula": {
+        "terms": [
+          "valor — the number you enter",
+          "fator — how many meters one unit has",
+          "m — the length in meters"
+        ]
+      },
+      "notes": [
+        "One meter is 100 centimeters, 1000 millimeters and 0.001 kilometers.",
+        "One inch is 0.0254 m, one foot is 0.3048 m and one mile is 1609.344 m. These values are exact by definition."
+      ],
+      "examples": [
+        "100 centimeters are 1 meter.",
+        "1 meter is 3.28 feet and 39.37 inches, because 1 / 0.3048 = 3.2808 and 1 / 0.0254 = 39.3701.",
+        "1 meter is 0.001 kilometers and 0.00062 miles."
+      ]
+    },
+    "body-mass-index": {
+      "title": "Body mass index",
+      "description": "Enter your weight and your height. See your body mass index and the healthy weight for your height.",
+      "summary": "BMI and the healthy weight range.",
+      "fields": { "weight": "Weight", "height": "Height" },
+      "units": { "kilogram": "kg", "centimeter": "cm", "bmi": "kg/m²", "none": "" },
+      "outputs": {
+        "bmi": "Body mass index",
+        "healthyMin": "Healthy weight from",
+        "healthyMax": "Healthy weight to"
+      },
+      "hints": {
+        "weight": "Your weight in kilograms.",
+        "height": "Your height in centimeters.",
+        "bmi": "The weight divided by the height in meters, squared.",
+        "healthyMin": "The weight that gives a BMI of 18.5 at your height.",
+        "healthyMax": "The weight that gives a BMI of 24.9 at your height."
+      },
+      "formula": {
+        "terms": [
+          "BMI — body mass index",
+          "peso — the weight in kg",
+          "altura — the height in cm"
+        ]
+      },
+      "notes": [
+        "A BMI from 18.5 to 24.9 is the usual healthy range for adults.",
+        "BMI does not look at muscles, age or body shape. It is only a first idea.",
+        "The healthy weight is the weight that gives a BMI of 18.5 and of 24.9 at your height."
+      ],
+      "examples": [
+        "70 kg and 175 cm give a BMI of 22.86, because 1.75² = 3.0625 and 70 / 3.0625 = 22.86.",
+        "The healthy weight starts at 18.5 × 3.0625 = 56.7 kg.",
+        "It ends at 24.9 × 3.0625 = 76.3 kg."
+      ]
+    },
     "compound-interest": {
       "title": "Compound interest",
       "description": "Enter an initial amount, an interest rate and a time period. See the final amount, the interest and how much each one represents.",

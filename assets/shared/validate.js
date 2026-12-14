@@ -83,6 +83,12 @@ export function readFields(form) {
       continue;
     }
 
+    // A date keeps its own text: YYYY-MM-DD. It is not a number.
+    if (input.dataset.type === "date") {
+      values[key] = raw;
+      continue;
+    }
+
     const number = parseNumber(raw);
     if (!Number.isFinite(number)) {
       values[key] = null;

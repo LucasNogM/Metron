@@ -209,7 +209,7 @@ async function homePage() {
     }
     if (items.length === 0) continue;
 
-    sectionList.push(`  <section class="group" id="${group.key}">
+    sectionList.push(`  <section class="group" id="${group.key}" data-group="${group.key}">
     <div class="group-head">
       <h2 data-i18n="groups.${group.key}.name">${esc(t0.groups[group.key].name)}</h2>
       <p data-i18n="groups.${group.key}.description">${esc(t0.groups[group.key].description)}</p>
@@ -286,6 +286,19 @@ ${selectOptions(calc, s)}
   const optional = field.required
     ? ""
     : `<span class="optional" data-i18n="ui.optional">${esc(t0.ui.optional)}</span>`;
+
+  // A date has a picker of its own, with no unit and no arrows.
+  if (field.type === "date") {
+    const wanted = field.required ? ' data-required="true"' : "";
+    const value = field.default ? ` value="${field.default}"` : "";
+    return `      <div class="field">
+        <label for="${id}"><span data-i18n="calculators.${calc.slug}.fields.${field.key}">${esc(c.fields[field.key])}</span>${optional}${hintMarkup(calc, field.key)}</label>
+        <div class="input-wrap">
+            <input id="${id}" name="${field.key}" type="date" data-key="${field.key}" data-type="date"${wanted}${value}>
+          </div>
+        <p class="error" data-error-for="${field.key}" hidden></p>
+      </div>`;
+  }
   const wanted = field.required ? ' data-required="true"' : "";
   const min = field.min === undefined || field.min === null ? "" : ` data-min="${field.min}"`;
   const max = field.max === undefined || field.max === null ? "" : ` data-max="${field.max}"`;
@@ -402,7 +415,7 @@ ${head({
     titleSuffix: ` — ${t0.site.name}`,
     descriptionKey: { key: `calculators.${calc.slug}.description`, text: c.description }
   })}
-<body>
+<body data-group="${calc.group}">
 ${header({ homeHref: `${assetPrefix}index.html` })}
 <main class="wrap">
   <nav class="breadcrumb" aria-label="Breadcrumb">

@@ -29,9 +29,273 @@
     "finance": {
       "name": "Finanças",
       "description": "Juros, financiamentos, poupança e rendimentos."
+    },
+    "calendar": {
+      "name": "Calendário",
+      "description": "Datas e intervalos de tempo."
+    },
+    "geography": {
+      "name": "Geografia",
+      "description": "Distâncias e coordenadas."
+    },
+    "math": {
+      "name": "Matemática",
+      "description": "Números e combinações."
+    },
+    "work": {
+      "name": "Trabalho",
+      "description": "Salário e direitos no Brasil."
+    },
+    "units": {
+      "name": "Unidades",
+      "description": "Comprimento, área, massa e mais."
+    },
+    "utilities": {
+      "name": "Utilidades",
+      "description": "Saúde e contas do dia a dia."
     }
   },
   "calculators": {
+    "days-between-dates": {
+      "title": "Dias entre datas",
+      "description": "Escolha uma data inicial e uma data final. Veja quantos dias, semanas e anos existem entre elas.",
+      "summary": "Dias, semanas e anos entre duas datas.",
+      "fields": {
+        "startDate": "Data inicial",
+        "endDate": "Data final"
+      },
+      "units": { "none": "" },
+      "outputs": {
+        "totalDays": "Total de dias",
+        "totalWeeks": "Total de semanas",
+        "totalYears": "Total de anos"
+      },
+      "hints": {
+        "startDate": "A primeira data. A contagem começa no dia seguinte.",
+        "endDate": "A última data.",
+        "totalDays": "Todos os dias de calendário entre a primeira data e a última.",
+        "totalWeeks": "O total de dias dividido por 7.",
+        "totalYears": "O total de dias dividido por 365,25, que é o ano com os anos bissextos."
+      },
+      "formula": {
+        "terms": [
+          "D — total de dias",
+          "F — data final",
+          "I — data inicial",
+          "S — total de semanas"
+        ]
+      },
+      "notes": [
+        "A conta usa dias de calendário, então fins de semana e feriados entram no total.",
+        "A data inicial não é contada: de 1º de janeiro a 2 de janeiro existe 1 dia.",
+        "Se a data final for antes da inicial, o resultado é o mesmo, sem sinal de menos."
+      ],
+      "examples": [
+        "De 1º de janeiro de 2026 a 31 de janeiro de 2026 existem 30 dias.",
+        "30 dias são 4,29 semanas, porque 30 / 7 = 4,2857.",
+        "30 dias são 0,08 ano, porque 30 / 365,25 = 0,0821."
+      ]
+    },
+    "distance-coordinates": {
+      "title": "Distância entre coordenadas",
+      "description": "Informe a latitude e a longitude de dois lugares. Veja a distância entre eles sobre a Terra.",
+      "summary": "Distância em km entre dois pontos.",
+      "fields": {
+        "latitude1": "Latitude do primeiro lugar",
+        "longitude1": "Longitude do primeiro lugar",
+        "latitude2": "Latitude do segundo lugar",
+        "longitude2": "Longitude do segundo lugar"
+      },
+      "units": { "degree": "°", "kilometer": "km", "mile": "mi", "none": "" },
+      "outputs": {
+        "distance": "Distância",
+        "distanceMiles": "Distância em milhas"
+      },
+      "hints": {
+        "latitude1": "O quanto o primeiro lugar fica longe da linha do equador, de −90 a 90.",
+        "longitude1": "O quanto o primeiro lugar fica longe de Greenwich, de −180 a 180.",
+        "latitude2": "O quanto o segundo lugar fica longe da linha do equador, de −90 a 90.",
+        "longitude2": "O quanto o segundo lugar fica longe de Greenwich, de −180 a 180.",
+        "distance": "O caminho mais curto entre os dois pontos, sobre a Terra.",
+        "distanceMiles": "A mesma distância em milhas."
+      },
+      "formula": {
+        "terms": [
+          "d — distância",
+          "R — raio da Terra, 6.371 km",
+          "φ — latitude",
+          "λ — longitude"
+        ]
+      },
+      "notes": [
+        "A fórmula é a de haversine. Ela trata a Terra como uma esfera perfeita.",
+        "Latitudes vão de −90 a 90. Longitudes vão de −180 a 180. Use o sinal de menos para o sul e para o oeste."
+      ],
+      "examples": [
+        "São Paulo fica em −23,55, −46,63 e o Rio de Janeiro em −22,91, −43,17.",
+        "A distância entre eles é de cerca de 361 km.",
+        "Em milhas, a mesma distância é de cerca de 224 mi."
+      ]
+    },
+    "factorial": {
+      "title": "Fatorial",
+      "description": "Informe um número inteiro. Veja o fatorial dele, que é o produto de todos os números de 1 até ele.",
+      "summary": "Produto de 1 até n.",
+      "fields": { "number": "Número" },
+      "units": { "none": "" },
+      "outputs": { "factorial": "Fatorial", "digits": "Dígitos" },
+      "hints": {
+        "number": "Um número inteiro de 0 a 25.",
+        "factorial": "O produto 1 × 2 × 3 × … × n.",
+        "digits": "Quantos dígitos o fatorial tem."
+      },
+      "formula": {
+        "terms": [
+          "n — o número",
+          "n! — o fatorial",
+          "k — cada número de 1 até n"
+        ]
+      },
+      "notes": [
+        "O fatorial de 0 é 1. Isso é uma regra, não um produto.",
+        "A calculadora vai até 25, porque o resultado fica muito longo."
+      ],
+      "examples": ["5! = 1 × 2 × 3 × 4 × 5 = 120.", "0! = 1.", "120 tem 3 dígitos."]
+    },
+    "thirteenth-salary": {
+      "title": "13º salário",
+      "description": "Informe o salário mensal e os meses trabalhados no ano. Veja o 13º salário e as duas parcelas.",
+      "summary": "13º salário proporcional, em duas parcelas.",
+      "fields": {
+        "monthlySalary": "Salário mensal",
+        "monthsWorked": "Meses trabalhados no ano"
+      },
+      "units": { "currency": "R$", "none": "" },
+      "outputs": {
+        "grossAmount": "13º salário",
+        "firstInstallment": "Primeira parcela",
+        "secondInstallment": "Segunda parcela"
+      },
+      "hints": {
+        "monthlySalary": "O salário de um mês, antes dos descontos.",
+        "monthsWorked": "Quantos meses você trabalhou no ano, de 1 a 12.",
+        "grossAmount": "O salário dividido por 12 e multiplicado pelos meses trabalhados.",
+        "firstInstallment": "Metade do 13º salário.",
+        "secondInstallment": "A outra metade, antes do INSS e do imposto de renda."
+      },
+      "formula": {
+        "terms": [
+          "S13 — o 13º salário",
+          "salário — o salário mensal",
+          "m — meses trabalhados no ano"
+        ]
+      },
+      "notes": [
+        "Cada mês trabalhado soma 1/12 do salário.",
+        "A empresa paga a primeira parcela até 30 de novembro e a segunda até 20 de dezembro.",
+        "A calculadora mostra o valor antes do INSS e do imposto de renda."
+      ],
+      "examples": [
+        "Salário de R$ 3.000 e 12 meses trabalhados: 3.000 × 12 / 12 = R$ 3.000,00.",
+        "A primeira parcela é 3.000 / 2 = R$ 1.500,00.",
+        "A segunda parcela é o outro R$ 1.500,00, antes dos descontos."
+      ]
+    },
+    "length": {
+      "title": "Comprimento",
+      "description": "Informe um comprimento e a unidade dele. Veja o mesmo comprimento em metros, quilômetros, pés, polegadas e milhas.",
+      "summary": "Um comprimento em cinco unidades.",
+      "fields": { "value": "Comprimento", "fromUnit": "Unidade" },
+      "units": {
+        "millimeter": "mm",
+        "centimeter": "cm",
+        "meter": "m",
+        "kilometer": "km",
+        "inch": "in",
+        "foot": "ft",
+        "mile": "mi",
+        "none": ""
+      },
+      "selects": {
+        "fromUnit": {
+          "millimeter": "milímetro",
+          "centimeter": "centímetro",
+          "meter": "metro",
+          "kilometer": "quilômetro",
+          "inch": "polegada",
+          "foot": "pé",
+          "mile": "milha"
+        }
+      },
+      "outputs": {
+        "meters": "Metros",
+        "kilometers": "Quilômetros",
+        "feet": "Pés",
+        "inches": "Polegadas",
+        "miles": "Milhas"
+      },
+      "hints": {
+        "value": "O número que você quer mudar para outras unidades.",
+        "fromUnit": "A unidade do número que você digitou.",
+        "meters": "A unidade base do sistema métrico.",
+        "kilometers": "Um quilômetro tem 1.000 metros.",
+        "feet": "Um pé tem 0,3048 metro.",
+        "inches": "Uma polegada tem 0,0254 metro.",
+        "miles": "Uma milha tem 1.609,344 metros."
+      },
+      "formula": {
+        "terms": [
+          "valor — o número que você digita",
+          "fator — quantos metros tem uma unidade",
+          "m — o comprimento em metros"
+        ]
+      },
+      "notes": [
+        "Um metro tem 100 centímetros, 1.000 milímetros e 0,001 quilômetro.",
+        "Uma polegada tem 0,0254 m, um pé tem 0,3048 m e uma milha tem 1.609,344 m. Esses valores são exatos por definição."
+      ],
+      "examples": [
+        "100 centímetros são 1 metro.",
+        "1 metro é 3,28 pés e 39,37 polegadas, porque 1 / 0,3048 = 3,2808 e 1 / 0,0254 = 39,3701.",
+        "1 metro é 0,001 quilômetro e 0,00062 milha."
+      ]
+    },
+    "body-mass-index": {
+      "title": "Índice de massa corporal",
+      "description": "Informe o peso e a altura. Veja o índice de massa corporal e o peso saudável para a sua altura.",
+      "summary": "IMC e a faixa de peso saudável.",
+      "fields": { "weight": "Peso", "height": "Altura" },
+      "units": { "kilogram": "kg", "centimeter": "cm", "bmi": "kg/m²", "none": "" },
+      "outputs": {
+        "bmi": "Índice de massa corporal",
+        "healthyMin": "Peso saudável a partir de",
+        "healthyMax": "Peso saudável até"
+      },
+      "hints": {
+        "weight": "O seu peso em quilogramas.",
+        "height": "A sua altura em centímetros.",
+        "bmi": "O peso dividido pela altura em metros, ao quadrado.",
+        "healthyMin": "O peso que dá IMC 18,5 na sua altura.",
+        "healthyMax": "O peso que dá IMC 24,9 na sua altura."
+      },
+      "formula": {
+        "terms": [
+          "IMC — índice de massa corporal",
+          "peso — o peso em kg",
+          "altura — a altura em cm"
+        ]
+      },
+      "notes": [
+        "O IMC de 18,5 a 24,9 é a faixa saudável para adultos.",
+        "O IMC não olha músculos, idade nem forma do corpo. Ele é só uma primeira ideia.",
+        "O peso saudável é o peso que dá IMC 18,5 e IMC 24,9 na sua altura."
+      ],
+      "examples": [
+        "70 kg e 175 cm dão IMC 22,86, porque 1,75² = 3,0625 e 70 / 3,0625 = 22,86.",
+        "O peso saudável começa em 18,5 × 3,0625 = 56,7 kg.",
+        "E vai até 24,9 × 3,0625 = 76,3 kg."
+      ]
+    },
     "compound-interest": {
       "title": "Juros compostos",
       "description": "Informe um valor inicial, uma taxa de juros e um prazo. Veja o montante final, os juros e quanto cada um representa.",

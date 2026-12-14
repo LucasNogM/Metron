@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.length.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.length.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Length — Metron</title>
+  <meta name="description" content="Enter a length and its unit. See the same length in meters, kilometers, feet, inches and miles.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/units/length.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3ade6ac546">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3ade6ac546">
+</head>
+<body data-group="units">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#units" data-i18n="groups.units.name">Units</a> /
+    <span data-i18n="calculators.length.title">Length</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.4" y="8.4" width="19.2" height="7.2" rx="1.6"/>
+  <path d="M6.8 8.4v2.8"/>
+  <path d="M11 8.4v3.8"/>
+  <path d="M15.2 8.4v2.8"/>
+  <path d="M19.4 8.4v3.8"/>
+</svg><span data-i18n="calculators.length.title">Length</span></h1>
+    <p data-i18n="calculators.length.description">Enter a length and its unit. See the same length in meters, kilometers, feet, inches and miles.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="length" novalidate>
+      <div class="field">
+        <label for="f-value"><span data-i18n="calculators.length.fields.value">Length</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-value" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-value" data-i18n="calculators.length.hints.value">The number you want to change to other units.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-value" name="value" type="text" inputmode="decimal"
+                   data-key="value" data-unit="none" data-required="true" data-min="0" value="100"
+                   autocomplete="off" spellcheck="false">
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="value" hidden></p>
+      </div>
+      <div class="field" data-select-only="true">
+        <label for="f-fromUnit"><span data-i18n="calculators.length.fields.fromUnit">Unit</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-fromUnit" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-fromUnit" data-i18n="calculators.length.hints.fromUnit">The unit of the number you typed.</span>
+          </span></label>
+        <select class="select-field" id="f-fromUnit" data-select="fromUnit" data-i18n-aria="calculators.length.fields.fromUnit">
+              <option value="millimeter" data-i18n="calculators.length.selects.fromUnit.millimeter">millimeter</option>
+              <option value="centimeter" selected data-i18n="calculators.length.selects.fromUnit.centimeter">centimeter</option>
+              <option value="meter" data-i18n="calculators.length.selects.fromUnit.meter">meter</option>
+              <option value="kilometer" data-i18n="calculators.length.selects.fromUnit.kilometer">kilometer</option>
+              <option value="inch" data-i18n="calculators.length.selects.fromUnit.inch">inch</option>
+              <option value="foot" data-i18n="calculators.length.selects.fromUnit.foot">foot</option>
+              <option value="mile" data-i18n="calculators.length.selects.fromUnit.mile">mile</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.length.outputs.feet">Feet</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-feet" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-feet" data-i18n="calculators.length.hints.feet">One foot is 0.3048 meters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="feet">—</span><span class="out-unit" data-i18n="calculators.length.units.foot">ft</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.length.outputs.meters">Meters</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-meters" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-meters" data-i18n="calculators.length.hints.meters">The base unit of the metric system.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="meters">—</span><span class="out-unit" data-i18n="calculators.length.units.meter">m</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.length.outputs.kilometers">Kilometers</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-kilometers" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-kilometers" data-i18n="calculators.length.hints.kilometers">One kilometer is 1000 meters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="kilometers">—</span><span class="out-unit" data-i18n="calculators.length.units.kilometer">km</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.length.outputs.inches">Inches</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-inches" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-inches" data-i18n="calculators.length.hints.inches">One inch is 0.0254 meters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="inches">—</span><span class="out-unit" data-i18n="calculators.length.units.inch">in</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.length.outputs.miles">Miles</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-length-miles" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-length-miles" data-i18n="calculators.length.hints.miles">One mile is 1609.344 meters.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="miles">—</span><span class="out-unit" data-i18n="calculators.length.units.mile">mi</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>m</var> = <var>valor</var> × <var>fator</var></p>
+          <p class="formula-line"><var>pol</var> = <var>m</var> / 0,0254</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.length.formula.terms.0">valor — the number you enter</li>
+          <li data-i18n="calculators.length.formula.terms.1">fator — how many meters one unit has</li>
+          <li data-i18n="calculators.length.formula.terms.2">m — the length in meters</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.length.notes.0">One meter is 100 centimeters, 1000 millimeters and 0.001 kilometers.</p>
+        <p data-i18n="calculators.length.notes.1">One inch is 0.0254 m, one foot is 0.3048 m and one mile is 1609.344 m. These values are exact by definition.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.length.examples.0">100 centimeters are 1 meter.</li>
+          <li data-i18n="calculators.length.examples.1">1 meter is 3.28 feet and 39.37 inches, because 1 / 0.3048 = 3.2808 and 1 / 0.0254 = 39.3701.</li>
+          <li data-i18n="calculators.length.examples.2">1 meter is 0.001 kilometers and 0.00062 miles.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/length.js"></script>
+</body>
+</html>

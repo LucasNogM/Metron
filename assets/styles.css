@@ -83,6 +83,51 @@ a:hover {
   color: var(--text);
 }
 
+/* Each group has its own accent. Every rule that reads --accent follows it.
+   The header keeps the color of the logo, so the page top does not change. */
+.site-header,
+[data-group="finance"] {
+  --accent: var(--g-finance);
+  --accent-strong: var(--g-finance-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-group="calendar"] {
+  --accent: var(--g-calendar);
+  --accent-strong: var(--g-calendar-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-group="geography"] {
+  --accent: var(--g-geography);
+  --accent-strong: var(--g-geography-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-group="math"] {
+  --accent: var(--g-math);
+  --accent-strong: var(--g-math-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-group="work"] {
+  --accent: var(--g-work);
+  --accent-strong: var(--g-work-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-group="units"] {
+  --accent: var(--g-units);
+  --accent-strong: var(--g-units-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-group="utilities"] {
+  --accent: var(--g-utilities);
+  --accent-strong: var(--g-utilities-strong);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -438,6 +483,12 @@ a:hover {
 
 .field[data-invalid="true"] input {
   border-color: var(--negative);
+}
+
+/* A date has its own picker, so it does not need room for the two arrows. */
+.field input[type="date"] {
+  padding-right: 10px;
+  font-size: 0.9rem;
 }
 
 /* A field that is only a choice, with no number: the discount type, the loan system. */

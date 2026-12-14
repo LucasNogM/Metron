@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.days-between-dates.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.days-between-dates.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Days between dates — Metron</title>
+  <meta name="description" content="Pick a start date and an end date. See how many days, weeks and years are between them.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/calendar/days-between-dates.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3ade6ac546">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3ade6ac546">
+</head>
+<body data-group="calendar">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a> /
+    <span data-i18n="calculators.days-between-dates.title">Days between dates</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
+  <path d="M2.8 9.6h18.4"/>
+  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
+  <circle cx="7.6" cy="15.4" r="1"/>
+  <circle cx="16.4" cy="15.4" r="1"/>
+  <path d="M9.4 15.4h5.2"/>
+</svg><span data-i18n="calculators.days-between-dates.title">Days between dates</span></h1>
+    <p data-i18n="calculators.days-between-dates.description">Pick a start date and an end date. See how many days, weeks and years are between them.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="days-between-dates" novalidate>
+      <div class="field">
+        <label for="f-startDate"><span data-i18n="calculators.days-between-dates.fields.startDate">Start date</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-days-between-dates-startDate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-days-between-dates-startDate" data-i18n="calculators.days-between-dates.hints.startDate">The first date. The count starts on the next day.</span>
+          </span></label>
+        <div class="input-wrap">
+            <input id="f-startDate" name="startDate" type="date" data-key="startDate" data-type="date" data-required="true" value="2026-01-01">
+          </div>
+        <p class="error" data-error-for="startDate" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-endDate"><span data-i18n="calculators.days-between-dates.fields.endDate">End date</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-days-between-dates-endDate" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-days-between-dates-endDate" data-i18n="calculators.days-between-dates.hints.endDate">The last date.</span>
+          </span></label>
+        <div class="input-wrap">
+            <input id="f-endDate" name="endDate" type="date" data-key="endDate" data-type="date" data-required="true" value="2026-12-31">
+          </div>
+        <p class="error" data-error-for="endDate" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.days-between-dates.outputs.totalDays">Total days</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-days-between-dates-totalDays" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-days-between-dates-totalDays" data-i18n="calculators.days-between-dates.hints.totalDays">All the calendar days from the first date to the last one.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="totalDays">—</span><span class="out-unit" data-i18n="calculators.days-between-dates.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.days-between-dates.outputs.totalWeeks">Total weeks</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-days-between-dates-totalWeeks" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-days-between-dates-totalWeeks" data-i18n="calculators.days-between-dates.hints.totalWeeks">The total days divided by 7.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="totalWeeks">—</span><span class="out-unit" data-i18n="calculators.days-between-dates.units.none"></span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.days-between-dates.outputs.totalYears">Total years</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-days-between-dates-totalYears" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-days-between-dates-totalYears" data-i18n="calculators.days-between-dates.hints.totalYears">The total days divided by 365.25, the length of a year with the leap years.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="totalYears">—</span><span class="out-unit" data-i18n="calculators.days-between-dates.units.none"></span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>D</var> = <var>F</var> − <var>I</var></p>
+          <p class="formula-line"><var>S</var> = <var>D</var> / 7</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.days-between-dates.formula.terms.0">D — total days</li>
+          <li data-i18n="calculators.days-between-dates.formula.terms.1">F — end date</li>
+          <li data-i18n="calculators.days-between-dates.formula.terms.2">I — start date</li>
+          <li data-i18n="calculators.days-between-dates.formula.terms.3">S — total weeks</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.days-between-dates.notes.0">The count uses calendar days, so weekends and holidays are inside the total.</p>
+        <p data-i18n="calculators.days-between-dates.notes.1">The first date is not counted: from 1 January to 2 January there is 1 day.</p>
+        <p data-i18n="calculators.days-between-dates.notes.2">If the end date is earlier than the start date, the result is the same, without a minus sign.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.days-between-dates.examples.0">From 1 January 2026 to 31 January 2026 there are 30 days.</li>
+          <li data-i18n="calculators.days-between-dates.examples.1">30 days are 4.29 weeks, because 30 / 7 = 4.2857.</li>
+          <li data-i18n="calculators.days-between-dates.examples.2">30 days are 0.08 years, because 30 / 365.25 = 0.0821.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/days-between-dates.js"></script>
+</body>
+</html>

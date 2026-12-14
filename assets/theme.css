@@ -20,6 +20,22 @@
   --accent-strong: #14b8a6;
   --accent-soft: #2dd4bf1f;
 
+  /* one accent for each group; finance keeps the color of the logo */
+  --g-finance: #2dd4bf;
+  --g-finance-strong: #14b8a6;
+  --g-calendar: #a78bfa;
+  --g-calendar-strong: #8b5cf6;
+  --g-geography: #38bdf8;
+  --g-geography-strong: #0ea5e9;
+  --g-math: #60a5fa;
+  --g-math-strong: #3b82f6;
+  --g-work: #fb7185;
+  --g-work-strong: #f43f5e;
+  --g-units: #fbbf24;
+  --g-units-strong: #f59e0b;
+  --g-utilities: #a3e635;
+  --g-utilities-strong: #84cc16;
+
   /* flags, only for the round country mark */
   --flag-br-green: #009b3a;
   --flag-br-yellow: #ffdf00;

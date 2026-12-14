@@ -6,7 +6,13 @@
     "langs": ["en", "pt", "es"]
   },
   "groups": [
-    { "key": "finance", "order": 1 }
+    { "key": "finance", "order": 1 },
+    { "key": "calendar", "order": 2 },
+    { "key": "geography", "order": 3 },
+    { "key": "math", "order": 4 },
+    { "key": "work", "order": 5 },
+    { "key": "units", "order": 6 },
+    { "key": "utilities", "order": 7 }
   ],
   "calculators": [
     {
@@ -318,6 +324,104 @@
       "outputs": [
         { "key": "presentValue", "unit": "currency", "emphasis": true },
         { "key": "difference", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "days-between-dates",
+      "group": "calendar",
+      "order": 1,
+      "icon": "days-between-dates.svg",
+      "fields": [
+        { "key": "startDate", "type": "date", "unit": "none", "default": "2026-01-01", "required": true },
+        { "key": "endDate", "type": "date", "unit": "none", "default": "2026-12-31", "required": true }
+      ],
+      "formula": { "lines": ["<var>D</var> = <var>F</var> − <var>I</var>", "<var>S</var> = <var>D</var> / 7"] },
+      "outputs": [
+        { "key": "totalDays", "unit": "none", "emphasis": true },
+        { "key": "totalWeeks", "unit": "none" },
+        { "key": "totalYears", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "distance-coordinates",
+      "group": "geography",
+      "order": 1,
+      "icon": "distance-coordinates.svg",
+      "fields": [
+        { "key": "latitude1", "type": "number", "unit": "degree", "min": -90, "max": 90, "step": 0.5, "default": -23.55, "required": true },
+        { "key": "longitude1", "type": "number", "unit": "degree", "min": -180, "max": 180, "step": 0.5, "default": -46.63, "required": true },
+        { "key": "latitude2", "type": "number", "unit": "degree", "min": -90, "max": 90, "step": 0.5, "default": -22.91, "required": true },
+        { "key": "longitude2", "type": "number", "unit": "degree", "min": -180, "max": 180, "step": 0.5, "default": -43.17, "required": true }
+      ],
+      "formula": { "lines": ["<var>d</var> = 2<var>R</var> × arcsin √<var>a</var>", "<var>a</var> = sin²(Δ<var>φ</var> / 2) + cos<var>φ</var><sub>1</sub> cos<var>φ</var><sub>2</sub> sin²(Δ<var>λ</var> / 2)"] },
+      "outputs": [
+        { "key": "distance", "unit": "kilometer", "emphasis": true },
+        { "key": "distanceMiles", "unit": "mile" }
+      ]
+    },
+    {
+      "slug": "factorial",
+      "group": "math",
+      "order": 1,
+      "icon": "factorial.svg",
+      "fields": [
+        { "key": "number", "type": "number", "unit": "none", "min": 0, "max": 25, "step": 1, "default": 5, "required": true }
+      ],
+      "formula": { "lines": ["<var>n</var>! = 1 × 2 × 3 × … × <var>n</var>"] },
+      "outputs": [
+        { "key": "factorial", "unit": "none", "emphasis": true },
+        { "key": "digits", "unit": "none" }
+      ]
+    },
+    {
+      "slug": "thirteenth-salary",
+      "group": "work",
+      "order": 1,
+      "icon": "thirteenth-salary.svg",
+      "country": "br",
+      "fields": [
+        { "key": "monthlySalary", "type": "number", "unit": "currency", "min": 0, "step": 100, "default": 3000, "required": true },
+        { "key": "monthsWorked", "type": "number", "unit": "none", "min": 1, "max": 12, "step": 1, "default": 12, "required": true }
+      ],
+      "formula": { "lines": ["<var>S</var><sub>13</sub> = <var>salário</var> × <var>m</var> / 12", "<var>parte</var> = <var>S</var><sub>13</sub> / 2"] },
+      "outputs": [
+        { "key": "grossAmount", "unit": "currency", "emphasis": true },
+        { "key": "firstInstallment", "unit": "currency" },
+        { "key": "secondInstallment", "unit": "currency" }
+      ]
+    },
+    {
+      "slug": "length",
+      "group": "units",
+      "order": 1,
+      "icon": "length.svg",
+      "fields": [
+        { "key": "value", "type": "number", "unit": "none", "min": 0, "step": 1, "default": 100, "required": true },
+        { "key": "fromUnit", "type": "select", "select": { "key": "fromUnit", "default": "centimeter", "options": ["millimeter", "centimeter", "meter", "kilometer", "inch", "foot", "mile"] } }
+      ],
+      "formula": { "lines": ["<var>m</var> = <var>valor</var> × <var>fator</var>", "<var>pol</var> = <var>m</var> / 0,0254"] },
+      "outputs": [
+        { "key": "meters", "unit": "meter" },
+        { "key": "kilometers", "unit": "kilometer" },
+        { "key": "feet", "unit": "foot", "emphasis": true },
+        { "key": "inches", "unit": "inch" },
+        { "key": "miles", "unit": "mile" }
+      ]
+    },
+    {
+      "slug": "body-mass-index",
+      "group": "utilities",
+      "order": 1,
+      "icon": "body-mass-index.svg",
+      "fields": [
+        { "key": "weight", "type": "number", "unit": "kilogram", "min": 1, "step": 1, "default": 70, "required": true },
+        { "key": "height", "type": "number", "unit": "centimeter", "min": 30, "step": 1, "default": 175, "required": true }
+      ],
+      "formula": { "lines": ["<var>IMC</var> = <var>peso</var> / (<var>altura</var> / 100)²"] },
+      "outputs": [
+        { "key": "bmi", "unit": "bmi", "emphasis": true },
+        { "key": "healthyMin", "unit": "kilogram" },
+        { "key": "healthyMax", "unit": "kilogram" }
       ]
     }
   ]

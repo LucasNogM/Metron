@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.distance-coordinates.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.distance-coordinates.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distance between coordinates — Metron</title>
+  <meta name="description" content="Enter the latitude and the longitude of two places. See the distance between them over the Earth.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/geography/distance-coordinates.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3ade6ac546">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3ade6ac546">
+</head>
+<body data-group="geography">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a> /
+    <span data-i18n="calculators.distance-coordinates.title">Distance between coordinates</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M3.2 9.4h17.6M3.2 14.6h17.6"/>
+  <circle cx="7.6" cy="12" r="1.2"/>
+  <circle cx="16.4" cy="12" r="1.2"/>
+  <path d="M9.4 12h5.2"/>
+</svg><span data-i18n="calculators.distance-coordinates.title">Distance between coordinates</span></h1>
+    <p data-i18n="calculators.distance-coordinates.description">Enter the latitude and the longitude of two places. See the distance between them over the Earth.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="distance-coordinates" novalidate>
+      <div class="field">
+        <label for="f-latitude1"><span data-i18n="calculators.distance-coordinates.fields.latitude1">Latitude of the first place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-distance-coordinates-latitude1" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-distance-coordinates-latitude1" data-i18n="calculators.distance-coordinates.hints.latitude1">How far the first place is from the equator, from −90 to 90.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-latitude1" name="latitude1" type="text" inputmode="decimal"
+                   data-key="latitude1" data-unit="degree" data-required="true" data-min="-90" data-max="90" value="-23.55"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.distance-coordinates.units.degree">°</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="latitude1" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-longitude1"><span data-i18n="calculators.distance-coordinates.fields.longitude1">Longitude of the first place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-distance-coordinates-longitude1" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-distance-coordinates-longitude1" data-i18n="calculators.distance-coordinates.hints.longitude1">How far the first place is from the Greenwich line, from −180 to 180.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-longitude1" name="longitude1" type="text" inputmode="decimal"
+                   data-key="longitude1" data-unit="degree" data-required="true" data-min="-180" data-max="180" value="-46.63"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.distance-coordinates.units.degree">°</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="longitude1" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-latitude2"><span data-i18n="calculators.distance-coordinates.fields.latitude2">Latitude of the second place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-distance-coordinates-latitude2" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-distance-coordinates-latitude2" data-i18n="calculators.distance-coordinates.hints.latitude2">How far the second place is from the equator, from −90 to 90.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-latitude2" name="latitude2" type="text" inputmode="decimal"
+                   data-key="latitude2" data-unit="degree" data-required="true" data-min="-90" data-max="90" value="-22.91"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.distance-coordinates.units.degree">°</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="latitude2" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-longitude2"><span data-i18n="calculators.distance-coordinates.fields.longitude2">Longitude of the second place</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-distance-coordinates-longitude2" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-distance-coordinates-longitude2" data-i18n="calculators.distance-coordinates.hints.longitude2">How far the second place is from the Greenwich line, from −180 to 180.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-longitude2" name="longitude2" type="text" inputmode="decimal"
+                   data-key="longitude2" data-unit="degree" data-required="true" data-min="-180" data-max="180" value="-43.17"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.distance-coordinates.units.degree">°</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="0.5" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="0.5" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="longitude2" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.distance-coordinates.outputs.distance">Distance</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-distance-coordinates-distance" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-distance-coordinates-distance" data-i18n="calculators.distance-coordinates.hints.distance">The shortest way between the two points, over the Earth.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="distance">—</span><span class="out-unit" data-i18n="calculators.distance-coordinates.units.kilometer">km</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.distance-coordinates.outputs.distanceMiles">Distance in miles</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-distance-coordinates-distanceMiles" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-distance-coordinates-distanceMiles" data-i18n="calculators.distance-coordinates.hints.distanceMiles">The same distance in miles.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="distanceMiles">—</span><span class="out-unit" data-i18n="calculators.distance-coordinates.units.mile">mi</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>d</var> = 2<var>R</var> × arcsin √<var>a</var></p>
+          <p class="formula-line"><var>a</var> = sin²(Δ<var>φ</var> / 2) + cos<var>φ</var><sub>1</sub> cos<var>φ</var><sub>2</sub> sin²(Δ<var>λ</var> / 2)</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.distance-coordinates.formula.terms.0">d — distance</li>
+          <li data-i18n="calculators.distance-coordinates.formula.terms.1">R — radius of the Earth, 6,371 km</li>
+          <li data-i18n="calculators.distance-coordinates.formula.terms.2">φ — latitude</li>
+          <li data-i18n="calculators.distance-coordinates.formula.terms.3">λ — longitude</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.distance-coordinates.notes.0">The formula is the haversine formula. It treats the Earth as a perfect sphere.</p>
+        <p data-i18n="calculators.distance-coordinates.notes.1">Latitudes go from −90 to 90. Longitudes go from −180 to 180. Use a minus sign for south and for west.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.distance-coordinates.examples.0">São Paulo is at −23.55, −46.63 and Rio de Janeiro is at −22.91, −43.17.</li>
+          <li data-i18n="calculators.distance-coordinates.examples.1">The distance between them is about 361 km.</li>
+          <li data-i18n="calculators.distance-coordinates.examples.2">In miles the same distance is about 224 mi.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/distance-coordinates.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"
+      data-langs="en,pt,es"
+      data-i18n-title="calculators.body-mass-index.title"
+      data-title-suffix=" — Metron"
+      data-i18n-description="calculators.body-mass-index.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body mass index — Metron</title>
+  <meta name="description" content="Enter your weight and your height. See your body mass index and the healthy weight for your height.">
+  <link rel="canonical" href="https://lucasnogm.github.io/Metron/calculators/utilities/body-mass-index.html">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d10">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3ade6ac546">
+  <link rel="stylesheet" href="../../assets/styles.css?v=3ade6ac546">
+</head>
+<body data-group="utilities">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="../../index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="../../index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="../../index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="../../index.html#math" data-i18n="groups.math.name">Math</a><a href="../../index.html#work" data-i18n="groups.work.name">Work</a><a href="../../index.html#units" data-i18n="groups.units.name">Units</a><a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
+    <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html" data-i18n="ui.home">Home</a> /
+    <a href="../../index.html#utilities" data-i18n="groups.utilities.name">Utilities</a> /
+    <span data-i18n="calculators.body-mass-index.title">Body mass index</span>
+  </nav>
+  <div class="calc-head">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/>
+  <path d="M8 16.6a4.4 4.4 0 0 1 8 0"/>
+  <path d="M12 15.6 14.2 12"/>
+</svg><span data-i18n="calculators.body-mass-index.title">Body mass index</span></h1>
+    <p data-i18n="calculators.body-mass-index.description">Enter your weight and your height. See your body mass index and the healthy weight for your height.</p>
+  </div>
+  <div class="calc-body">
+    <form class="panel form" data-calc="body-mass-index" novalidate>
+      <div class="field">
+        <label for="f-weight"><span data-i18n="calculators.body-mass-index.fields.weight">Weight</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-body-mass-index-weight" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-body-mass-index-weight" data-i18n="calculators.body-mass-index.hints.weight">Your weight in kilograms.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-weight" name="weight" type="text" inputmode="decimal"
+                   data-key="weight" data-unit="kilogram" data-required="true" data-min="1" value="70"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.body-mass-index.units.kilogram">kg</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="weight" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-height"><span data-i18n="calculators.body-mass-index.fields.height">Height</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-body-mass-index-height" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-body-mass-index-height" data-i18n="calculators.body-mass-index.hints.height">Your height in centimeters.</span>
+          </span></label>
+        <div class="input-row">
+          <div class="input-wrap">
+              <input id="f-height" name="height" type="text" inputmode="decimal"
+                   data-key="height" data-unit="centimeter" data-required="true" data-min="30" value="175"
+                   autocomplete="off" spellcheck="false">
+              <span class="unit" aria-hidden="true" data-i18n="calculators.body-mass-index.units.centimeter">cm</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-step="1" data-dir="up" data-i18n-aria="ui.increase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14.5l6-6 6 6"/></svg></button>
+                <button type="button" class="step-btn" data-step="1" data-dir="down" data-i18n-aria="ui.decrease"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+              </span>
+            </div>
+        </div>
+        <p class="error" data-error-for="height" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" type="reset" data-i18n="ui.reset">Reset</button>
+      </div>
+    </form>
+    <aside class="panel results" aria-live="polite">
+      <h2 data-i18n="ui.results">Results</h2>
+      <dl class="result-list">
+      <div class="result" data-emphasis="true">
+        <dt><span data-i18n="calculators.body-mass-index.outputs.bmi">Body mass index</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-body-mass-index-bmi" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-body-mass-index-bmi" data-i18n="calculators.body-mass-index.hints.bmi">The weight divided by the height in meters, squared.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="bmi">—</span><span class="out-unit" data-i18n="calculators.body-mass-index.units.bmi">kg/m²</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.body-mass-index.outputs.healthyMin">Healthy weight from</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-body-mass-index-healthyMin" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-body-mass-index-healthyMin" data-i18n="calculators.body-mass-index.hints.healthyMin">The weight that gives a BMI of 18.5 at your height.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="healthyMin">—</span><span class="out-unit" data-i18n="calculators.body-mass-index.units.kilogram">kg</span></dd>
+      </div>
+      <div class="result">
+        <dt><span data-i18n="calculators.body-mass-index.outputs.healthyMax">Healthy weight to</span><span class="hint">
+            <button type="button" class="hint-btn" aria-describedby="tip-body-mass-index-healthyMax" data-i18n-aria="ui.info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5"/><path d="M12 7.75h.01"/></svg></button>
+            <span class="tip" role="tooltip" id="tip-body-mass-index-healthyMax" data-i18n="calculators.body-mass-index.hints.healthyMax">The weight that gives a BMI of 24.9 at your height.</span>
+          </span></dt>
+        <dd><span class="out-value" data-out="healthyMax">—</span><span class="out-unit" data-i18n="calculators.body-mass-index.units.kilogram">kg</span></dd>
+      </div>
+      </dl>
+    </aside>
+  </div>
+  <section class="how">
+    <h2 data-i18n="ui.howItWorks">How it works</h2>
+    <div class="how-grid">
+      <div class="how-rules">
+<div class="formula">
+        <div class="formula-lines">
+          <p class="formula-line"><var>IMC</var> = <var>peso</var> / (<var>altura</var> / 100)²</p>
+        </div>
+        <ul class="formula-terms">
+          <li data-i18n="calculators.body-mass-index.formula.terms.0">BMI — body mass index</li>
+          <li data-i18n="calculators.body-mass-index.formula.terms.1">peso — the weight in kg</li>
+          <li data-i18n="calculators.body-mass-index.formula.terms.2">altura — the height in cm</li>
+        </ul>
+      </div>
+        <p data-i18n="calculators.body-mass-index.notes.0">A BMI from 18.5 to 24.9 is the usual healthy range for adults.</p>
+        <p data-i18n="calculators.body-mass-index.notes.1">BMI does not look at muscles, age or body shape. It is only a first idea.</p>
+        <p data-i18n="calculators.body-mass-index.notes.2">The healthy weight is the weight that gives a BMI of 18.5 and of 24.9 at your height.</p>
+      </div>
+      <div class="how-examples">
+        <h3 data-i18n="ui.example">Example</h3>
+        <ol class="steps">
+          <li data-i18n="calculators.body-mass-index.examples.0">70 kg and 175 cm give a BMI of 22.86, because 1.75² = 3.0625 and 70 / 3.0625 = 22.86.</li>
+          <li data-i18n="calculators.body-mass-index.examples.1">The healthy weight starts at 18.5 × 3.0625 = 56.7 kg.</li>
+          <li data-i18n="calculators.body-mass-index.examples.2">It ends at 24.9 × 3.0625 = 76.3 kg.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Metron</span>
+  </div>
+</footer>
+<script type="application/json" id="messages">{"errorRequired":"Fill in this field.","errorNumber":"Enter a number.","errorMin":"Enter {min} or more.","errorMax":"Enter {max} or less."}</script>
+<script type="module" src="../../assets/shared/i18n.js"></script>
+<script type="module" src="../../assets/shared/tooltip.js"></script>
+<script type="module" src="../../assets/calc/body-mass-index.js"></script>
+</body>
+</html>

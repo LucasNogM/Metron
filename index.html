@@ -12,14 +12,14 @@
   <link rel="canonical" href="https://lucasnogm.github.io/Metron/">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0a0d10">
-  <link rel="stylesheet" href="assets/theme.css?v=ae74bb0795">
-  <link rel="stylesheet" href="assets/styles.css?v=ae74bb0795">
+  <link rel="stylesheet" href="assets/theme.css?v=3ade6ac546">
+  <link rel="stylesheet" href="assets/styles.css?v=3ade6ac546">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25V8l10 12L26 8v17"/></svg><span>Metron</span></a>
-    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="index.html#finance" data-i18n="groups.finance.name">Finance</a></nav>
+    <nav class="site-nav" data-i18n-aria="ui.categories"><a href="index.html#finance" data-i18n="groups.finance.name">Finance</a><a href="index.html#calendar" data-i18n="groups.calendar.name">Calendar</a><a href="index.html#geography" data-i18n="groups.geography.name">Geography</a><a href="index.html#math" data-i18n="groups.math.name">Math</a><a href="index.html#work" data-i18n="groups.work.name">Work</a><a href="index.html#units" data-i18n="groups.units.name">Units</a><a href="index.html#utilities" data-i18n="groups.utilities.name">Utilities</a></nav>
     <div class="lang-switch" role="group" data-i18n-aria="ui.language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
@@ -28,7 +28,7 @@
     <h1 data-i18n="site.homeHeading">Metron Calculators</h1>
     <p data-i18n="site.tagline">Compound interest, dates, units of measure and everyday math. Fast, no sign-up, nothing to install.</p>
   </div>
-  <section class="group" id="finance">
+  <section class="group" id="finance" data-group="finance">
     <div class="group-head">
       <h2 data-i18n="groups.finance.name">Finance</h2>
       <p data-i18n="groups.finance.description">Interest, loans, savings and returns.</p>
@@ -261,6 +261,137 @@
           <h3 data-i18n="calculators.cash-vs-installments.title">Cash or installments</h3>
         </span>
         <p data-i18n="calculators.cash-vs-installments.summary">The cash price against the installments.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="calendar" data-group="calendar">
+    <div class="group-head">
+      <h2 data-i18n="groups.calendar.name">Calendar</h2>
+      <p data-i18n="groups.calendar.description">Dates and time spans.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/calendar/days-between-dates.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
+  <path d="M2.8 9.6h18.4"/>
+  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
+  <circle cx="7.6" cy="15.4" r="1"/>
+  <circle cx="16.4" cy="15.4" r="1"/>
+  <path d="M9.4 15.4h5.2"/>
+</svg></span>
+          <h3 data-i18n="calculators.days-between-dates.title">Days between dates</h3>
+        </span>
+        <p data-i18n="calculators.days-between-dates.summary">Days, weeks and years between two dates.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="geography" data-group="geography">
+    <div class="group-head">
+      <h2 data-i18n="groups.geography.name">Geography</h2>
+      <p data-i18n="groups.geography.description">Distances and coordinates.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/geography/distance-coordinates.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M3.2 9.4h17.6M3.2 14.6h17.6"/>
+  <circle cx="7.6" cy="12" r="1.2"/>
+  <circle cx="16.4" cy="12" r="1.2"/>
+  <path d="M9.4 12h5.2"/>
+</svg></span>
+          <h3 data-i18n="calculators.distance-coordinates.title">Distance between coordinates</h3>
+        </span>
+        <p data-i18n="calculators.distance-coordinates.summary">Distance in km between two points.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="math" data-group="math">
+    <div class="group-head">
+      <h2 data-i18n="groups.math.name">Math</h2>
+      <p data-i18n="groups.math.description">Numbers and combinations.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/math/factorial.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M5.4 17.6v-6.8"/>
+  <path d="M5.4 13.4c0-1.5 1.1-2.6 2.6-2.6s2.6 1.1 2.6 2.6v4.2"/>
+  <path d="M15.6 10.2v4.6"/>
+  <path d="M15.6 17.6v.01"/>
+</svg></span>
+          <h3 data-i18n="calculators.factorial.title">Factorial</h3>
+        </span>
+        <p data-i18n="calculators.factorial.summary">Product of 1 up to n.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="work" data-group="work">
+    <div class="group-head">
+      <h2 data-i18n="groups.work.name">Work</h2>
+      <p data-i18n="groups.work.description">Salary and labour rights in Brazil.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/work/thirteenth-salary.html">
+        <span class="flag" role="img" data-i18n-aria="ui.brazil" aria-label="Brazil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="var(--flag-br-green)"/><path d="M12 4.6 19.6 12 12 19.4 4.4 12Z" fill="var(--flag-br-yellow)"/><circle cx="12" cy="12" r="4.4" fill="var(--flag-br-blue)"/></svg></span>
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.8" y="4.8" width="18.4" height="15" rx="2.4"/>
+  <path d="M2.8 9.6h18.4"/>
+  <path d="M7.8 2.8v3.4M16.2 2.8v3.4"/>
+  <path d="M8.4 13.4h1.8v4.4"/>
+  <path d="M13.2 13.6c1.1-.9 2.5-.4 2.5.6 0 .8-.8 1.2-1.5 1.2.7 0 1.6.4 1.6 1.2 0 1-1.4 1.5-2.6.5"/>
+</svg></span>
+          <h3 data-i18n="calculators.thirteenth-salary.title">13th salary</h3>
+        </span>
+        <p data-i18n="calculators.thirteenth-salary.summary">13th salary in two parts.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="units" data-group="units">
+    <div class="group-head">
+      <h2 data-i18n="groups.units.name">Units</h2>
+      <p data-i18n="groups.units.description">Length, area, mass and more.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/units/length.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="2.4" y="8.4" width="19.2" height="7.2" rx="1.6"/>
+  <path d="M6.8 8.4v2.8"/>
+  <path d="M11 8.4v3.8"/>
+  <path d="M15.2 8.4v2.8"/>
+  <path d="M19.4 8.4v3.8"/>
+</svg></span>
+          <h3 data-i18n="calculators.length.title">Length</h3>
+        </span>
+        <p data-i18n="calculators.length.summary">One length in five units.</p>
+      </a>
+    </div>
+  </section>
+  <section class="group" id="utilities" data-group="utilities">
+    <div class="group-head">
+      <h2 data-i18n="groups.utilities.name">Utilities</h2>
+      <p data-i18n="groups.utilities.description">Everyday health and bills.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="calculators/utilities/body-mass-index.html">
+        <span class="card-head">
+          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/>
+  <path d="M8 16.6a4.4 4.4 0 0 1 8 0"/>
+  <path d="M12 15.6 14.2 12"/>
+</svg></span>
+          <h3 data-i18n="calculators.body-mass-index.title">Body mass index</h3>
+        </span>
+        <p data-i18n="calculators.body-mass-index.summary">BMI and the healthy weight range.</p>
       </a>
     </div>
   </section>

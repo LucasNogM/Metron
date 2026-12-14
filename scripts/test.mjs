@@ -172,13 +172,13 @@ near(vacation({ monthlySalary: 3000, days: 15 }).third, 500, 1e-9, "vacation thi
 
 // CLT of 5,000 has no income tax in 2026, so the net is 5,000 minus the INSS.
 near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6 }).cltNet, 5000 - inssOn(5000), 0.001, "PJ vs CLT net of 5000");
-near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6 }).pjNet, 4700, 1e-9, "PJ net of 5000");
+near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6 }).pjNet, 5000 - 300 - inssOn(5000), 0.001, "PJ net of 5000");
 near(pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 }).cltBenefits, 5000 / 12 + 5000 / 9 + 400 + 1200, 1e-9, "CLT benefits with benefits");
 {
   const withBenefits = pjVsClt({ cltSalary: 5000, pjRevenue: 5000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 });
   near(withBenefits.difference, withBenefits.pjNet - withBenefits.cltNet - withBenefits.cltBenefits, 1e-9, "PJ vs CLT main result includes benefits");
   const equilibrium = pjVsClt({ cltSalary: 8000, pjRevenue: 8000, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 });
-  near(equilibrium.breakEvenRevenue, (equilibrium.cltNet + equilibrium.cltBenefits) / 0.94, 1e-9, "PJ vs CLT break-even revenue");
+  near(equilibrium.breakEvenRevenue, (equilibrium.cltNet + equilibrium.cltBenefits + inssOn(8000)) / 0.94, 1e-9, "PJ vs CLT break-even revenue");
   near(pjVsClt({ cltSalary: 8000, pjRevenue: equilibrium.breakEvenRevenue, taxRate: 6, healthPlan: 400, mealVoucher: 600, transportVoucher: 200 }).difference, 0, 0.01, "PJ vs CLT break-even difference is zero");
 }
 

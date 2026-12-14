@@ -1948,7 +1948,7 @@
         "mealVoucher": "O vale-alimentação ou refeição em um mês. Deixe zero se o cargo não tem vale.",
         "transportVoucher": "O vale-transporte em um mês. Deixe zero se o cargo não tem vale.",
         "cltNet": "O salário depois do INSS e do imposto de renda.",
-        "pjNet": "O faturamento depois do imposto.",
+                "pjNet": "O faturamento depois do imposto e do INSS, que o PJ paga à parte. O INSS descontado é o mesmo do salário CLT.",
         "difference": "O líquido PJ menos o líquido CLT e menos os benefícios CLT de um mês. Um número positivo significa que o PJ paga mais. Um número negativo, com o sinal de menos na frente, significa que o CLT, com os benefícios, paga mais.",
         "cltBenefits": "O 13º proporcional de um mês, as férias proporcionais de um mês com o terço, o FGTS de um mês, mais o plano de saúde, o vale-alimentação/refeição e o vale-transporte.",
         "breakEvenRevenue": "O faturamento PJ que deixa a diferença em zero. Nesse valor os dois lados pagam o mesmo. Se o imposto for de 100% ou mais, não há equilíbrio."
@@ -1966,16 +1966,14 @@
       },
       "notes": [
         "O lado CLT usa as tabelas de INSS e de imposto de renda de 2026.",
-        "O lado PJ não tem 13º, férias pagas, FGTS, plano de saúde, vale-alimentação/refeição nem vale-transporte. A diferença subtrai os benefícios CLT de um mês do líquido PJ.",
+                "O lado PJ não tem 13º, férias pagas, FGTS, plano de saúde, vale-alimentação/refeição nem vale-transporte. A diferença subtrai os benefícios CLT de um mês do líquido PJ. O líquido PJ também perde o INSS, que o PJ paga à parte: usamos o mesmo valor do INSS do salário CLT.",
         "A alíquota do Simples Nacional muda com a atividade e com o faturamento do ano. Confirme a sua alíquota antes de fechar o contrato.",
         "Os três campos de benefícios começam zerados. Preencha só quando o cargo CLT tem o benefício.",
         "Por exemplo, plano de saúde de R$ 400, vale-alimentação/refeição de R$ 600 e vale-transporte de R$ 200 somam R$ 1.200,00 aos benefícios CLT."
       ],
       "examples": [
         "Salário CLT de R$ 8.000: o INSS é R$ 921,51, o imposto é R$ 1.037,85 e o líquido é R$ 6.040,63.",
-        "Faturamento PJ de R$ 8.000 com 6% de imposto: 8.000 − 480 = R$ 7.520,00.",
-        "A diferença é 7.520,00 − 6.040,63 − 2.195,56 = R$ −716,19. É negativa, então o CLT, com 13º, férias e FGTS proporcionais de um mês, paga mais.",
-        "Para zerar a diferença, o faturamento PJ precisa chegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,90."
+        "Faturamento PJ de R$ 8.000 com 6% de imposto: 8.000 − 480 − 921,51 = R$ 6.598,49.",        "A diferença é 6.598,49 − 6.040,63 − 2.195,56 = R$ −1.637,70. É negativa, então o CLT, com 13º, férias e FGTS proporcionais de um mês, paga mais.",        "Para zerar a diferença, o faturamento PJ precisa chegar a (6.040,63 + 2.195,56 + 921,51) / 0,94 = R$ 9.742,30."
       ]
     },
     "overtime": {

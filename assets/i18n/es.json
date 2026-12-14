@@ -1946,7 +1946,7 @@
         "mealVoucher": "El vale de alimentación o comida en un mes. Déjelo en cero si el puesto no tiene vale.",
         "transportVoucher": "El vale de transporte en un mes. Déjelo en cero si el puesto no tiene vale.",
         "cltNet": "El salario después del INSS y del impuesto de renta.",
-        "pjNet": "La facturación después del impuesto.",
+                "pjNet": "La facturación después del impuesto y del INSS, que el PJ paga aparte. El INSS descontado es el mismo del salario CLT.",
         "difference": "El neto PJ menos el neto CLT y menos los beneficios CLT de un mes. Un número positivo significa que el PJ paga más. Un número negativo, con el signo menos delante, significa que el CLT, con los beneficios, paga más.",
         "cltBenefits": "El 13º sueldo de un mes, las vacaciones de un mes con su tercio, el FGTS de un mes, más el plan de salud, el vale de alimentación/comida y el vale de transporte.",
         "breakEvenRevenue": "La facturación PJ que deja la diferencia en cero. En ese valor los dos lados pagan lo mismo. Si el impuesto es del 100 % o más, no hay equilibrio."
@@ -1964,16 +1964,15 @@
       },
       "notes": [
         "El lado CLT usa las tablas de INSS y de impuesto de renta de 2026.",
-        "El lado PJ no tiene 13º sueldo, vacaciones pagas, FGTS, plan de salud, vale de alimentación/comida ni vale de transporte. La diferencia resta los beneficios CLT de un mes del neto PJ.",
+                "El lado PJ no tiene 13º sueldo, vacaciones pagas, FGTS, plan de salud, vale de alimentación/comida ni vale de transporte. La diferencia resta los beneficios CLT de un mes del neto PJ. El neto PJ también pierde el INSS, que el PJ paga aparte: usamos el mismo valor del INSS del salario CLT.",
         "La alícuota del Simples Nacional cambia con la actividad y con la facturación del año. Confirme la suya antes de cerrar el contrato.",
         "Los tres campos de beneficios empiezan en cero. Llénelos solo cuando el puesto CLT tiene el beneficio.",
         "Por ejemplo, un plan de salud de R$ 400, un vale de alimentación/comida de R$ 600 y un vale de transporte de R$ 200 suman R$ 1.200,00 a los beneficios CLT."
       ],
       "examples": [
         "Salario CLT de R$ 8.000: el INSS es R$ 921,51, el impuesto es R$ 1.037,85 y el neto es R$ 6.040,63.",
-        "Facturación PJ de R$ 8.000 con 6% de impuesto: 8.000 − 480 = R$ 7.520,00.",
-        "La diferencia es 7.520,00 − 6.040,63 − 2.195,56 = R$ −716,19. Es negativa, así que el CLT, con el 13º sueldo, las vacaciones y el FGTS de un mes, paga más.",
-        "Para dejar la diferencia en cero, la facturación PJ debe llegar a (6.040,63 + 2.195,56) / 0,94 = R$ 8.761,90."
+                "Facturación PJ de R$ 8.000 con 6% de impuesto: 8.000 − 480 − 921,51 = R$ 6.598,49.",
+        "La diferencia es 6.598,49 − 6.040,63 − 2.195,56 = R$ −1.637,70. Es negativa, así que el CLT, con el 13º sueldo, las vacaciones y el FGTS de un mes, paga más.",        "Para dejar la diferencia en cero, la facturación PJ debe llegar a (6.040,63 + 2.195,56 + 921,51) / 0,94 = R$ 9.742,30."
       ]
     },
     "overtime": {

@@ -869,9 +869,9 @@
       "formula": {
         "lines": [
           "<var>líquido</var><sub>CLT</sub> = <var>bruto</var> − <var>INSS</var> − <var>IR</var>",
-          "<var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var>",
+          "<var>líquido</var><sub>PJ</sub> = <var>receita</var> − <var>imposto</var> − <var>INSS</var>",
           "<var>diferença</var> = <var>líquido<sub>PJ</sub></var> − <var>líquido<sub>CLT</sub></var> − <var>benefícios</var>",
-          "<var>receita de equilíbrio</var> = (<var>líquido<sub>CLT</sub></var> + <var>benefícios</var>) / (1 − <var>imposto</var>)"
+          "<var>receita de equilíbrio</var> = (<var>líquido<sub>CLT</sub></var> + <var>benefícios</var> + <var>INSS</var>) / (1 − <var>imposto</var>)"
         ]
       },
       "outputs": [

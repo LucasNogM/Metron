@@ -118,7 +118,7 @@ const prefixOf = (relative) => {
   return "../".repeat(depth);
 };
 
-/* The three nearest calculators: first the same group, then the nearest group,
+/* The four nearest calculators: first the same group, then the nearest group,
    and inside a group the nearest places in the list. */
 function relatedFor(calc) {
   const groupOrder = (key) => groups.find((group) => group.key === key)?.order ?? 0;
@@ -132,7 +132,7 @@ function relatedFor(calc) {
     .filter((item) => item.slug !== calc.slug)
     .map((item) => ({ item, score: distance(item) }))
     .sort((a, b) => a.score - b.score || a.item.slug.localeCompare(b.item.slug))
-    .slice(0, 3)
+    .slice(0, 4)
     .map((entry) => entry.item);
 }
 
@@ -457,7 +457,7 @@ ${c.formula.terms
     ? `        <p class="table-year" data-i18n="ui.tableYear" data-i18n-vars='{"year": ${Number(calc.tablesYear)}}'>${esc(t0.ui.tableYear.replace("{year}", String(calc.tablesYear)))}</p>\n`
     : "";
 
-  // Three nearby calculators, above "How it works", so the visitor sees what
+  // Four nearby calculators, above "How it works", so the visitor sees what
   // else the site does before reading the theory.
   const related = relatedFor(calc);
   const relatedItems = await Promise.all(
